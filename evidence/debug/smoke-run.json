@@ -1,0 +1,32 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "run",
+    "--rm",
+    "--service-ports",
+    "spark",
+    "/opt/spark/bin/spark-submit",
+    "--driver-memory",
+    "2g",
+    "--master",
+    "local[2]",
+    "--conf",
+    "spark.eventLog.enabled=true",
+    "--conf",
+    "spark.eventLog.dir=file:///workspace/evidence/debug/events",
+    "/workspace/evidence/debug/observe_baseline.py",
+    "--data",
+    "/workspace/data/raw/parquet/rack_37",
+    "--max-files",
+    "2",
+    "--max-iter",
+    "2",
+    "--output",
+    "/workspace/evidence/debug/smoke_outputs"
+  ],
+  "started_at_utc": "2026-12-01T06:59:25.854816+00:00",
+  "purpose": "Debug existing baseline on two files with two solver iterations; not final research or optimization evidence",
+  "exit_code": 0,
+  "ended_at_utc": "2026-12-01T07:20:55.451509+00:00"
+}

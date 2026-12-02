@@ -1,0 +1,103 @@
+{
+  "purpose": "Raw diagnostic artifact index; two source files, two solver iterations; not final project results",
+  "executions": {
+    "0": {
+      "execution_id": 0,
+      "description": "first at /workspace/src/run_baseline.py:72",
+      "details": "org.apache.spark.sql.Dataset.collectToPython(Dataset.scala:4146)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\njava.base/java.lang.reflect.Method.invoke(Unknown Source)\npy4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\npy4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\npy4j.Gateway.invoke(Gateway.java:282)\npy4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\npy4j.commands.CallCommand.execute(CallCommand.java:79)\npy4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)\npy4j.ClientServerConnection.run(ClientServerConnection.java:106)\njava.base/java.lang.Thread.run(Unknown Source)",
+      "started_at_epoch_ms": 1796108380385,
+      "adaptive_update_count": 3,
+      "ended_at_epoch_ms": 1796108384816
+    },
+    "1": {
+      "execution_id": 1,
+      "description": "collect at /workspace/src/run_baseline.py:85",
+      "details": "org.apache.spark.sql.Dataset.collectToPython(Dataset.scala:4146)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\njava.base/java.lang.reflect.Method.invoke(Unknown Source)\npy4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\npy4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\npy4j.Gateway.invoke(Gateway.java:282)\npy4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\npy4j.commands.CallCommand.execute(CallCommand.java:79)\npy4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)\npy4j.ClientServerConnection.run(ClientServerConnection.java:106)\njava.base/java.lang.Thread.run(Unknown Source)",
+      "started_at_epoch_ms": 1796108385554,
+      "adaptive_update_count": 3,
+      "ended_at_epoch_ms": 1796108389488
+    },
+    "2": {
+      "execution_id": 2,
+      "description": "first at /workspace/src/run_baseline.py:88",
+      "details": "org.apache.spark.sql.Dataset.collectToPython(Dataset.scala:4146)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\njava.base/java.lang.reflect.Method.invoke(Unknown Source)\npy4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\npy4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\npy4j.Gateway.invoke(Gateway.java:282)\npy4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\npy4j.commands.CallCommand.execute(CallCommand.java:79)\npy4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)\npy4j.ClientServerConnection.run(ClientServerConnection.java:106)\njava.base/java.lang.Thread.run(Unknown Source)",
+      "started_at_epoch_ms": 1796108392111,
+      "adaptive_update_count": 3,
+      "ended_at_epoch_ms": 1796108428584
+    },
+    "3": {
+      "execution_id": 3,
+      "description": "head at Imputer.scala:259",
+      "details": "org.apache.spark.sql.Dataset.head(Dataset.scala:3323)\norg.apache.spark.ml.feature.ImputerModel.surrogates$lzycompute(Imputer.scala:259)\norg.apache.spark.ml.feature.ImputerModel.surrogates(Imputer.scala:258)\norg.apache.spark.ml.feature.ImputerModel.$anonfun$transform$1(Imputer.scala:270)\nscala.collection.TraversableLike.$anonfun$map$1(TraversableLike.scala:286)\nscala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)\nscala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)\nscala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)\nscala.collection.TraversableLike.map(TraversableLike.scala:286)\nscala.collection.TraversableLike.map$(TraversableLike.scala:279)\nscala.collection.mutable.ArrayOps$ofRef.map(ArrayOps.scala:198)\norg.apache.spark.ml.feature.ImputerModel.transform(Imputer.scala:269)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\njava.base/java.lang.reflect.Method.invoke(Unknown Source)\npy4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\npy4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\npy4j.Gateway.invoke(Gateway.java:282)\npy4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)",
+      "started_at_epoch_ms": 1796108503799,
+      "ended_at_epoch_ms": 1796108507795
+    },
+    "4": {
+      "execution_id": 4,
+      "description": "parquet at Imputer.scala:310",
+      "details": "org.apache.spark.sql.DataFrameWriter.parquet(DataFrameWriter.scala:802)\norg.apache.spark.ml.feature.ImputerModel$ImputerModelWriter.saveImpl(Imputer.scala:310)\norg.apache.spark.ml.util.MLWriter.save(ReadWrite.scala:168)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.$anonfun$saveImpl$5(Pipeline.scala:257)\norg.apache.spark.ml.MLEvents.withSaveInstanceEvent(events.scala:174)\norg.apache.spark.ml.MLEvents.withSaveInstanceEvent$(events.scala:169)\norg.apache.spark.ml.util.Instrumentation.withSaveInstanceEvent(Instrumentation.scala:42)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.$anonfun$saveImpl$4(Pipeline.scala:257)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.$anonfun$saveImpl$4$adapted(Pipeline.scala:254)\nscala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)\nscala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)\nscala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.$anonfun$saveImpl$1(Pipeline.scala:254)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.$anonfun$saveImpl$1$adapted(Pipeline.scala:247)\norg.apache.spark.ml.util.Instrumentation$.$anonfun$instrumented$1(Instrumentation.scala:191)\nscala.util.Try$.apply(Try.scala:213)\norg.apache.spark.ml.util.Instrumentation$.instrumented(Instrumentation.scala:191)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.saveImpl(Pipeline.scala:247)\norg.apache.spark.ml.PipelineModel$PipelineModelWriter.saveImpl(Pipeline.scala:346)\norg.apache.spark.ml.util.MLWriter.save(ReadWrite.scala:168)",
+      "started_at_epoch_ms": 1796108719162,
+      "adaptive_update_count": 2,
+      "ended_at_epoch_ms": 1796108722347
+    },
+    "5": {
+      "execution_id": 5,
+      "description": "parquet at LogisticRegression.scala:1316",
+      "details": "org.apache.spark.sql.DataFrameWriter.parquet(DataFrameWriter.scala:802)\norg.apache.spark.ml.classification.LogisticRegressionModel$LogisticRegressionModelWriter.saveImpl(LogisticRegression.scala:1316)\norg.apache.spark.ml.util.MLWriter.save(ReadWrite.scala:168)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.$anonfun$saveImpl$5(Pipeline.scala:257)\norg.apache.spark.ml.MLEvents.withSaveInstanceEvent(events.scala:174)\norg.apache.spark.ml.MLEvents.withSaveInstanceEvent$(events.scala:169)\norg.apache.spark.ml.util.Instrumentation.withSaveInstanceEvent(Instrumentation.scala:42)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.$anonfun$saveImpl$4(Pipeline.scala:257)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.$anonfun$saveImpl$4$adapted(Pipeline.scala:254)\nscala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)\nscala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)\nscala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.$anonfun$saveImpl$1(Pipeline.scala:254)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.$anonfun$saveImpl$1$adapted(Pipeline.scala:247)\norg.apache.spark.ml.util.Instrumentation$.$anonfun$instrumented$1(Instrumentation.scala:191)\nscala.util.Try$.apply(Try.scala:213)\norg.apache.spark.ml.util.Instrumentation$.instrumented(Instrumentation.scala:191)\norg.apache.spark.ml.Pipeline$SharedReadWrite$.saveImpl(Pipeline.scala:247)\norg.apache.spark.ml.PipelineModel$PipelineModelWriter.saveImpl(Pipeline.scala:346)\norg.apache.spark.ml.util.MLWriter.save(ReadWrite.scala:168)",
+      "started_at_epoch_ms": 1796108724672,
+      "adaptive_update_count": 2,
+      "ended_at_epoch_ms": 1796108726067
+    },
+    "6": {
+      "execution_id": 6,
+      "description": "parquet at <unknown>:0",
+      "details": "org.apache.spark.sql.DataFrameWriter.parquet(DataFrameWriter.scala:802)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\njava.base/java.lang.reflect.Method.invoke(Unknown Source)\npy4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\npy4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\npy4j.Gateway.invoke(Gateway.java:282)\npy4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\npy4j.commands.CallCommand.execute(CallCommand.java:79)\npy4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)\npy4j.ClientServerConnection.run(ClientServerConnection.java:106)\njava.base/java.lang.Thread.run(Unknown Source)",
+      "started_at_epoch_ms": 1796109522712,
+      "adaptive_update_count": 2,
+      "ended_at_epoch_ms": 1796109540730
+    },
+    "7": {
+      "execution_id": 7,
+      "description": "count at <unknown>:0",
+      "details": "org.apache.spark.sql.Dataset.count(Dataset.scala:3615)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\njava.base/java.lang.reflect.Method.invoke(Unknown Source)\npy4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\npy4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\npy4j.Gateway.invoke(Gateway.java:282)\npy4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\npy4j.commands.CallCommand.execute(CallCommand.java:79)\npy4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)\npy4j.ClientServerConnection.run(ClientServerConnection.java:106)\njava.base/java.lang.Thread.run(Unknown Source)",
+      "started_at_epoch_ms": 1796109541485,
+      "adaptive_update_count": 3,
+      "ended_at_epoch_ms": 1796109571868
+    }
+  },
+  "stage_to_sql_execution": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "5": 0,
+    "6": 0,
+    "4": 0,
+    "7": 1,
+    "9": 1,
+    "8": 1,
+    "12": 1,
+    "10": 1,
+    "11": 1,
+    "13": 2,
+    "15": 2,
+    "14": 2,
+    "16": 2,
+    "17": 2,
+    "18": 2,
+    "22": 3,
+    "23": 3,
+    "40": 4,
+    "42": 4,
+    "41": 4,
+    "45": 5,
+    "46": 5,
+    "47": 5,
+    "70": 6,
+    "71": 6,
+    "72": 7,
+    "73": 7,
+    "74": 7,
+    "75": 7,
+    "76": 7
+  }
+}

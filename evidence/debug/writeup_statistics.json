@@ -1,0 +1,37 @@
+{
+  "source": "Existing artifacts only; no new model fitting or performance trial",
+  "selected_files": [
+    {
+      "name": "740.parquet",
+      "bytes": 27965251
+    },
+    {
+      "name": "741.parquet",
+      "bytes": 30673473
+    }
+  ],
+  "selected_parquet_bytes": 58638724,
+  "available_rack_parquet_bytes": 435820768,
+  "training_rows": 96991,
+  "training_anomaly_fraction": 0.015279768225917869,
+  "wrapper_elapsed_seconds": 1289.596693,
+  "application_end_epoch_ms": 1796109648876,
+  "task_statistics": {
+    "50": {
+      "task_count": 200,
+      "min_wall_seconds": 1.044,
+      "median_wall_seconds": 2.064,
+      "p95_wall_seconds": 6.206249999999993,
+      "max_wall_seconds": 109.84,
+      "tasks_with_nonzero_shuffle_read": 2
+    },
+    "56": {
+      "task_count": 200,
+      "min_wall_seconds": 1.416,
+      "median_wall_seconds": 1.8555000000000001,
+      "p95_wall_seconds": 2.3125999999999998,
+      "max_wall_seconds": 2.813,
+      "tasks_with_nonzero_shuffle_read": 200
+    }
+  }
+}

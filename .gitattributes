@@ -1,0 +1,2 @@
+# Preserve recorded evidence exactly, including Spark's original whitespace.
+evidence/debug/** -text -whitespace

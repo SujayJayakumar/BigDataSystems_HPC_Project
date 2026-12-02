@@ -24,11 +24,13 @@ Requirements: Docker Desktop with Compose, Python 3.10+ for the download/extract
 4. Run the schema / label summary:
    - `docker compose run --rm spark /opt/spark/bin/spark-submit --master 'local[*]' /workspace/src/inspect_dataset.py`
 5. Run the full median-imputation baseline and keep the Spark UI reachable at `http://localhost:4040` while it runs:
-   - `docker compose run --rm --service-ports spark /opt/spark/bin/spark-submit --driver-memory 8g --master 'local[*]' /workspace/src/run_baseline.py`
+   - `docker compose run --rm --service-ports spark /opt/spark/bin/spark-submit --driver-memory 2g --master 'local[2]' /workspace/src/run_baseline.py`
 6. Run the row-drop comparison:
-   - `docker compose run --rm --service-ports spark /opt/spark/bin/spark-submit --driver-memory 8g --master 'local[*]' /workspace/src/run_baseline.py --strategy drop`
+   - `docker compose run --rm --service-ports spark /opt/spark/bin/spark-submit --driver-memory 2g --master 'local[2]' /workspace/src/run_baseline.py --strategy drop`
 
 For a repeatable smoke run on the already-extracted example rack, use `--data /workspace/data/raw/parquet/rack_37 --max-files 15`. This is only a development check, not a project result. The default complete run reads all extracted nodes.
+
+Use the Docker commands above directly from the repository directory in PowerShell, Bash, or a macOS terminal. The redundant `.ps1` and `.sh` launchers have been removed. The commands use a 2 GB driver and two local worker threads. The current Windows host has about 8 GB RAM and Docker has about 4 GB; the previous 8 GB driver request exceeded Docker's available memory. Adjust `--driver-memory` and `--master` to match the execution environment. This resource correction is not a measured pipeline optimization.
 
 ## Outputs and evidence
 
@@ -36,8 +38,11 @@ For a repeatable smoke run on the already-extracted example rack, use `--data /w
 - `outputs/median/baseline_metrics.json` or `outputs/drop/baseline_metrics.json`: label handling, split dates, timing, and test PR-AUC.
 - `outputs/median/baseline_scores/` or `outputs/drop/baseline_scores/`: test risk scores and alert/monitor decisions, partitioned by target year and month.
 - `outputs/median/top_feature_weights.csv` or `outputs/drop/top_feature_weights.csv`: largest absolute logistic coefficients, a basic model explanation.
+- `outputs/experiment_runs.jsonl`: an appended record for each successful run, including UTC timestamps, command-line parameters, input file paths and sizes, effective Spark settings, and metrics.
 - `evidence/`: keep Spark UI / plan captures and comparison notes here.
 - `data/processed/`: reserved for cleaned analysis-ready Parquet tables in later pipeline steps.
+
+Each successful baseline run prints a readable summary after saving the metrics. Its recorded run time ends before summary printing and history recording. Rerunning a strategy still replaces that strategy's model, scores, and latest metrics. To preserve separate experiment artifacts, give each experiment a distinct `--output` directory; its history file is written under that directory. Paths and sizes in the history identify the selected files but are not content checksums. The history records completed runs, not failed attempts, and does not establish a controlled performance comparison by itself.
 
 ## Project questions and next steps
 
@@ -56,3 +61,25 @@ docker compose run --rm spark /opt/spark/bin/spark-submit --master 'local[*]' /w
 ```
 
 This reads the saved sample metrics, prints five largest feature weights, and displays a few saved held-out risk scores. It does not fit the model again. The full baseline command above takes much longer.
+
+To display only saved metrics, plain Python is sufficient; Spark and Docker are not required:
+
+```bash
+python src/show_baseline_demo.py --output outputs/median --summary-only
+```
+
+The existing two-file, two-iteration debugging run is stored separately. To inspect that run:
+
+```bash
+python src/show_baseline_demo.py --output evidence/debug/smoke_outputs/median --summary-only
+```
+
+Displaying saved metrics does not append a new experiment or rerun training.
+
+## Recorded experiment evidence
+
+[WRITEUP.md](WRITEUP.md) contains the recorded results and their limitations. A reviewed snapshot of the two-file diagnostic evidence is included with it: metrics, stage counters, physical plans, the Spark event log, screenshots, and a derived timing chart. Raw input data, trained-model files, score Parquet tables, and private course documents remain local.
+
+Git attributes preserve the recorded debug evidence byte-for-byte and leave Spark's original log and plan whitespace intact.
+
+The writeup compiler is `evidence/tools/compile_writeup.py`. It uses Python and Matplotlib to rebuild the tables and chart from the published snapshot. Running it does not train a model or run a new performance trial.

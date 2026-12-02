@@ -1,0 +1,159 @@
+== Physical Plan ==
+AdaptiveSparkPlan (28)
++- == Current Plan ==
+   HashAggregate (16)
+   +- ShuffleQueryStage (15)
+      +- Exchange (14)
+         +- * HashAggregate (13)
+            +- * Project (12)
+               +- * Filter (11)
+                  +- Window (10)
+                     +- * Sort (9)
+                        +- AQEShuffleRead (8)
+                           +- ShuffleQueryStage (7), Statistics(sizeInBytes=6.3 MiB, rowCount=1.65E+5)
+                              +- Exchange (6)
+                                 +- * Project (5)
+                                    +- * Filter (4)
+                                       +- * Project (3)
+                                          +- * ColumnarToRow (2)
+                                             +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (27)
+   +- Exchange (26)
+      +- HashAggregate (25)
+         +- Project (24)
+            +- Filter (23)
+               +- Window (22)
+                  +- Sort (21)
+                     +- Exchange (20)
+                        +- Project (19)
+                           +- Filter (18)
+                              +- Project (17)
+                                 +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [timestamp#0, value#353]
+Batched: true
+Location: InMemoryFileIndex [file:/workspace/data/raw/parquet/rack_37/740.parquet, ... 1 entries]
+ReadSchema: struct<timestamp:timestamp,value:int>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [timestamp#0, value#353]
+
+(3) Project [codegen id : 1]
+Output [3]: [timestamp#0, value#353, input_file_name() AS _path#790]
+Input [2]: [timestamp#0, value#353]
+
+(4) Filter [codegen id : 1]
+Input [3]: [timestamp#0, value#353, _path#790]
+Condition : isnotnull(timestamp#0)
+
+(5) Project [codegen id : 1]
+Output [3]: [timestamp#0, value#353, regexp_extract(_path#790, ([^/\\]+)\.parquet$, 1) AS node_id#1188]
+Input [3]: [timestamp#0, value#353, _path#790]
+
+(6) Exchange
+Input [3]: [timestamp#0, value#353, node_id#1188]
+Arguments: hashpartitioning(node_id#1188, 200), ENSURE_REQUIREMENTS, [plan_id=73]
+
+(7) ShuffleQueryStage
+Output [3]: [timestamp#0, value#353, node_id#1188]
+Arguments: 0
+
+(8) AQEShuffleRead
+Input [3]: [timestamp#0, value#353, node_id#1188]
+Arguments: coalesced
+
+(9) Sort [codegen id : 2]
+Input [3]: [timestamp#0, value#353, node_id#1188]
+Arguments: [node_id#1188 ASC NULLS FIRST, timestamp#0 ASC NULLS FIRST], false, 0
+
+(10) Window
+Input [3]: [timestamp#0, value#353, node_id#1188]
+Arguments: [lead(timestamp#0, 1, null) windowspecdefinition(node_id#1188, timestamp#0 ASC NULLS FIRST, specifiedwindowframe(RowFrame, 1, 1)) AS target_time#1984, lead(value#353, 1, null) windowspecdefinition(node_id#1188, timestamp#0 ASC NULLS FIRST, specifiedwindowframe(RowFrame, 1, 1)) AS _target_status#2383], [node_id#1188], [timestamp#0 ASC NULLS FIRST]
+
+(11) Filter [codegen id : 3]
+Input [5]: [timestamp#0, value#353, node_id#1188, target_time#1984, _target_status#2383]
+Condition : _target_status#2383 IN (0,1,2)
+
+(12) Project [codegen id : 3]
+Output [1]: [target_time#1984]
+Input [5]: [timestamp#0, value#353, node_id#1188, target_time#1984, _target_status#2383]
+
+(13) HashAggregate [codegen id : 3]
+Input [1]: [target_time#1984]
+Keys: []
+Functions [2]: [partial_min(target_time#1984), partial_max(target_time#1984)]
+Aggregate Attributes [2]: [min#4770, max#4771]
+Results [2]: [min#4772, max#4773]
+
+(14) Exchange
+Input [2]: [min#4772, max#4773]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=143]
+
+(15) ShuffleQueryStage
+Output [2]: [min#4772, max#4773]
+Arguments: 1
+
+(16) HashAggregate
+Input [2]: [min#4772, max#4773]
+Keys: []
+Functions [2]: [min(target_time#1984), max(target_time#1984)]
+Aggregate Attributes [2]: [min(target_time#1984)#4368, max(target_time#1984)#4370]
+Results [2]: [min(target_time#1984)#4368 AS lo#4369, max(target_time#1984)#4370 AS hi#4371]
+
+(17) Project
+Output [3]: [timestamp#0, value#353, input_file_name() AS _path#790]
+Input [2]: [timestamp#0, value#353]
+
+(18) Filter
+Input [3]: [timestamp#0, value#353, _path#790]
+Condition : isnotnull(timestamp#0)
+
+(19) Project
+Output [3]: [timestamp#0, value#353, regexp_extract(_path#790, ([^/\\]+)\.parquet$, 1) AS node_id#1188]
+Input [3]: [timestamp#0, value#353, _path#790]
+
+(20) Exchange
+Input [3]: [timestamp#0, value#353, node_id#1188]
+Arguments: hashpartitioning(node_id#1188, 200), ENSURE_REQUIREMENTS, [plan_id=33]
+
+(21) Sort
+Input [3]: [timestamp#0, value#353, node_id#1188]
+Arguments: [node_id#1188 ASC NULLS FIRST, timestamp#0 ASC NULLS FIRST], false, 0
+
+(22) Window
+Input [3]: [timestamp#0, value#353, node_id#1188]
+Arguments: [lead(timestamp#0, 1, null) windowspecdefinition(node_id#1188, timestamp#0 ASC NULLS FIRST, specifiedwindowframe(RowFrame, 1, 1)) AS target_time#1984, lead(value#353, 1, null) windowspecdefinition(node_id#1188, timestamp#0 ASC NULLS FIRST, specifiedwindowframe(RowFrame, 1, 1)) AS _target_status#2383], [node_id#1188], [timestamp#0 ASC NULLS FIRST]
+
+(23) Filter
+Input [5]: [timestamp#0, value#353, node_id#1188, target_time#1984, _target_status#2383]
+Condition : _target_status#2383 IN (0,1,2)
+
+(24) Project
+Output [1]: [target_time#1984]
+Input [5]: [timestamp#0, value#353, node_id#1188, target_time#1984, _target_status#2383]
+
+(25) HashAggregate
+Input [1]: [target_time#1984]
+Keys: []
+Functions [2]: [partial_min(target_time#1984), partial_max(target_time#1984)]
+Aggregate Attributes [2]: [min#4770, max#4771]
+Results [2]: [min#4772, max#4773]
+
+(26) Exchange
+Input [2]: [min#4772, max#4773]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=40]
+
+(27) HashAggregate
+Input [2]: [min#4772, max#4773]
+Keys: []
+Functions [2]: [min(target_time#1984), max(target_time#1984)]
+Aggregate Attributes [2]: [min(target_time#1984)#4368, max(target_time#1984)#4370]
+Results [2]: [min(target_time#1984)#4368 AS lo#4369, max(target_time#1984)#4370 AS hi#4371]
+
+(28) AdaptiveSparkPlan
+Output [2]: [lo#4369, hi#4371]
+Arguments: isFinalPlan=false
+

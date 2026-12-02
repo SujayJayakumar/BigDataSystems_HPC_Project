@@ -1,0 +1,82 @@
+ Container bigdatasystems_hpc_project-spark-run-582f255f10c0 Creating 
+ Container bigdatasystems_hpc_project-spark-run-582f255f10c0 Created 
+26/12/01 06:59:30 INFO SparkContext: Running Spark version 3.5.3
+26/12/01 06:59:30 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/01 06:59:30 INFO SparkContext: Java version 11.0.24
+26/12/01 06:59:30 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 06:59:30 INFO ResourceUtils: ==============================================================
+26/12/01 06:59:30 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 06:59:30 INFO ResourceUtils: ==============================================================
+26/12/01 06:59:30 INFO SparkContext: Submitted application: m100-next-interval-risk-baseline
+26/12/01 06:59:30 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 06:59:30 INFO ResourceProfile: Limiting resource is cpu
+26/12/01 06:59:30 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 06:59:30 INFO SecurityManager: Changing view acls to: root
+26/12/01 06:59:30 INFO SecurityManager: Changing modify acls to: root
+26/12/01 06:59:30 INFO SecurityManager: Changing view acls groups to: 
+26/12/01 06:59:30 INFO SecurityManager: Changing modify acls groups to: 
+26/12/01 06:59:30 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/01 06:59:31 INFO Utils: Successfully started service 'sparkDriver' on port 36977.
+26/12/01 06:59:31 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 06:59:31 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 06:59:31 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 06:59:31 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 06:59:31 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 06:59:31 INFO DiskBlockManager: Created local directory at /workspace/data/tmp/blockmgr-f54cf7cb-472c-4a74-b77c-d6d11e469fb4
+26/12/01 06:59:31 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/12/01 06:59:31 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 06:59:31 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/01 06:59:31 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 06:59:31 INFO Executor: Starting executor ID driver on host a3131a1d182f
+26/12/01 06:59:31 INFO Executor: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/01 06:59:31 INFO Executor: Java version 11.0.24
+26/12/01 06:59:31 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/01 06:59:31 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@110c733b for default.
+26/12/01 06:59:31 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33047.
+26/12/01 06:59:31 INFO NettyBlockTransferService: Server created on a3131a1d182f:33047
+26/12/01 06:59:31 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 06:59:31 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, a3131a1d182f, 33047, None)
+26/12/01 06:59:31 INFO BlockManagerMasterEndpoint: Registering block manager a3131a1d182f:33047 with 1048.8 MiB RAM, BlockManagerId(driver, a3131a1d182f, 33047, None)
+26/12/01 06:59:31 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, a3131a1d182f, 33047, None)
+26/12/01 06:59:31 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, a3131a1d182f, 33047, None)
+26/12/01 06:59:32 INFO SingleEventLogFileWriter: Logging events to file:/workspace/evidence/debug/events/local-1796108371672.inprogress
+INPUT_FILES=2
+SENSOR_FEATURES=392
+TARGET_TIME_RANGE=2020-05-11 17:45:00 .. 2022-09-28 21:45:00; TRAIN_END=2022-01-10 20:33:00; VALID_END=2022-05-21 09:09:00
+26/12/01 06:59:52 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/01 07:03:31 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS
+26/12/01 07:04:10 WARN MemoryStore: Not enough space to cache rdd_97_1 in memory! (computed 177.4 MiB so far)
+26/12/01 07:04:10 WARN BlockManager: Persisting block rdd_97_1 to disk instead.
+26/12/01 07:05:54 WARN DAGScheduler: Broadcasting large task binary with size 1038.9 KiB
+26/12/01 07:12:26 WARN DAGScheduler: Broadcasting large task binary with size 1059.3 KiB
+26/12/01 07:18:44 WARN DAGScheduler: Broadcasting large task binary with size 1257.1 KiB
+26/12/01 07:19:02 WARN DAGScheduler: Broadcasting large task binary with size 1051.0 KiB
+{
+  "input_files": 2,
+  "sensor_feature_count": 392,
+  "usable_feature_count": 392,
+  "all_missing_in_train": [],
+  "nagios_label_mapping": "next value 0 (OK) -> normal; 1 (WARNING) or 2 (CRITICAL) -> anomaly; 3 (UNKNOWN) and null excluded",
+  "train_label_counts": {
+    "0.0": 95509,
+    "1.0": 1482
+  },
+  "target_time_min": "2020-05-11T17:45:00",
+  "target_time_max": "2022-09-28T21:45:00",
+  "train_end": "2022-01-10T20:33:00",
+  "validation_end": "2022-05-21T09:09:00",
+  "cleaning_strategy": "median",
+  "model": "class-weighted Spark ML LogisticRegression; telemetry at t predicts next recorded interval",
+  "test_pr_auc": 0.12348984344221357,
+  "baseline_threshold": 0.5,
+  "max_iterations": 2,
+  "test_rows": 24794,
+  "fit_seconds": 283.15334272384644,
+  "total_seconds": 1201.4174716472626,
+  "interpretation_note": "Nagios status is an operational label, not a confirmed hardware-fault cause."
+}
+SAVED_SCORES=/workspace/evidence/debug/smoke_outputs/median/baseline_scores
+SAVED_METRICS=/workspace/evidence/debug/smoke_outputs/median/baseline_metrics.json
+SAVED_COEFFICIENTS=/workspace/evidence/debug/smoke_outputs/median/top_feature_weights.csv
+SPARK_UI=http://localhost:4040 (available while this run is active)
+DEBUG_UI_READY=local-1796108371672

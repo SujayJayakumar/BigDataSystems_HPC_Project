@@ -1,0 +1,122 @@
+ Network bigdatasystems_hpc_project_default Creating 
+ Network bigdatasystems_hpc_project_default Creating 
+ Network bigdatasystems_hpc_project_default Created 
+ Network bigdatasystems_hpc_project_default Created 
+ Container bigdatasystems_hpc_project-spark-run-47f926a85035 Creating 
+ Container bigdatasystems_hpc_project-spark-run-47f926a85035 Created 
+26/12/01 06:57:32 INFO SparkContext: Running Spark version 3.5.3
+26/12/01 06:57:32 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/01 06:57:32 INFO SparkContext: Java version 11.0.24
+26/12/01 06:57:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 06:57:32 INFO ResourceUtils: ==============================================================
+26/12/01 06:57:32 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 06:57:32 INFO ResourceUtils: ==============================================================
+26/12/01 06:57:32 INFO SparkContext: Submitted application: m100-environment-check
+26/12/01 06:57:32 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 06:57:32 INFO ResourceProfile: Limiting resource is cpu
+26/12/01 06:57:32 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 06:57:32 INFO SecurityManager: Changing view acls to: root
+26/12/01 06:57:32 INFO SecurityManager: Changing modify acls to: root
+26/12/01 06:57:32 INFO SecurityManager: Changing view acls groups to: 
+26/12/01 06:57:32 INFO SecurityManager: Changing modify acls groups to: 
+26/12/01 06:57:32 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/01 06:57:32 INFO Utils: Successfully started service 'sparkDriver' on port 46411.
+26/12/01 06:57:32 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 06:57:32 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 06:57:32 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 06:57:32 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 06:57:32 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 06:57:32 INFO DiskBlockManager: Created local directory at /workspace/data/tmp/blockmgr-83542634-43ac-43de-abb2-025c6fad3f66
+26/12/01 06:57:32 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/12/01 06:57:32 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 06:57:33 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/01 06:57:33 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 06:57:33 INFO Executor: Starting executor ID driver on host 6696d2f9e85d
+26/12/01 06:57:33 INFO Executor: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/01 06:57:33 INFO Executor: Java version 11.0.24
+26/12/01 06:57:33 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/01 06:57:33 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@3500dccb for default.
+26/12/01 06:57:33 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38433.
+26/12/01 06:57:33 INFO NettyBlockTransferService: Server created on 6696d2f9e85d:38433
+26/12/01 06:57:33 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 06:57:33 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 6696d2f9e85d, 38433, None)
+26/12/01 06:57:33 INFO BlockManagerMasterEndpoint: Registering block manager 6696d2f9e85d:38433 with 1048.8 MiB RAM, BlockManagerId(driver, 6696d2f9e85d, 38433, None)
+26/12/01 06:57:33 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 6696d2f9e85d, 38433, None)
+26/12/01 06:57:33 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 6696d2f9e85d, 38433, None)
+26/12/01 06:57:35 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/12/01 06:57:35 INFO SharedState: Warehouse path is 'file:/workspace/spark-warehouse'.
+26/12/01 06:57:38 INFO CodeGenerator: Code generated in 398.61517 ms
+26/12/01 06:57:38 INFO DAGScheduler: Registering RDD 3 (first at /workspace/evidence/debug/verify_spark.py:8) as input to shuffle 0
+26/12/01 06:57:38 INFO DAGScheduler: Got map stage job 0 (first at /workspace/evidence/debug/verify_spark.py:8) with 2 output partitions
+26/12/01 06:57:38 INFO DAGScheduler: Final stage: ShuffleMapStage 0 (first at /workspace/evidence/debug/verify_spark.py:8)
+26/12/01 06:57:38 INFO DAGScheduler: Parents of final stage: List()
+26/12/01 06:57:38 INFO DAGScheduler: Missing parents: List()
+26/12/01 06:57:38 INFO DAGScheduler: Submitting ShuffleMapStage 0 (MapPartitionsRDD[3] at first at /workspace/evidence/debug/verify_spark.py:8), which has no missing parents
+26/12/01 06:57:38 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 15.5 KiB, free 1048.8 MiB)
+26/12/01 06:57:39 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 7.4 KiB, free 1048.8 MiB)
+26/12/01 06:57:39 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 6696d2f9e85d:38433 (size: 7.4 KiB, free: 1048.8 MiB)
+26/12/01 06:57:39 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1585
+26/12/01 06:57:39 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 0 (MapPartitionsRDD[3] at first at /workspace/evidence/debug/verify_spark.py:8) (first 15 tasks are for partitions Vector(0, 1))
+26/12/01 06:57:39 INFO TaskSchedulerImpl: Adding task set 0.0 with 2 tasks resource profile 0
+26/12/01 06:57:39 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (6696d2f9e85d, executor driver, partition 0, PROCESS_LOCAL, 9113 bytes) 
+26/12/01 06:57:39 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (6696d2f9e85d, executor driver, partition 1, PROCESS_LOCAL, 9113 bytes) 
+26/12/01 06:57:39 INFO Executor: Running task 1.0 in stage 0.0 (TID 1)
+26/12/01 06:57:39 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+26/12/01 06:57:39 INFO CodeGenerator: Code generated in 48.870875 ms
+26/12/01 06:57:39 INFO Executor: Finished task 1.0 in stage 0.0 (TID 1). 1928 bytes result sent to driver
+26/12/01 06:57:39 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 1885 bytes result sent to driver
+26/12/01 06:57:39 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 455 ms on 6696d2f9e85d (executor driver) (1/2)
+26/12/01 06:57:39 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 430 ms on 6696d2f9e85d (executor driver) (2/2)
+26/12/01 06:57:39 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/01 06:57:39 INFO DAGScheduler: ShuffleMapStage 0 (first at /workspace/evidence/debug/verify_spark.py:8) finished in 0.779 s
+26/12/01 06:57:39 INFO DAGScheduler: looking for newly runnable stages
+26/12/01 06:57:39 INFO DAGScheduler: running: Set()
+26/12/01 06:57:39 INFO DAGScheduler: waiting: Set()
+26/12/01 06:57:39 INFO DAGScheduler: failed: Set()
+26/12/01 06:57:39 INFO CodeGenerator: Code generated in 19.99366 ms
+26/12/01 06:57:39 INFO SparkContext: Starting job: first at /workspace/evidence/debug/verify_spark.py:8
+26/12/01 06:57:39 INFO DAGScheduler: Got job 1 (first at /workspace/evidence/debug/verify_spark.py:8) with 1 output partitions
+26/12/01 06:57:39 INFO DAGScheduler: Final stage: ResultStage 2 (first at /workspace/evidence/debug/verify_spark.py:8)
+26/12/01 06:57:39 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 1)
+26/12/01 06:57:39 INFO DAGScheduler: Missing parents: List()
+26/12/01 06:57:39 INFO DAGScheduler: Submitting ResultStage 2 (MapPartitionsRDD[6] at first at /workspace/evidence/debug/verify_spark.py:8), which has no missing parents
+26/12/01 06:57:39 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 14.3 KiB, free 1048.8 MiB)
+26/12/01 06:57:39 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 6.5 KiB, free 1048.8 MiB)
+26/12/01 06:57:39 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 6696d2f9e85d:38433 (size: 6.5 KiB, free: 1048.8 MiB)
+26/12/01 06:57:39 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1585
+26/12/01 06:57:39 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 2 (MapPartitionsRDD[6] at first at /workspace/evidence/debug/verify_spark.py:8) (first 15 tasks are for partitions Vector(0))
+26/12/01 06:57:39 INFO TaskSchedulerImpl: Adding task set 2.0 with 1 tasks resource profile 0
+26/12/01 06:57:39 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 2) (6696d2f9e85d, executor driver, partition 0, NODE_LOCAL, 8999 bytes) 
+26/12/01 06:57:39 INFO Executor: Running task 0.0 in stage 2.0 (TID 2)
+26/12/01 06:57:39 INFO ShuffleBlockFetcherIterator: Getting 2 (132.0 B) non-empty blocks including 2 (132.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/01 06:57:39 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 10 ms
+26/12/01 06:57:39 INFO CodeGenerator: Code generated in 13.120002 ms
+26/12/01 06:57:39 INFO Executor: Finished task 0.0 in stage 2.0 (TID 2). 4086 bytes result sent to driver
+26/12/01 06:57:39 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 2) in 148 ms on 6696d2f9e85d (executor driver) (1/1)
+26/12/01 06:57:39 INFO TaskSchedulerImpl: Removed TaskSet 2.0, whose tasks have all completed, from pool 
+26/12/01 06:57:39 INFO DAGScheduler: ResultStage 2 (first at /workspace/evidence/debug/verify_spark.py:8) finished in 0.174 s
+26/12/01 06:57:39 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/01 06:57:39 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished
+26/12/01 06:57:39 INFO DAGScheduler: Job 1 finished: first at /workspace/evidence/debug/verify_spark.py:8, took 0.223234 s
+26/12/01 06:57:39 INFO BlockManagerInfo: Removed broadcast_0_piece0 on 6696d2f9e85d:38433 in memory (size: 7.4 KiB, free: 1048.8 MiB)
+{
+  "purpose": "Environment readiness; synthetic data; not a project result",
+  "spark_version": "3.5.3",
+  "master": "local[2]",
+  "driver_memory": "2g",
+  "rows": 1000,
+  "sum": 499500,
+  "status": "passed"
+}
+26/12/01 06:57:40 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/01 06:57:40 INFO SparkUI: Stopped Spark web UI at http://6696d2f9e85d:4040
+26/12/01 06:57:40 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/01 06:57:40 INFO MemoryStore: MemoryStore cleared
+26/12/01 06:57:40 INFO BlockManager: BlockManager stopped
+26/12/01 06:57:40 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/01 06:57:40 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/01 06:57:40 INFO SparkContext: Successfully stopped SparkContext
+26/12/01 06:57:40 INFO ShutdownHookManager: Shutdown hook called
+26/12/01 06:57:40 INFO ShutdownHookManager: Deleting directory /workspace/data/tmp/spark-78e4c83c-03c5-4e55-aa52-4effeb75aa72/pyspark-f2e18611-b178-4c29-84e8-b34706c240ad
+26/12/01 06:57:40 INFO ShutdownHookManager: Deleting directory /tmp/spark-440077c8-2bd3-4b4f-849f-e0ed1c3b4719
+26/12/01 06:57:40 INFO ShutdownHookManager: Deleting directory /workspace/data/tmp/spark-78e4c83c-03c5-4e55-aa52-4effeb75aa72

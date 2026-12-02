@@ -1,0 +1,80 @@
+{
+  "purpose": "Debug existing baseline on two files with two solver iterations; not final research or optimization evidence",
+  "application_id": "local-1796108371672",
+  "exit_code": 0,
+  "input_files": 2,
+  "solver_iterations": 2,
+  "test_rows": 24794,
+  "fit_seconds": 283.15334272384644,
+  "total_seconds": 1201.4174716472626,
+  "completed_stage_count": 43,
+  "slowest_completed_stages": [
+    {
+      "stageId": 50,
+      "attemptId": 0,
+      "name": "rdd at BinaryClassificationEvaluator.scala:131",
+      "numTasks": 200,
+      "executorRunTime": 752317,
+      "jvmGcTime": 50161,
+      "inputBytes": 0,
+      "shuffleReadBytes": 174964137,
+      "shuffleWriteBytes": 0,
+      "diskBytesSpilled": 15720691,
+      "wall_seconds": 390.887
+    },
+    {
+      "stageId": 56,
+      "attemptId": 0,
+      "name": "combineByKey at BinaryClassificationMetrics.scala:191",
+      "numTasks": 200,
+      "executorRunTime": 380708,
+      "jvmGcTime": 1612,
+      "inputBytes": 0,
+      "shuffleReadBytes": 380526,
+      "shuffleWriteBytes": 4455426,
+      "diskBytesSpilled": 0,
+      "wall_seconds": 191.559
+    },
+    {
+      "stageId": 27,
+      "attemptId": 0,
+      "name": "treeAggregate at Summarizer.scala:233",
+      "numTasks": 2,
+      "executorRunTime": 114180,
+      "jvmGcTime": 3104,
+      "inputBytes": 0,
+      "shuffleReadBytes": 174964137,
+      "shuffleWriteBytes": 0,
+      "diskBytesSpilled": 15720691,
+      "wall_seconds": 60.842
+    },
+    {
+      "stageId": 21,
+      "attemptId": 0,
+      "name": "approxQuantile at Imputer.scala:176",
+      "numTasks": 2,
+      "executorRunTime": 105103,
+      "jvmGcTime": 13544,
+      "inputBytes": 0,
+      "shuffleReadBytes": 174964137,
+      "shuffleWriteBytes": 0,
+      "diskBytesSpilled": 15720691,
+      "wall_seconds": 55.663
+    },
+    {
+      "stageId": 29,
+      "attemptId": 0,
+      "name": "treeAggregate at RDDLossFunction.scala:61",
+      "numTasks": 2,
+      "executorRunTime": 95359,
+      "jvmGcTime": 3978,
+      "inputBytes": 0,
+      "shuffleReadBytes": 174964137,
+      "shuffleWriteBytes": 0,
+      "diskBytesSpilled": 15720691,
+      "wall_seconds": 55.553
+    }
+  ],
+  "optimization_comparison_available": false,
+  "final_project_evaluation_available": false
+}

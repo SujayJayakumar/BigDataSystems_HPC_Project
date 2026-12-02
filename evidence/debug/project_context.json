@@ -1,0 +1,12 @@
+{
+  "description": "Technical context for the published diagnostic snapshot; private course documents are not included.",
+  "environment_observed": {
+    "host_memory_bytes": 8362713088,
+    "docker_memory_bytes": 3990482944,
+    "docker_cpus": 8,
+    "spark_image": "m100-spark:3.5.3",
+    "original_driver_request": "8g",
+    "debug_launch_default": "2g, local[2]"
+  },
+  "scale_target_fraction_of_host_memory": 0.1
+}

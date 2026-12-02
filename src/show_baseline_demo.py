@@ -5,30 +5,38 @@ import csv
 import json
 from pathlib import Path
 
-from pyspark.sql import SparkSession
+from experiment_results import format_summary
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', default='/workspace/outputs/median')
     parser.add_argument('--rows', type=int, default=8)
+    parser.add_argument('--summary-only', action='store_true',
+                        help='Print saved metrics without starting Spark or reading score tables')
     args = parser.parse_args()
     root = Path(args.output)
     metrics_path = root / 'baseline_metrics.json'
     weights_path = root / 'top_feature_weights.csv'
     scores_path = root / 'baseline_scores'
 
-    if not metrics_path.is_file() or not weights_path.is_file() or not scores_path.is_dir():
-        raise SystemExit(f'Completed baseline artifacts not found under {root}. Run the baseline first.')
+    if not metrics_path.is_file():
+        raise SystemExit(f'Completed baseline metrics not found under {root}. Run the baseline first.')
 
     metrics = json.loads(metrics_path.read_text(encoding='utf-8'))
-    print('COMPLETED SPARK BASELINE')
-    for key in ('input_files', 'sensor_feature_count', 'test_rows', 'test_pr_auc', 'total_seconds', 'model'):
-        print(f'{key}: {metrics[key]}')
+    print(format_summary(metrics))
+    print(f'METRICS_PATH={metrics_path}')
+    if args.summary_only:
+        return
+
+    if not weights_path.is_file() or not scores_path.is_dir():
+        raise SystemExit(f'Completed model weights and score tables not found under {root}.')
     print('\nTOP ABSOLUTE LOGISTIC COEFFICIENTS (first-pass feature explanation)')
     with weights_path.open(newline='', encoding='utf-8') as source:
         for row in list(csv.DictReader(source))[:5]:
             print(f"{row['feature']}: {float(row['coefficient']):+.6f}")
+
+    from pyspark.sql import SparkSession
 
     spark = SparkSession.builder.appName('m100-baseline-output-demo').getOrCreate()
     spark.sparkContext.setLogLevel('ERROR')

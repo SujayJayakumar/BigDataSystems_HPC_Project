@@ -1,0 +1,71 @@
+{
+  "recorded_at_utc": "2026-12-01T07:08:33.200943+00:00",
+  "source_doi": "10.5281/zenodo.7541722",
+  "purpose": "Single rack for debugging only; not the full dataset or final experimental corpus",
+  "archive": "37.tar",
+  "archive_bytes": 435834880,
+  "verified_md5": "357f8d854509b06b21333f9f71526761",
+  "verification_method": "Existing scripts/download_m100.py download_one verified size and MD5 before final rename",
+  "parquet_files": [
+    {
+      "name": "740.parquet",
+      "bytes": 27965251
+    },
+    {
+      "name": "741.parquet",
+      "bytes": 30673473
+    },
+    {
+      "name": "743.parquet",
+      "bytes": 28181123
+    },
+    {
+      "name": "744.parquet",
+      "bytes": 28129397
+    },
+    {
+      "name": "745.parquet",
+      "bytes": 28516276
+    },
+    {
+      "name": "746.parquet",
+      "bytes": 31992293
+    },
+    {
+      "name": "747.parquet",
+      "bytes": 28152653
+    },
+    {
+      "name": "750.parquet",
+      "bytes": 30257276
+    },
+    {
+      "name": "751.parquet",
+      "bytes": 29266322
+    },
+    {
+      "name": "752.parquet",
+      "bytes": 30753569
+    },
+    {
+      "name": "753.parquet",
+      "bytes": 28620622
+    },
+    {
+      "name": "755.parquet",
+      "bytes": 28766251
+    },
+    {
+      "name": "756.parquet",
+      "bytes": 27045807
+    },
+    {
+      "name": "757.parquet",
+      "bytes": 27681949
+    },
+    {
+      "name": "758.parquet",
+      "bytes": 29818506
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "bigdatasystems_hpc_project",
+  "networks": {
+    "default": {
+      "name": "bigdatasystems_hpc_project_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "spark": {
+      "build": {
+        "context": "C:\\code\\bigdata\\project\\bigdatasystems_hpc_Project",
+        "dockerfile": "Dockerfile"
+      },
+      "command": [
+        "sleep",
+        "infinity"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "SPARK_LOCAL_DIRS": "/workspace/data/tmp"
+      },
+      "image": "m100-spark:3.5.3",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 4040,
+          "published": "4040",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "C:\\code\\bigdata\\project\\bigdatasystems_hpc_Project",
+          "target": "/workspace",
+          "bind": {}
+        }
+      ],
+      "working_dir": "/workspace"
+    }
+  }
+}

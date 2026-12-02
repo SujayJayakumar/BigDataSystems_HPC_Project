@@ -1,0 +1,68 @@
+{
+  "recorded_at_utc": "2026-12-01T07:04:52.200383+00:00",
+  "tool": "OpenAI Codex",
+  "assistance": [
+    "Read existing code and course materials through the authenticated Chrome CDP session",
+    "Recover approved joint proposal and instructor feedback",
+    "Build existing Dockerfile and verify environment",
+    "Correct launch helpers whose 8g driver request exceeded the actual Docker memory limit",
+    "Download and checksum-verify one real source rack for debugging",
+    "Run the unchanged baseline on two files with two iterations; extract raw plans and stage counters",
+    "Fix CRLF line endings that made the Bash launcher fail parsing in Linux; require LF for shell scripts.",
+    "Retain task-relevant primary source text and downloads; remove discovery snapshots with unrelated course grades/profile material."
+  ],
+  "changed_source_files": [
+    "README.md",
+    "scripts/run_baseline.ps1",
+    "scripts/run_baseline.sh",
+    ".gitattributes"
+  ],
+  "core_model_code_changed": false,
+  "final_report_generated": false,
+  "final_presentation_generated": false,
+  "coursework_submitted": false,
+  "pending_scope_question": "Whether newer written instructor guidance permits broader AI assistance",
+  "note": "This is a factual assistance log, not a substitute for the students required AI-use statement.",
+  "debug_run_exit_code": 0,
+  "debug_run_summary": "evidence/debug/run-summary.json",
+  "maintenance": [
+    {
+      "date": "2026-12-02",
+      "changes": [
+        "Remove redundant PowerShell and Bash launchers and unused shell-only Git attributes",
+        "Add standard-library result summary and completed-run JSONL history",
+        "Add saved-metrics display without Spark"
+      ],
+      "validation": [
+        "Python syntax",
+        "Docker baseline CLI import/help",
+        "Display existing diagnostic metrics",
+        "Append history using temporary verification records"
+      ],
+      "new_model_training": false,
+      "new_performance_measurement": false,
+      "report_or_presentation_authored": false
+    },
+    {
+      "date": "2026-12-02",
+      "changes": [
+        "Compile existing recorded experiment results into WRITEUP.md",
+        "Derive task-duration summaries from the original Spark event log",
+        "Plot the five longest recorded stages with Matplotlib"
+      ],
+      "writeup_compiled_with_ai": true,
+      "new_model_training": false,
+      "new_performance_measurement": false,
+      "optimized_result_available": false,
+      "final_project_report_complete": false,
+      "validation": [
+        "Numbers derived from saved JSON/CSV/events",
+        "Task counts, executor totals and shuffle totals matched recorded stage data",
+        "All local document links resolve",
+        "Timing chart visually inspected",
+        "Repeated compilation preserves the document and raw evidence"
+      ]
+    }
+  ],
+  "writeup_compiled_with_ai": true
+}

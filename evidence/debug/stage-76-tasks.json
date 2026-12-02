@@ -1,0 +1,65 @@
+[
+  {
+    "taskId": 1851,
+    "index": 0,
+    "attempt": 0,
+    "partitionId": 0,
+    "launchTime": "2026-12-01T07:19:30.104GMT",
+    "duration": 1738,
+    "executorId": "driver",
+    "host": "a3131a1d182f",
+    "status": "SUCCESS",
+    "taskLocality": "NODE_LOCAL",
+    "speculative": false,
+    "accumulatorUpdates": [],
+    "taskMetrics": {
+      "executorDeserializeTime": 5,
+      "executorDeserializeCpuTime": 5459979,
+      "executorRunTime": 1708,
+      "executorCpuTime": 280750399,
+      "resultSize": 4038,
+      "jvmGcTime": 0,
+      "resultSerializationTime": 11,
+      "memoryBytesSpilled": 0,
+      "diskBytesSpilled": 0,
+      "peakExecutionMemory": 0,
+      "inputMetrics": {
+        "bytesRead": 0,
+        "recordsRead": 0
+      },
+      "outputMetrics": {
+        "bytesWritten": 0,
+        "recordsWritten": 0
+      },
+      "shuffleReadMetrics": {
+        "remoteBlocksFetched": 0,
+        "localBlocksFetched": 200,
+        "fetchWaitTime": 0,
+        "remoteBytesRead": 0,
+        "remoteBytesReadToDisk": 0,
+        "localBytesRead": 11206,
+        "recordsRead": 200,
+        "remoteReqsDuration": 0,
+        "shufflePushReadMetrics": {
+          "corruptMergedBlockChunks": 0,
+          "mergedFetchFallbackCount": 0,
+          "remoteMergedBlocksFetched": 0,
+          "localMergedBlocksFetched": 0,
+          "remoteMergedChunksFetched": 0,
+          "localMergedChunksFetched": 0,
+          "remoteMergedBytesRead": 0,
+          "localMergedBytesRead": 0,
+          "remoteMergedReqsDuration": 0
+        }
+      },
+      "shuffleWriteMetrics": {
+        "bytesWritten": 0,
+        "writeTime": 0,
+        "recordsWritten": 0
+      }
+    },
+    "executorLogs": {},
+    "schedulerDelay": 14,
+    "gettingResultTime": 0
+  }
+]

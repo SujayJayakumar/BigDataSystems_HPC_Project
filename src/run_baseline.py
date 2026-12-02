@@ -3,8 +3,10 @@
 import argparse
 import json
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from experiment_results import format_summary, record_completed_run
 
 from pyspark import StorageLevel
 from pyspark.ml import Pipeline
@@ -32,6 +34,7 @@ def main():
     ap.add_argument('--threshold', type=float, default=0.5)
     ap.add_argument('--max-iter', type=int, default=10)
     args = ap.parse_args()
+    started_at = datetime.now(timezone.utc).isoformat()
     started = time.time()
     output = Path(args.output) / args.strategy
     output.mkdir(parents=True, exist_ok=True)
@@ -155,7 +158,22 @@ def main():
             'interpretation_note': 'Nagios status is an operational label, not a confirmed hardware-fault cause.'
         }
         (output / 'baseline_metrics.json').write_text(json.dumps(metrics, indent=2), encoding='utf-8')
-        print(json.dumps(metrics, indent=2))
+        print(format_summary(metrics))
+        history_path = record_completed_run(
+            args.output,
+            metrics=metrics,
+            parameters=vars(args),
+            inputs=[{'path': str(p.relative_to(root)), 'bytes': p.stat().st_size} for p in files],
+            spark_settings={
+                'version': spark.version,
+                'master': spark.sparkContext.master,
+                'driver_memory': spark.sparkContext.getConf().get('spark.driver.memory', 'default'),
+                'shuffle_partitions': spark.conf.get('spark.sql.shuffle.partitions'),
+                'adaptive_execution_enabled': spark.conf.get('spark.sql.adaptive.enabled'),
+            },
+            started_at=started_at,
+        )
+        print(f'SAVED_EXPERIMENT_HISTORY={history_path}')
         print(f'SAVED_SCORES={score_path}')
         print(f'SAVED_METRICS={output / "baseline_metrics.json"}')
         print(f'SAVED_COEFFICIENTS={output / "top_feature_weights.csv"}')

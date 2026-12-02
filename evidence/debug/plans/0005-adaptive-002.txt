@@ -1,0 +1,45 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- == Final Plan ==
+   Execute InsertIntoHadoopFsRelationCommand (5)
+   +- WriteFiles (4)
+      +- ShuffleQueryStage (3), Statistics(sizeInBytes=6.4 KiB, rowCount=1)
+         +- Exchange (2)
+            +- LocalTableScan (1)
++- == Initial Plan ==
+   Execute InsertIntoHadoopFsRelationCommand (7)
+   +- WriteFiles (6)
+      +- Exchange (2)
+         +- LocalTableScan (1)
+
+
+(1) LocalTableScan
+Output [5]: [numClasses#31204, numFeatures#31205, interceptVector#31206, coefficientMatrix#31207, isMultinomial#31208]
+Arguments: [numClasses#31204, numFeatures#31205, interceptVector#31206, coefficientMatrix#31207, isMultinomial#31208]
+
+(2) Exchange
+Input [5]: [numClasses#31204, numFeatures#31205, interceptVector#31206, coefficientMatrix#31207, isMultinomial#31208]
+Arguments: SinglePartition, REPARTITION_BY_NUM, [plan_id=996]
+
+(3) ShuffleQueryStage
+Output [5]: [numClasses#31204, numFeatures#31205, interceptVector#31206, coefficientMatrix#31207, isMultinomial#31208]
+Arguments: 0
+
+(4) WriteFiles
+Input [5]: [numClasses#31204, numFeatures#31205, interceptVector#31206, coefficientMatrix#31207, isMultinomial#31208]
+
+(5) Execute InsertIntoHadoopFsRelationCommand
+Input: []
+Arguments: file:/workspace/evidence/debug/smoke_outputs/median/model/stages/2_LogisticRegression_e1061568e17c/data, false, Parquet, [path=/workspace/evidence/debug/smoke_outputs/median/model/stages/2_LogisticRegression_e1061568e17c/data], ErrorIfExists, [numClasses, numFeatures, interceptVector, coefficientMatrix, isMultinomial]
+
+(6) WriteFiles
+Input [5]: [numClasses#31204, numFeatures#31205, interceptVector#31206, coefficientMatrix#31207, isMultinomial#31208]
+
+(7) Execute InsertIntoHadoopFsRelationCommand
+Input: []
+Arguments: file:/workspace/evidence/debug/smoke_outputs/median/model/stages/2_LogisticRegression_e1061568e17c/data, false, Parquet, [path=/workspace/evidence/debug/smoke_outputs/median/model/stages/2_LogisticRegression_e1061568e17c/data], ErrorIfExists, [numClasses, numFeatures, interceptVector, coefficientMatrix, isMultinomial]
+
+(8) AdaptiveSparkPlan
+Output: []
+Arguments: isFinalPlan=true
+
