@@ -1,2 +1,8 @@
+* text=auto
 # Preserve recorded evidence exactly, including Spark's original whitespace.
 evidence/debug/** -text -whitespace
+results/study/evidence/** -text -whitespace
+results/study/unit_tests.log -text -whitespace
+*.pdf binary
+*.pptx binary
+*.png binary

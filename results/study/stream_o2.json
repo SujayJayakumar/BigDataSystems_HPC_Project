@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "profile": "optimized",
+  "started_at_utc": "2026-12-02T15:19:26.769494+00:00",
+  "elapsed_seconds": 18.95932867100055,
+  "model_load_seconds_excluded": 11.636148538993439,
+  "input_rows_expected": 396768,
+  "final_records": 396768,
+  "final_groups": 4192,
+  "source_files_expected": 8,
+  "final_snapshot": "/workspace/outputs/final/systems/stream_o2/snapshots/batch-000000",
+  "source_files_processed": 8,
+  "source_files_reconciled": true,
+  "progress_input_rows": 396768,
+  "nonempty_microbatches": 1,
+  "total_progress_records": 1,
+  "snapshots_written": 1,
+  "trigger_duration_ms": [
+    13937
+  ],
+  "max_files_per_trigger": 8,
+  "source_feed": {
+    "path": "/workspace/data/processed/study/layouts/stream_optimized",
+    "construction_seconds": 56.85985074500786,
+    "row_signature": {
+      "rows": 396768,
+      "hash_a_sum": "128794125353004569328",
+      "hash_b_sum": "-4187411801898563616671"
+    },
+    "files": 8,
+    "bytes": 57050976,
+    "file_names": [
+      "part-00000-af998b2b-f240-4b7b-9985-6a973c389756-c000.snappy.parquet",
+      "part-00001-af998b2b-f240-4b7b-9985-6a973c389756-c000.snappy.parquet",
+      "part-00002-af998b2b-f240-4b7b-9985-6a973c389756-c000.snappy.parquet",
+      "part-00003-af998b2b-f240-4b7b-9985-6a973c389756-c000.snappy.parquet",
+      "part-00004-af998b2b-f240-4b7b-9985-6a973c389756-c000.snappy.parquet",
+      "part-00005-af998b2b-f240-4b7b-9985-6a973c389756-c000.snappy.parquet",
+      "part-00006-af998b2b-f240-4b7b-9985-6a973c389756-c000.snappy.parquet",
+      "part-00007-af998b2b-f240-4b7b-9985-6a973c389756-c000.snappy.parquet"
+    ]
+  },
+  "manifest_fingerprint": "a177792ccd5a1834bc37d709b0ebbf1e2d6a6c8aa95abd73586f3580d2e5e107",
+  "model_bundle_fingerprint": "0e24f2400d7104a451a079db4e3c3a201026d94a57e6bc172959423ed0d7520e",
+  "policy_fingerprint": "4c5d36323d6302a5fb7befd37095a399d0c659a51c51a85f40de2bb74e63000e",
+  "spark": {
+    "version": "3.5.3",
+    "master": "local[2]",
+    "driver_memory": "2g",
+    "shuffle_partitions": "8",
+    "adaptive_enabled": "true",
+    "session_timezone": "UTC"
+  },
+  "parameters": {
+    "data": "/workspace/data/processed/study",
+    "layouts": "/workspace/data/processed/study/layouts",
+    "profile": "optimized",
+    "model": "/workspace/outputs/final/models/lr_current_median",
+    "output": "/workspace/outputs/final/systems/stream_o2",
+    "evidence": "/workspace/outputs/final/systems/stream_o2/evidence",
+    "hold_ui": 120
+  },
+  "termination": "availableNow bounded replay plus exact source-file and final-record reconciliation",
+  "semantics": "Precomputed causal feature rows; fixed model; complete-mode per-node/day risk aggregates; no watermark or late-row dropping.",
+  "sink": "Versioned complete Parquet snapshots; latest.json pointer replaced after each successful write on the local filesystem. No distributed transaction or fault-injection claim.",
+  "comparison_caveat": "All source files exist before start. Input layout and snapshot cadence change together; this measures bounded throughput, not live-arrival latency. Feature computation and source sharding are separate setup costs."
+}

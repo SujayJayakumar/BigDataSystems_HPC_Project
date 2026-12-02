@@ -1,0 +1,12 @@
+{
+  "application_id": "local-1796222324099",
+  "name": "m100-train-lr_current_drop",
+  "captured_at": "2026-12-02T14:39:45.785Z",
+  "slowest_stage": 4,
+  "stage_wall_seconds": 3.799,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png"
+  ]
+}

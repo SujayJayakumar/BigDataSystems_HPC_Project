@@ -1,0 +1,22 @@
+{
+  "racks": ["17", "37"],
+  "sensors": [
+    "ambient_avg", "total_power_avg", "p0_power_avg", "p1_power_avg",
+    "p0_vdd_temp_avg", "p1_vdd_temp_avg", "p0_mem_power_avg", "p1_mem_power_avg",
+    "dimm0_temp_avg", "dimm8_temp_avg", "gpu0_core_temp_avg", "gpu0_mem_temp_avg",
+    "gpu1_core_temp_avg", "gpu1_mem_temp_avg", "fan0_0_avg", "ps0_input_power_avg"
+  ],
+  "target_seconds": 900,
+  "history_seconds": 3600,
+  "train_fraction": 0.7,
+  "validation_end_fraction": 0.85,
+  "heldout_every_nth_node": 5,
+  "shuffle_partitions": 8,
+  "logistic_iterations": 20,
+  "gbt_iterations": 8,
+  "gbt_depth": 3,
+  "seed": 42,
+  "false_alert_budget_per_node_day": 0.5,
+  "threshold_grid": [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0],
+  "score_bins": 10000
+}

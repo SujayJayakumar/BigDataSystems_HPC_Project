@@ -1,85 +1,66 @@
-# M100 HPC Node Health Risk Application
+# M100 node risk and PySpark systems study
 
-Team: Sujay Jayakumar and Yi Hung Lim | EN.601 Big Data Systems, Section 02
+Sujay Jayakumar and Yi Hung Lim · Big Data Systems, Option B
 
-This is the implementation for the approved Option B project. It uses the public M100 supercomputer node telemetry dataset. The 24.8 GB source is split into rack archives and has one Parquet file per node (980+ nodes), 15-minute telemetry summaries, and Nagios operational status labels. Source data is kept out of Git. The dataset is CC BY 4.0; see the citation below.
+Predict the next **15-minute Nagios anomaly status** from HPC telemetry. Python/PySpark prepares causal features, trains models separately, and loads saved models for batch scoring or bounded Structured Streaming replay. The system comparison changes Parquet layout, score reuse and streaming batch size while keeping the trained logistic model fixed.
 
-## What the first baseline does
+Start with the compact [writeup](WRITEUP.md) ([PDF](WRITEUP.pdf)), [final slides](presentation/deliverables/M100_Final.pptx), and [demo notes](presentation/NOTES.md). Recorded metrics, all trial times, plots and correctness results are in [results/study](results/study). Display them without Spark or training:
 
-The starter pipeline scans the Parquet files with Spark, treats each node's file as its time series, and uses the telemetry at time *t* to predict the next recorded Nagios status. In the observed sample, the `value` field contains 0, 2, 3, and null. The baseline maps Nagios 0 (OK) to normal and 1 (WARNING) or 2 (CRITICAL) to anomaly; it excludes 3 (UNKNOWN) and missing target labels. This is an operational prediction target, not proof of a hardware fault.
-
-The baseline uses a chronological 70/15/15 train/validation/test split, median imputation plus missingness flags by default, and a class-weighted Spark ML logistic regression. It reports test PR-AUC, writes scored test rows as Parquet partitioned by target year/month, and saves the model's largest logistic coefficients as a first-pass explanation. The `drop` option runs the comparison that drops rows missing any selected sensor field. Threshold calibration, one-hour rolling features, the stronger tree model, node/time stability analysis, and Spark tuning are planned next steps; they are not claimed as completed by this initial baseline.
-
-## Setup (Windows or macOS)
-
-Requirements: Docker Desktop with Compose, Python 3.10+ for the download/extraction helpers, and enough free disk for the source archives and extracted data. The official Apache Spark 3.5.3 Python image keeps Spark and Java consistent across Windows and macOS (including Apple Silicon). Do not commit `data/` or generated outputs.
-
-1. Build the portable Spark image once: `docker compose build spark` (uses the pinned NumPy and Pandas dependencies required by Spark ML).
-2. Download and verify the Zenodo archives (safe to rerun; verified archives are skipped):
-   - Windows PowerShell: `python scripts/download_m100.py`
-   - macOS/Linux: `python3 scripts/download_m100.py`
-3. Extract all rack archives:
-   - Windows: `python scripts/extract_dataset.py`
-   - macOS/Linux: `python3 scripts/extract_dataset.py`
-4. Run the schema / label summary:
-   - `docker compose run --rm spark /opt/spark/bin/spark-submit --master 'local[*]' /workspace/src/inspect_dataset.py`
-5. Run the full median-imputation baseline and keep the Spark UI reachable at `http://localhost:4040` while it runs:
-   - `docker compose run --rm --service-ports spark /opt/spark/bin/spark-submit --driver-memory 2g --master 'local[2]' /workspace/src/run_baseline.py`
-6. Run the row-drop comparison:
-   - `docker compose run --rm --service-ports spark /opt/spark/bin/spark-submit --driver-memory 2g --master 'local[2]' /workspace/src/run_baseline.py --strategy drop`
-
-For a repeatable smoke run on the already-extracted example rack, use `--data /workspace/data/raw/parquet/rack_37 --max-files 15`. This is only a development check, not a project result. The default complete run reads all extracted nodes.
-
-Use the Docker commands above directly from the repository directory in PowerShell, Bash, or a macOS terminal. The redundant `.ps1` and `.sh` launchers have been removed. The commands use a 2 GB driver and two local worker threads. The current Windows host has about 8 GB RAM and Docker has about 4 GB; the previous 8 GB driver request exceeded Docker's available memory. Adjust `--driver-memory` and `--master` to match the execution environment. This resource correction is not a measured pipeline optimization.
-
-## Outputs and evidence
-
-- `outputs/median/model/` or `outputs/drop/model/`: fitted Spark ML pipeline.
-- `outputs/median/baseline_metrics.json` or `outputs/drop/baseline_metrics.json`: label handling, split dates, timing, and test PR-AUC.
-- `outputs/median/baseline_scores/` or `outputs/drop/baseline_scores/`: test risk scores and alert/monitor decisions, partitioned by target year and month.
-- `outputs/median/top_feature_weights.csv` or `outputs/drop/top_feature_weights.csv`: largest absolute logistic coefficients, a basic model explanation.
-- `outputs/experiment_runs.jsonl`: an appended record for each successful run, including UTC timestamps, command-line parameters, input file paths and sizes, effective Spark settings, and metrics.
-- `evidence/`: keep Spark UI / plan captures and comparison notes here.
-- `data/processed/`: reserved for cleaned analysis-ready Parquet tables in later pipeline steps.
-
-Each successful baseline run prints a readable summary after saving the metrics. Its recorded run time ends before summary printing and history recording. Rerunning a strategy still replaces that strategy's model, scores, and latest metrics. To preserve separate experiment artifacts, give each experiment a distinct `--output` directory; its history file is written under that directory. Paths and sizes in the history identify the selected files but are not content checksums. The history records completed runs, not failed attempts, and does not establish a controlled performance comparison by itself.
-
-## Project questions and next steps
-
-The approved questions are whether cleaning choices change risk predictions, whether prior one-hour rolling features improve next-interval prediction, and whether performance / feature explanations remain stable across held-out nodes and later months. Phase 2 establishes the baseline and captures the slowest stage, physical plan, run time, and output. Phase 3 can use those measurements to choose and evaluate one targeted Spark optimization. No tuning claim should be made before collecting the baseline evidence.
-
-## Data citation
-
-Borghesi, A. et al. (2023). *M100 dataset: time-aggregated data for anomaly detection*. Zenodo. https://doi.org/10.5281/zenodo.7541722. CC BY 4.0.
-
-## Quick presentation demo
-
-To show the saved baseline result without retraining, run:
-
-```bash
-docker compose run --rm spark /opt/spark/bin/spark-submit --master 'local[*]' /workspace/src/show_baseline_demo.py
+```text
+python tools/show_results.py
 ```
 
-This reads the saved sample metrics, prints five largest feature weights, and displays a few saved held-out risk scores. It does not fit the model again. The full baseline command above takes much longer.
+## Reproduce
 
-To display only saved metrics, plain Python is sufficient; Spark and Docker are not required:
+Requires Docker Compose and host Python 3.10+. Run from this directory. The pinned image supplies Spark 3.5.3, Java 11, Python 3.8, NumPy and pandas. Allow several GB of disk; the measured configuration uses a 2 GB driver and two local task threads inside roughly 4 GB Docker memory.
 
-```bash
-python src/show_baseline_demo.py --output outputs/median --summary-only
+```text
+docker compose build spark
+python scripts/download_m100.py --racks 17 37
+python scripts/extract_dataset.py --racks 17 37
+python tools/execute.py --name prepare --script prepare_data.py --evidence outputs/final/prepare/evidence
+python tools/run_models.py
+python tools/run_systems.py
 ```
 
-The existing two-file, two-iteration debugging run is stored separately. To inspect that run:
+Use fresh evidence/output directories for a new experiment. Preparation refuses an existing receipt. The study runners resume successful recorded cases and preserve failed attempts; they do not silently overwrite measured trials. For an entirely new study, move the old `outputs/final` and `results/study` aside first. Keep trials sequential. The optional UI observer connects to an existing Chrome CDP session on port 9222; metrics and logs remain valid if screenshots are unavailable.
 
-```bash
-python src/show_baseline_demo.py --output evidence/debug/smoke_outputs/median --summary-only
+Separate single-model commands, with distinct output folders:
+
+```text
+python tools/execute.py --name train --script train_model.py --evidence outputs/manual/train -- --output /workspace/outputs/manual/model --features current --cleaning median --model logistic
+python tools/execute.py --name score --script score_model.py --evidence outputs/manual/score -- --model /workspace/outputs/manual/model --output /workspace/outputs/manual/test --execution optimized
+python tools/execute.py --name latest --script score_model.py --evidence outputs/manual/latest -- --model /workspace/outputs/manual/model --output /workspace/outputs/manual/latest_scores --latest
 ```
 
-Displaying saved metrics does not append a new experiment or rerun training.
+`train_model.py` uses training and validation only. `score_model.py` loads preprocessing, model, calibrator and alert policy; it never trains. `--latest` uses the latest raw observations without future labels. For a separate replay, after layout construction:
 
-## Recorded experiment evidence
+```text
+python tools/execute.py --name replay --script replay_stream.py --evidence outputs/manual/replay -- --model /workspace/outputs/manual/model --profile optimized --output /workspace/outputs/manual/replay_output
+```
 
-[WRITEUP.md](WRITEUP.md) contains the recorded results and their limitations. A reviewed snapshot of the two-file diagnostic evidence is included with it: metrics, stage counters, physical plans, the Spark event log, screenshots, and a derived timing chart. Raw input data, trained-model files, score Parquet tables, and private course documents remain local.
+## Folders and tools
 
-Git attributes preserve the recorded debug evidence byte-for-byte and leave Spark's original log and plan whitespace intact.
+| Location | Purpose |
+| --- | --- |
+| `configs/study.json` | Frozen sensors, splits, model settings and policy grid |
+| `src/m100/` | Shared I/O, causal features, model helpers, evaluation and Spark evidence |
+| `src/prepare_data.py`, `train_model.py`, `score_model.py` | Separate preparation, fitting and prediction commands |
+| `src/build_layouts.py`, `replay_stream.py`, `validate_results.py`, `check_stability.py` | Equivalent storage layouts, bounded stream, output checks and feature stability |
+| `tools/` | Sequential experiment runners, Chrome CDP capture and report/result tools |
+| `tests/` | Causality, exact target horizon, split isolation and scoring-without-fit checks |
+| `data/` | Public source manifest; downloaded/processed data are local and ignored |
+| `outputs/` | Local models, score Parquet, checkpoints, full logs and event logs; ignored |
+| `results/study/` | Published experiment metrics, figures and evidence snapshot |
+| `presentation/` | Editable slides, JavaScript source and brief speaker/demo notes |
+| `evidence/debug/`, `results/legacy/` | Historical diagnostic record; excluded from new speedup calculations |
 
-The writeup compiler is `evidence/tools/compile_writeup.py`. It uses Python and Matplotlib to rebuild the tables and chart from the published snapshot. Running it does not train a model or run a new performance trial.
+Spark SQL/windows prepare features; Spark ML fits LR/GBT and calibration; Snappy Parquet stores tables; Structured Streaming handles replay/checkpoints; Docker pins the runtime. All Spark application code is Python. Node/PptxGenJS is used only for slides and Chrome capture. No Kafka broker is required for the file-source replay.
+
+The study processes 32 nodes and 16 predefined channels. Streaming consumes precomputed causal feature rows and measures bounded throughput. See the writeup for exact populations, costs, correctness tolerances and limitations. `src/run_baseline.py` and `show_baseline_demo.py` retain the older diagnostic workflow; use the separate commands above for the completed study.
+
+Tests: `docker compose run --rm spark /opt/spark/bin/spark-submit --driver-memory 2g --master "local[2]" /workspace/tests/test_workflow.py`.
+
+To rebuild the report, install `matplotlib` and `reportlab`, then run `python tools/build_report.py`. For editable slides, use Node 22+, run `npm ci` in `presentation/source`, then `node build_deck.cjs`. Rebuilding documents reads results without rerunning Spark. The deck's PDF was exported and visually checked in PowerPoint.
+
+Data: Borghesi et al. (2023), [M100 anomaly-detection dataset](https://doi.org/10.5281/zenodo.7541722), CC BY 4.0. AI assistance is disclosed in [AI_USAGE.md](AI_USAGE.md). No coursework was submitted automatically.

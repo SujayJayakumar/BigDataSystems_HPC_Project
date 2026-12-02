@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-02T14:25:30.440563+00:00",
+  "config": {
+    "racks": [
+      "17",
+      "37"
+    ],
+    "sensors": [
+      "ambient_avg",
+      "total_power_avg",
+      "p0_power_avg",
+      "p1_power_avg",
+      "p0_vdd_temp_avg",
+      "p1_vdd_temp_avg",
+      "p0_mem_power_avg",
+      "p1_mem_power_avg",
+      "dimm0_temp_avg",
+      "dimm8_temp_avg",
+      "gpu0_core_temp_avg",
+      "gpu0_mem_temp_avg",
+      "gpu1_core_temp_avg",
+      "gpu1_mem_temp_avg",
+      "fan0_0_avg",
+      "ps0_input_power_avg"
+    ],
+    "target_seconds": 900,
+    "history_seconds": 3600,
+    "train_fraction": 0.7,
+    "validation_end_fraction": 0.85,
+    "heldout_every_nth_node": 5,
+    "shuffle_partitions": 8,
+    "logistic_iterations": 20,
+    "gbt_iterations": 8,
+    "gbt_depth": 3,
+    "seed": 42,
+    "false_alert_budget_per_node_day": 0.5,
+    "threshold_grid": [
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+    ],
+    "score_bins": 10000
+  },
+  "input_files": [
+    {
+      "path": "rack_17/340.parquet",
+      "bytes": 31625684
+    },
+    {
+      "path": "rack_17/343.parquet",
+      "bytes": 29060799
+    },
+    {
+      "path": "rack_17/344.parquet",
+      "bytes": 30343944
+    },
+    {
+      "path": "rack_17/345.parquet",
+      "bytes": 30926115
+    },
+    {
+      "path": "rack_17/346.parquet",
+      "bytes": 30121307
+    },
+    {
+      "path": "rack_17/348.parquet",
+      "bytes": 29876744
+    },
+    {
+      "path": "rack_17/349.parquet",
+      "bytes": 30260790
+    },
+    {
+      "path": "rack_17/350.parquet",
+      "bytes": 30166727
+    },
+    {
+      "path": "rack_17/351.parquet",
+      "bytes": 30171973
+    },
+    {
+      "path": "rack_17/352.parquet",
+      "bytes": 29838565
+    },
+    {
+      "path": "rack_17/353.parquet",
+      "bytes": 29844937
+    },
+    {
+      "path": "rack_17/354.parquet",
+      "bytes": 28269287
+    },
+    {
+      "path": "rack_17/355.parquet",
+      "bytes": 29364036
+    },
+    {
+      "path": "rack_17/356.parquet",
+      "bytes": 29548208
+    },
+    {
+      "path": "rack_17/357.parquet",
+      "bytes": 30787175
+    },
+    {
+      "path": "rack_17/358.parquet",
+      "bytes": 29090713
+    },
+    {
+      "path": "rack_17/359.parquet",
+      "bytes": 30543040
+    },
+    {
+      "path": "rack_37/740.parquet",
+      "bytes": 27965251
+    },
+    {
+      "path": "rack_37/741.parquet",
+      "bytes": 30673473
+    },
+    {
+      "path": "rack_37/743.parquet",
+      "bytes": 28181123
+    },
+    {
+      "path": "rack_37/744.parquet",
+      "bytes": 28129397
+    },
+    {
+      "path": "rack_37/745.parquet",
+      "bytes": 28516276
+    },
+    {
+      "path": "rack_37/746.parquet",
+      "bytes": 31992293
+    },
+    {
+      "path": "rack_37/747.parquet",
+      "bytes": 28152653
+    },
+    {
+      "path": "rack_37/750.parquet",
+      "bytes": 30257276
+    },
+    {
+      "path": "rack_37/751.parquet",
+      "bytes": 29266322
+    },
+    {
+      "path": "rack_37/752.parquet",
+      "bytes": 30753569
+    },
+    {
+      "path": "rack_37/753.parquet",
+      "bytes": 28620622
+    },
+    {
+      "path": "rack_37/755.parquet",
+      "bytes": 28766251
+    },
+    {
+      "path": "rack_37/756.parquet",
+      "bytes": 27045807
+    },
+    {
+      "path": "rack_37/757.parquet",
+      "bytes": 27681949
+    },
+    {
+      "path": "rack_37/758.parquet",
+      "bytes": 29818506
+    }
+  ],
+  "input_bytes": 945660812,
+  "nodes": [
+    "340",
+    "343",
+    "344",
+    "345",
+    "346",
+    "348",
+    "349",
+    "350",
+    "351",
+    "352",
+    "353",
+    "354",
+    "355",
+    "356",
+    "357",
+    "358",
+    "359",
+    "740",
+    "741",
+    "743",
+    "744",
+    "745",
+    "746",
+    "747",
+    "750",
+    "751",
+    "752",
+    "753",
+    "755",
+    "756",
+    "757",
+    "758"
+  ],
+  "heldout_nodes": [
+    "340",
+    "348",
+    "353",
+    "358",
+    "744",
+    "751",
+    "757"
+  ],
+  "target_time_min": "2020-05-11T14:45:00",
+  "target_time_max": "2022-09-28T21:45:00",
+  "train_end": "2022-01-10T19:39:00",
+  "validation_end": "2022-05-21T08:42:00",
+  "base_features": [
+    "ambient_avg",
+    "total_power_avg",
+    "p0_power_avg",
+    "p1_power_avg",
+    "p0_vdd_temp_avg",
+    "p1_vdd_temp_avg",
+    "p0_mem_power_avg",
+    "p1_mem_power_avg",
+    "dimm0_temp_avg",
+    "dimm8_temp_avg",
+    "gpu0_core_temp_avg",
+    "gpu0_mem_temp_avg",
+    "gpu1_core_temp_avg",
+    "gpu1_mem_temp_avg",
+    "fan0_0_avg",
+    "ps0_input_power_avg"
+  ],
+  "rolling_features": [
+    "ambient_avg",
+    "total_power_avg",
+    "p0_power_avg",
+    "p1_power_avg",
+    "p0_vdd_temp_avg",
+    "p1_vdd_temp_avg",
+    "p0_mem_power_avg",
+    "p1_mem_power_avg",
+    "dimm0_temp_avg",
+    "dimm8_temp_avg",
+    "gpu0_core_temp_avg",
+    "gpu0_mem_temp_avg",
+    "gpu1_core_temp_avg",
+    "gpu1_mem_temp_avg",
+    "fan0_0_avg",
+    "ps0_input_power_avg",
+    "ambient_avg__mean1h",
+    "ambient_avg__range1h",
+    "ambient_avg__trend1h",
+    "total_power_avg__mean1h",
+    "total_power_avg__range1h",
+    "total_power_avg__trend1h",
+    "p0_power_avg__mean1h",
+    "p0_power_avg__range1h",
+    "p0_power_avg__trend1h",
+    "p1_power_avg__mean1h",
+    "p1_power_avg__range1h",
+    "p1_power_avg__trend1h",
+    "p0_vdd_temp_avg__mean1h",
+    "p0_vdd_temp_avg__range1h",
+    "p0_vdd_temp_avg__trend1h",
+    "p1_vdd_temp_avg__mean1h",
+    "p1_vdd_temp_avg__range1h",
+    "p1_vdd_temp_avg__trend1h",
+    "p0_mem_power_avg__mean1h",
+    "p0_mem_power_avg__range1h",
+    "p0_mem_power_avg__trend1h",
+    "p1_mem_power_avg__mean1h",
+    "p1_mem_power_avg__range1h",
+    "p1_mem_power_avg__trend1h",
+    "dimm0_temp_avg__mean1h",
+    "dimm0_temp_avg__range1h",
+    "dimm0_temp_avg__trend1h",
+    "dimm8_temp_avg__mean1h",
+    "dimm8_temp_avg__range1h",
+    "dimm8_temp_avg__trend1h",
+    "gpu0_core_temp_avg__mean1h",
+    "gpu0_core_temp_avg__range1h",
+    "gpu0_core_temp_avg__trend1h",
+    "gpu0_mem_temp_avg__mean1h",
+    "gpu0_mem_temp_avg__range1h",
+    "gpu0_mem_temp_avg__trend1h",
+    "gpu1_core_temp_avg__mean1h",
+    "gpu1_core_temp_avg__range1h",
+    "gpu1_core_temp_avg__trend1h",
+    "gpu1_mem_temp_avg__mean1h",
+    "gpu1_mem_temp_avg__range1h",
+    "gpu1_mem_temp_avg__trend1h",
+    "fan0_0_avg__mean1h",
+    "fan0_0_avg__range1h",
+    "fan0_0_avg__trend1h",
+    "ps0_input_power_avg__mean1h",
+    "ps0_input_power_avg__range1h",
+    "ps0_input_power_avg__trend1h"
+  ],
+  "feature_definition": "Current sensors plus trailing inclusive 3600-second means, max-minus-min ranges, and current-minus-oldest-observed slopes per elapsed hour; no future sensor values.",
+  "target_definition": "Next recorded Nagios value 0 versus 1/2, with an exact 900-second horizon. Unknown/missing targets and other gaps excluded.",
+  "fingerprint": "a177792ccd5a1834bc37d709b0ebbf1e2d6a6c8aa95abd73586f3580d2e5e107"
+}

@@ -1,0 +1,43 @@
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- InMemoryTableScan (1)
+      +- InMemoryRelation (2)
+            +- * Project (6)
+               +- * Filter (5)
+                  +- * ColumnarToRow (4)
+                     +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [17]: [label#68, ambient_avg#2, total_power_avg#3, p0_power_avg#4, p1_power_avg#5, p0_vdd_temp_avg#6, p1_vdd_temp_avg#7, p0_mem_power_avg#8, p1_mem_power_avg#9, dimm0_temp_avg#10, dimm8_temp_avg#11, gpu0_core_temp_avg#12, gpu0_mem_temp_avg#13, gpu1_core_temp_avg#14, gpu1_mem_temp_avg#15, fan0_0_avg#16, ps0_input_power_avg#17]
+Arguments: [label#68, ambient_avg#2, total_power_avg#3, p0_power_avg#4, p1_power_avg#5, p0_vdd_temp_avg#6, p1_vdd_temp_avg#7, p0_mem_power_avg#8, p1_mem_power_avg#9, dimm0_temp_avg#10, dimm8_temp_avg#11, gpu0_core_temp_avg#12, gpu0_mem_temp_avg#13, gpu1_core_temp_avg#14, gpu1_mem_temp_avg#15, fan0_0_avg#16, ps0_input_power_avg#17]
+
+(2) InMemoryRelation
+Arguments: [label#68, ambient_avg#2, total_power_avg#3, p0_power_avg#4, p1_power_avg#5, p0_vdd_temp_avg#6, p1_vdd_temp_avg#7, p0_mem_power_avg#8, p1_mem_power_avg#9, dimm0_temp_avg#10, dimm8_temp_avg#11, gpu0_core_temp_avg#12, gpu0_mem_temp_avg#13, gpu1_core_temp_avg#14, gpu1_mem_temp_avg#15, fan0_0_avg#16, ps0_input_power_avg#17], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@4e1a4e3d,StorageLevel(disk, 1 replicas),*(1) Project [label#68, ambient_avg#2, total_power_avg#3, p0_power_avg#4, p1_power_avg#5, p0_vdd_temp_avg#6, p1_vdd_temp_avg#7, p0_mem_power_avg#8, p1_mem_power_avg#9, dimm0_temp_avg#10, dimm8_temp_avg#11, gpu0_core_temp_avg#12, gpu0_mem_temp_avg#13, gpu1_core_temp_avg#14, gpu1_mem_temp_avg#15, fan0_0_avg#16, ps0_input_power_avg#17]
++- *(1) Filter (((isnotnull(period#70) AND isnotnull(node_group#71)) AND (period#70 = train)) AND (node_group#71 = seen))
+   +- *(1) ColumnarToRow
+      +- FileScan parquet [ambient_avg#2,total_power_avg#3,p0_power_avg#4,p1_power_avg#5,p0_vdd_temp_avg#6,p1_vdd_temp_avg#7,p0_mem_power_avg#8,p1_mem_power_avg#9,dimm0_temp_avg#10,dimm8_temp_avg#11,gpu0_core_temp_avg#12,gpu0_mem_temp_avg#13,gpu1_core_temp_avg#14,gpu1_mem_temp_avg#15,fan0_0_avg#16,ps0_input_power_avg#17,label#68,period#70,node_group#71,year#72,month#73] Batched: true, DataFilters: [isnotnull(period#70), isnotnull(node_group#71), (period#70 = train), (node_group#71 = seen)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/workspace/data/processed/study/features], PartitionFilters: [], PushedFilters: [IsNotNull(period), IsNotNull(node_group), EqualTo(period,train), EqualTo(node_group,seen)], ReadSchema: struct<ambient_avg:double,total_power_avg:double,p0_power_avg:double,p1_power_avg:double,p0_vdd_t...
+,None)
+
+(3) Scan parquet 
+Output [21]: [ambient_avg#2, total_power_avg#3, p0_power_avg#4, p1_power_avg#5, p0_vdd_temp_avg#6, p1_vdd_temp_avg#7, p0_mem_power_avg#8, p1_mem_power_avg#9, dimm0_temp_avg#10, dimm8_temp_avg#11, gpu0_core_temp_avg#12, gpu0_mem_temp_avg#13, gpu1_core_temp_avg#14, gpu1_mem_temp_avg#15, fan0_0_avg#16, ps0_input_power_avg#17, label#68, period#70, node_group#71, year#72, month#73]
+Batched: true
+Location: InMemoryFileIndex [file:/workspace/data/processed/study/features]
+PushedFilters: [IsNotNull(period), IsNotNull(node_group), EqualTo(period,train), EqualTo(node_group,seen)]
+ReadSchema: struct<ambient_avg:double,total_power_avg:double,p0_power_avg:double,p1_power_avg:double,p0_vdd_temp_avg:double,p1_vdd_temp_avg:double,p0_mem_power_avg:double,p1_mem_power_avg:double,dimm0_temp_avg:double,dimm8_temp_avg:double,gpu0_core_temp_avg:double,gpu0_mem_temp_avg:double,gpu1_core_temp_avg:double,gpu1_mem_temp_avg:double,fan0_0_avg:double,ps0_input_power_avg:double,label:double,period:string,node_group:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [21]: [ambient_avg#2, total_power_avg#3, p0_power_avg#4, p1_power_avg#5, p0_vdd_temp_avg#6, p1_vdd_temp_avg#7, p0_mem_power_avg#8, p1_mem_power_avg#9, dimm0_temp_avg#10, dimm8_temp_avg#11, gpu0_core_temp_avg#12, gpu0_mem_temp_avg#13, gpu1_core_temp_avg#14, gpu1_mem_temp_avg#15, fan0_0_avg#16, ps0_input_power_avg#17, label#68, period#70, node_group#71, year#72, month#73]
+
+(5) Filter [codegen id : 1]
+Input [21]: [ambient_avg#2, total_power_avg#3, p0_power_avg#4, p1_power_avg#5, p0_vdd_temp_avg#6, p1_vdd_temp_avg#7, p0_mem_power_avg#8, p1_mem_power_avg#9, dimm0_temp_avg#10, dimm8_temp_avg#11, gpu0_core_temp_avg#12, gpu0_mem_temp_avg#13, gpu1_core_temp_avg#14, gpu1_mem_temp_avg#15, fan0_0_avg#16, ps0_input_power_avg#17, label#68, period#70, node_group#71, year#72, month#73]
+Condition : (((isnotnull(period#70) AND isnotnull(node_group#71)) AND (period#70 = train)) AND (node_group#71 = seen))
+
+(6) Project [codegen id : 1]
+Output [17]: [label#68, ambient_avg#2, total_power_avg#3, p0_power_avg#4, p1_power_avg#5, p0_vdd_temp_avg#6, p1_vdd_temp_avg#7, p0_mem_power_avg#8, p1_mem_power_avg#9, dimm0_temp_avg#10, dimm8_temp_avg#11, gpu0_core_temp_avg#12, gpu0_mem_temp_avg#13, gpu1_core_temp_avg#14, gpu1_mem_temp_avg#15, fan0_0_avg#16, ps0_input_power_avg#17]
+Input [21]: [ambient_avg#2, total_power_avg#3, p0_power_avg#4, p1_power_avg#5, p0_vdd_temp_avg#6, p1_vdd_temp_avg#7, p0_mem_power_avg#8, p1_mem_power_avg#9, dimm0_temp_avg#10, dimm8_temp_avg#11, gpu0_core_temp_avg#12, gpu0_mem_temp_avg#13, gpu1_core_temp_avg#14, gpu1_mem_temp_avg#15, fan0_0_avg#16, ps0_input_power_avg#17, label#68, period#70, node_group#71, year#72, month#73]
+
+(7) AdaptiveSparkPlan
+Output [17]: [label#68, ambient_avg#2, total_power_avg#3, p0_power_avg#4, p1_power_avg#5, p0_vdd_temp_avg#6, p1_vdd_temp_avg#7, p0_mem_power_avg#8, p1_mem_power_avg#9, dimm0_temp_avg#10, dimm8_temp_avg#11, gpu0_core_temp_avg#12, gpu0_mem_temp_avg#13, gpu1_core_temp_avg#14, gpu1_mem_temp_avg#15, fan0_0_avg#16, ps0_input_power_avg#17]
+Arguments: isFinalPlan=false
+

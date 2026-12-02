@@ -1,0 +1,12 @@
+{
+  "application_id": "local-1796222259340",
+  "name": "m100-score-lr_current_median",
+  "captured_at": "2026-12-02T14:38:31.491Z",
+  "slowest_stage": 18,
+  "stage_wall_seconds": 5.506,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png"
+  ]
+}

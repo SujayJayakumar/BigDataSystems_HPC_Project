@@ -1,0 +1,12 @@
+{
+  "application_id": "local-1796222459900",
+  "name": "m100-train-lr_rolling_median",
+  "captured_at": "2026-12-02T14:45:19.884Z",
+  "slowest_stage": 18,
+  "stage_wall_seconds": 42.957,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png"
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "d4d2475e-486b-4397-9b3b-ee4fd8dd0808",
+    "runId": "ddb542e3-2aff-4822-9bb4-c17f9c7310f5",
+    "name": "m100_stream_o1",
+    "timestamp": "2026-12-02T15:18:36.150Z",
+    "batchId": 0,
+    "numInputRows": 396768,
+    "inputRowsPerSecond": 0.0,
+    "processedRowsPerSecond": 30299.198167239403,
+    "durationMs": {
+      "addBatch": 11869,
+      "commitOffsets": 136,
+      "getBatch": 263,
+      "latestOffset": 193,
+      "queryPlanning": 444,
+      "triggerExecution": 13095,
+      "walCommit": 153
+    },
+    "stateOperators": [
+      {
+        "operatorName": "stateStoreSave",
+        "numRowsTotal": 4192,
+        "numRowsUpdated": 4192,
+        "allUpdatesTimeMs": 836,
+        "numRowsRemoved": 0,
+        "allRemovalsTimeMs": 0,
+        "commitTimeMs": 1239,
+        "memoryUsedBytes": 1219576,
+        "numRowsDroppedByWatermark": 0,
+        "numShufflePartitions": 8,
+        "numStateStoreInstances": 8,
+        "customMetrics": {
+          "loadedMapCacheHitCount": 0,
+          "loadedMapCacheMissCount": 0,
+          "stateOnCurrentVersionSizeBytes": 1218424
+        }
+      }
+    ],
+    "sources": [
+      {
+        "description": "FileStreamSource[file:/workspace/data/processed/study/layouts/stream_optimized]",
+        "startOffset": null,
+        "endOffset": {
+          "logOffset": 0
+        },
+        "latestOffset": null,
+        "numInputRows": 396768,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 30299.198167239403
+      }
+    ],
+    "sink": {
+      "description": "ForeachBatchSink",
+      "numOutputRows": -1
+    }
+  }
+]

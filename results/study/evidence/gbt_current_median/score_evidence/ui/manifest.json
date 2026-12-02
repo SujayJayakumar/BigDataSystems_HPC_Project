@@ -1,0 +1,12 @@
+{
+  "application_id": "local-1796222974079",
+  "name": "m100-score-gbt_current_median",
+  "captured_at": "2026-12-02T14:50:32.019Z",
+  "slowest_stage": 23,
+  "stage_wall_seconds": 7.213,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png"
+  ]
+}

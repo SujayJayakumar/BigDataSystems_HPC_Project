@@ -1,0 +1,97 @@
+{
+  "batch": [
+    {
+      "reference": "/workspace/outputs/final/systems/batch_b1",
+      "candidate": "/workspace/outputs/final/systems/batch_o1",
+      "result": {
+        "joined_rows": 396768,
+        "unmatched_keys": 0,
+        "label_mismatches": 0,
+        "decision_mismatches": 0,
+        "max_abs_raw_risk": 0.0,
+        "max_abs_risk": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "reference": "/workspace/outputs/final/systems/batch_b1",
+      "candidate": "/workspace/outputs/final/systems/batch_o2",
+      "result": {
+        "joined_rows": 396768,
+        "unmatched_keys": 0,
+        "label_mismatches": 0,
+        "decision_mismatches": 0,
+        "max_abs_raw_risk": 0.0,
+        "max_abs_risk": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "reference": "/workspace/outputs/final/systems/batch_b1",
+      "candidate": "/workspace/outputs/final/systems/batch_b2",
+      "result": {
+        "joined_rows": 396768,
+        "unmatched_keys": 0,
+        "label_mismatches": 0,
+        "decision_mismatches": 0,
+        "max_abs_raw_risk": 0.0,
+        "max_abs_risk": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "reference": "/workspace/outputs/final/systems/batch_b1",
+      "candidate": "/workspace/outputs/final/systems/batch_layout_only",
+      "result": {
+        "joined_rows": 396768,
+        "unmatched_keys": 0,
+        "label_mismatches": 0,
+        "decision_mismatches": 0,
+        "max_abs_raw_risk": 0.0,
+        "max_abs_risk": 0.0,
+        "passed": true
+      }
+    }
+  ],
+  "streaming": [
+    {
+      "reference": "/workspace/outputs/final/systems/stream_b1",
+      "candidate": "/workspace/outputs/final/systems/stream_o1",
+      "result": {
+        "joined_groups": 4192,
+        "unmatched_keys": 0,
+        "exact_counter_or_hash_mismatches": 0,
+        "max_abs_risk_sum": 8.881784197001252e-16,
+        "passed": true
+      }
+    },
+    {
+      "reference": "/workspace/outputs/final/systems/stream_b1",
+      "candidate": "/workspace/outputs/final/systems/stream_o2",
+      "result": {
+        "joined_groups": 4192,
+        "unmatched_keys": 0,
+        "exact_counter_or_hash_mismatches": 0,
+        "max_abs_risk_sum": 8.881784197001252e-16,
+        "passed": true
+      }
+    },
+    {
+      "reference": "/workspace/outputs/final/systems/stream_b1",
+      "candidate": "/workspace/outputs/final/systems/stream_b2",
+      "result": {
+        "joined_groups": 4192,
+        "unmatched_keys": 0,
+        "exact_counter_or_hash_mismatches": 0,
+        "max_abs_risk_sum": 0.0,
+        "passed": true
+      }
+    }
+  ],
+  "common_cleaning_cohort": {
+    "rows": 390464,
+    "definition": "Intersection of actually scored keys; both models evaluated on identical complete-case test rows",
+    "median_pr_auc": 0.03483864063850253,
+    "drop_pr_auc": 0.03307755476771032
+  }
+}

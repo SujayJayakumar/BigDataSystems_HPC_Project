@@ -1,0 +1,12 @@
+{
+  "application_id": "local-1796225075738",
+  "name": "m100-equivalence-validation",
+  "captured_at": "2026-12-02T15:26:05.769Z",
+  "slowest_stage": 2,
+  "stage_wall_seconds": 4.762,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png"
+  ]
+}

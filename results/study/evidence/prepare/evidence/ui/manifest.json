@@ -1,0 +1,12 @@
+{
+  "application_id": "local-1796221368144",
+  "name": "m100-study-prepare",
+  "captured_at": "2026-12-02T14:28:51.636Z",
+  "slowest_stage": 15,
+  "stage_wall_seconds": 115.893,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png"
+  ]
+}

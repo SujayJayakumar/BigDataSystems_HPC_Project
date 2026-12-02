@@ -1,0 +1,12 @@
+{
+  "application_id": "local-1796223455252",
+  "name": "m100-parquet-layouts",
+  "captured_at": "2026-12-02T15:06:44.187Z",
+  "slowest_stage": 7,
+  "stage_wall_seconds": 89.633,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png"
+  ]
+}

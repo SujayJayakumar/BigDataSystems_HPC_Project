@@ -1,0 +1,24 @@
+run,completed_stages,tasks,input_bytes_metric,shuffle_read_bytes_metric,shuffle_write_bytes_metric,disk_spilled_bytes,slowest_stage,slowest_stage_seconds,slowest_description
+evaluate-gbt_current_median,41,71,24171429,179100,107805,0,23,7.213,collect at /workspace/src/m100/evaluation.py:98
+train-gbt_current_median,97,310,10180844853,2603621,2603621,0,14,6.564,approxQuantile at Imputer.scala:176
+evaluate-lr_current_drop,32,62,45179448,19726715,7931043,0,14,4.904,collect at /workspace/src/m100/evaluation.py:98
+train-lr_current_drop,60,183,4175733680,32431,32431,0,4,3.799,first at /workspace/src/train_model.py:48
+evaluate-lr_current_median,36,66,45550404,19856430,7989983,0,18,5.506,collect at /workspace/src/m100/evaluation.py:98
+train-lr_current_median,67,197,6456166436,32436,32436,0,14,7.521,approxQuantile at Imputer.scala:176
+evaluate-lr_rolling_median,36,66,89098963,19932362,8040749,0,18,13.57,collect at /workspace/src/m100/evaluation.py:98
+train-lr_rolling_median,68,201,23191878771,37120,37120,0,18,42.957,treeAggregate at RDDLossFunction.scala:61
+prepare,19,95,2538110780,919581471,919581471,0,15,115.893,first at /workspace/src/prepare_data.py:48
+batch_b1,35,133,499941388,20133494,8329636,0,18,15.259,collect at /workspace/src/m100/evaluation.py:185
+batch_b2,35,133,499941388,20133494,8329636,0,49,15.532,parquet at <unknown>:0
+batch_layout_only,35,63,46991524,19848363,7987294,0,49,6.09,parquet at <unknown>:0
+batch_o1,36,66,45551256,19856430,7989983,0,18,5.839,collect at /workspace/src/m100/evaluation.py:185
+batch_o2,36,66,45551256,19856430,7989983,0,18,6.031,collect at /workspace/src/m100/evaluation.py:185
+demo,28,80,99519866,8506,8506,0,18,11.745,count at <unknown>:0
+demo_verified,28,80,99519866,8506,8506,0,21,9.705,count at <unknown>:0
+layouts,26,264,4692322568,1799619504,1799619504,0,7,89.633,parquet at <unknown>:0
+stability,176,534,13094622680,12152,12152,0,111,9.855,treeAggregate at RDDLossFunction.scala:61
+stream_b1,149,598,24260089,8224042,8224042,0,19,3.749,start at <unknown>:0
+stream_b2,149,598,24260089,8224042,8224042,0,19,3.421,start at <unknown>:0
+stream_o1,23,32,13875906,365407,365407,0,18,5.904,start at <unknown>:0
+stream_o2,23,32,13875906,365407,365407,0,18,5.533,start at <unknown>:0
+validation,93,147,108108667,201102584,177435168,0,2,4.762,count at <unknown>:0

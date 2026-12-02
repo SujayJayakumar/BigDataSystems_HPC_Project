@@ -1,0 +1,56 @@
+{
+  "recorded_before_study_runs_at_utc": "2026-12-02T14:20:23.522764+00:00",
+  "original_proposal_prediction": "Node/time-window aggregation will be slow because of shuffle; uneven node coverage may cause large tasks and spills.",
+  "diagnostic_observation_used_for_new_hypothesis": "The prior two-file trace had long evaluator-triggered stages and repeated downstream use of prepared scores.",
+  "system_hypothesis": "Persisting the compact scored test rows will reduce repeated feature assembly and model inference across histogram metrics, cohort PR-AUC and Parquet writing; construction cost is included.",
+  "comparison": {
+    "fixed": [
+      "prepared corpus fingerprint",
+      "saved model and calibrator",
+      "feature list",
+      "cleaning",
+      "split boundaries",
+      "policy",
+      "Spark version",
+      "2g driver",
+      "local[2]",
+      "8 shuffle partitions",
+      "AQE enabled",
+      "scratch location",
+      "output contents"
+    ],
+    "changed": "No explicit persistence versus DISK_ONLY persistence of the compact scored rows",
+    "timed": "Prepared-Parquet read, preprocessing, scoring, all evaluations and output writing; persistence construction included",
+    "excluded_and_separately_recorded": [
+      "common feature-table preparation",
+      "model fitting and calibration",
+      "model load",
+      "UI capture",
+      "output-equivalence validation"
+    ],
+    "trial_order": [
+      "baseline",
+      "optimized",
+      "optimized",
+      "baseline"
+    ],
+    "correctness": "Identical row keys, labels and decisions; maximum risk-score difference at most 1e-10; same input/model fingerprints",
+    "cache_caveat": "Fresh Spark application per trial; OS filesystem caches not flushed; paired order reported"
+  },
+  "scientific_hypotheses": [
+    "Cleaning may change row/positive coverage; a drop model may even lose a class",
+    "Trailing one-hour features may improve discrimination, at a preparation cost",
+    "Later months and held-out nodes may show different recall and false-alert rates; feature rankings may shift across training subsets"
+  ],
+  "status": "implementation and preparation underway",
+  "amendments": [
+    {
+      "recorded_at_utc": "2026-12-02T14:25:04.456839+00:00",
+      "trigger": "User clarified that baseline/optimized concerns PySpark, Parquet and streaming rather than logistic regression.",
+      "scope": "Keep trained model fixed in all system comparisons. Separate batch layout/execution trials and bounded Structured Streaming trials; do not call batch-vs-streaming a speedup.",
+      "batch_design": "Compare an unpartitioned small-file feature layout with a compact target-year/month layout, first under the same uncached PySpark computation; then test reusable compact score persistence on the optimized layout. Separate layout and reuse effects.",
+      "streaming_design": "Replay the same immutable feature rows through the file source. Compare many small source shards / one file per trigger with compact shards / eight files per trigger; record full bounded completion time, trigger durations, input rates and identical final keyed aggregates.",
+      "correctness": "Identical selected feature rows, model artifact, labels, policy and results within documented numeric tolerance. Verify all expected source files and source offsets; no idle-poll exhaustion assumption."
+    }
+  ]
+}

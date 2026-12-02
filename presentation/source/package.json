@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "fontkit": "^3.0.0",
+    "linebreak": "^2.1.0",
+    "pptxgenjs": "^4.0.1",
+    "prismjs": "^1.30.0",
+    "skia-canvas": "^4.0.1"
+  }
+}

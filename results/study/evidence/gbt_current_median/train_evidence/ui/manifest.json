@@ -1,0 +1,12 @@
+{
+  "application_id": "local-1796222826516",
+  "name": "m100-train-gbt_current_median",
+  "captured_at": "2026-12-02T14:49:14.172Z",
+  "slowest_stage": 14,
+  "stage_wall_seconds": 6.564,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png"
+  ]
+}

@@ -8,5 +8,5 @@ services:
     ports:
       - "4040:4040"
     environment:
-      SPARK_LOCAL_DIRS: /workspace/data/tmp
+      SPARK_LOCAL_DIRS: /tmp/m100
     command: ["sleep", "infinity"]

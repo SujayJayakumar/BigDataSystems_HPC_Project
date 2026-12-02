@@ -1,0 +1,56 @@
+{
+  "batch": [
+    {
+      "name": "batch_b1",
+      "profile": "baseline",
+      "layout": "baseline",
+      "output": "/workspace/outputs/final/systems/batch_b1"
+    },
+    {
+      "name": "batch_o1",
+      "profile": "optimized",
+      "layout": "partitioned",
+      "output": "/workspace/outputs/final/systems/batch_o1"
+    },
+    {
+      "name": "batch_o2",
+      "profile": "optimized",
+      "layout": "partitioned",
+      "output": "/workspace/outputs/final/systems/batch_o2"
+    },
+    {
+      "name": "batch_b2",
+      "profile": "baseline",
+      "layout": "baseline",
+      "output": "/workspace/outputs/final/systems/batch_b2"
+    },
+    {
+      "name": "batch_layout_only",
+      "profile": "baseline",
+      "layout": "partitioned",
+      "output": "/workspace/outputs/final/systems/batch_layout_only"
+    }
+  ],
+  "streaming": [
+    {
+      "name": "stream_b1",
+      "profile": "baseline",
+      "output": "/workspace/outputs/final/systems/stream_b1"
+    },
+    {
+      "name": "stream_o1",
+      "profile": "optimized",
+      "output": "/workspace/outputs/final/systems/stream_o1"
+    },
+    {
+      "name": "stream_o2",
+      "profile": "optimized",
+      "output": "/workspace/outputs/final/systems/stream_o2"
+    },
+    {
+      "name": "stream_b2",
+      "profile": "baseline",
+      "output": "/workspace/outputs/final/systems/stream_b2"
+    }
+  ]
+}

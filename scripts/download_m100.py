@@ -1,4 +1,5 @@
 from __future__ import annotations
+import argparse
 import concurrent.futures
 import hashlib
 import json
@@ -81,6 +82,9 @@ def download_one(item: dict) -> tuple[str, int, str]:
     raise RuntimeError(f"could not download {name}")
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description='Download and checksum-verify M100 source archives')
+    parser.add_argument('--racks', nargs='+', help='Download selected rack IDs, e.g. --racks 17 37; default downloads all archives')
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     manifest_path = ROOT / "data" / "source_manifest.json"
     try:
@@ -94,6 +98,13 @@ def main() -> None:
         print(f"Zenodo metadata temporarily unavailable ({exc}); resuming from the saved official source manifest.", flush=True)
         record = {"id": int(RECORD_ID), "doi": cached["doi"], "metadata": {"title": cached["title"], "license": {"id": cached["license"]}}}
         files = [{"key": f["key"], "size": f["size"], "checksum": f["checksum"], "links": {"self": f["url"]}} for f in cached["files"]]
+    all_files = files
+    if args.racks:
+        requested = {rack + '.tar' for rack in args.racks}
+        files = [f for f in all_files if f['key'] in requested]
+        missing = requested - {f['key'] for f in files}
+        if missing:
+            raise RuntimeError(f'Rack IDs not found in the official manifest: {sorted(missing)}')
     total = sum(int(f["size"]) for f in files)
     if record.get("metadata", {}).get("license", {}).get("id") != "cc-by-4.0":
         raise RuntimeError("Unexpected/missing dataset license; stop and inspect metadata")
@@ -104,8 +115,8 @@ def main() -> None:
         "title": record["metadata"]["title"], "doi": record["doi"],
         "license": record["metadata"]["license"]["id"],
         "source": API_URL, "downloaded_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "expected_archive_bytes": total,
-        "files": [{"key": f["key"], "size": f["size"], "checksum": f["checksum"], "url": f["links"]["self"]} for f in files],
+        "expected_archive_bytes": sum(int(f['size']) for f in all_files),
+        "files": [{"key": f["key"], "size": f["size"], "checksum": f["checksum"], "url": f["links"]["self"]} for f in all_files],
     }
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

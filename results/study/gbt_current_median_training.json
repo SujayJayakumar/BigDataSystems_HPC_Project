@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at_utc": "2026-12-02T14:47:07.706730+00:00",
+  "manifest_fingerprint": "a177792ccd5a1834bc37d709b0ebbf1e2d6a6c8aa95abd73586f3580d2e5e107",
+  "parameters": {
+    "data": "/workspace/data/processed/study",
+    "output": "/workspace/outputs/final/models/gbt_current_median",
+    "features": "current",
+    "cleaning": "median",
+    "model": "gbt",
+    "evidence": "/workspace/outputs/final/gbt_current_median/train_evidence",
+    "hold_ui": 120
+  },
+  "config": {
+    "racks": [
+      "17",
+      "37"
+    ],
+    "sensors": [
+      "ambient_avg",
+      "total_power_avg",
+      "p0_power_avg",
+      "p1_power_avg",
+      "p0_vdd_temp_avg",
+      "p1_vdd_temp_avg",
+      "p0_mem_power_avg",
+      "p1_mem_power_avg",
+      "dimm0_temp_avg",
+      "dimm8_temp_avg",
+      "gpu0_core_temp_avg",
+      "gpu0_mem_temp_avg",
+      "gpu1_core_temp_avg",
+      "gpu1_mem_temp_avg",
+      "fan0_0_avg",
+      "ps0_input_power_avg"
+    ],
+    "target_seconds": 900,
+    "history_seconds": 3600,
+    "train_fraction": 0.7,
+    "validation_end_fraction": 0.85,
+    "heldout_every_nth_node": 5,
+    "shuffle_partitions": 8,
+    "logistic_iterations": 20,
+    "gbt_iterations": 8,
+    "gbt_depth": 3,
+    "seed": 42,
+    "false_alert_budget_per_node_day": 0.5,
+    "threshold_grid": [
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+    ],
+    "score_bins": 10000
+  },
+  "model_kind": "gbt",
+  "feature_kind": "current",
+  "cleaning": "median",
+  "training_nodes": [
+    "343",
+    "344",
+    "345",
+    "346",
+    "349",
+    "350",
+    "351",
+    "352",
+    "354",
+    "355",
+    "356",
+    "357",
+    "359",
+    "740",
+    "741",
+    "743",
+    "745",
+    "746",
+    "747",
+    "750",
+    "752",
+    "753",
+    "755",
+    "756",
+    "758"
+  ],
+  "heldout_nodes": [
+    "340",
+    "348",
+    "353",
+    "358",
+    "744",
+    "751",
+    "757"
+  ],
+  "train_end": "2022-01-10T19:39:00",
+  "validation_end": "2022-05-21T08:42:00",
+  "requested_features": [
+    "ambient_avg",
+    "total_power_avg",
+    "p0_power_avg",
+    "p1_power_avg",
+    "p0_vdd_temp_avg",
+    "p1_vdd_temp_avg",
+    "p0_mem_power_avg",
+    "p1_mem_power_avg",
+    "dimm0_temp_avg",
+    "dimm8_temp_avg",
+    "gpu0_core_temp_avg",
+    "gpu0_mem_temp_avg",
+    "gpu1_core_temp_avg",
+    "gpu1_mem_temp_avg",
+    "fan0_0_avg",
+    "ps0_input_power_avg"
+  ],
+  "usable_features": [
+    "ambient_avg",
+    "total_power_avg",
+    "p0_power_avg",
+    "p1_power_avg",
+    "p0_vdd_temp_avg",
+    "p1_vdd_temp_avg",
+    "p0_mem_power_avg",
+    "p1_mem_power_avg",
+    "dimm0_temp_avg",
+    "dimm8_temp_avg",
+    "gpu0_core_temp_avg",
+    "gpu0_mem_temp_avg",
+    "gpu1_core_temp_avg",
+    "gpu1_mem_temp_avg",
+    "fan0_0_avg",
+    "ps0_input_power_avg"
+  ],
+  "all_missing_training_features": [],
+  "training_counts_before_cleaning": {
+    "1": 38952,
+    "0": 1223242
+  },
+  "training_counts_after_cleaning": {
+    "1": 38952,
+    "0": 1223242
+  },
+  "fit_seconds": 52.28057416299998,
+  "class_weights": {
+    "1": 16.20191517765455,
+    "0": 0.5159216246662557
+  },
+  "trees": 8,
+  "validation_counts_scored": {
+    "1": 1601,
+    "0": 310434
+  },
+  "calibration_fitted": true,
+  "calibration_logit_coefficient": 0.3166350991000536,
+  "calibration_intercept": -4.962589823916739,
+  "policy": {
+    "alert_threshold": 1.0,
+    "monitor_threshold": 0.5,
+    "selection": "Highest validation F1 subject to false-alert budget; ties choose higher threshold",
+    "monitor_rule": "Half the alert threshold; heuristic review band, not a confidence interval",
+    "false_alert_budget_per_node_day": 0.5,
+    "validation_candidates": [
+      {
+        "threshold": 0.001,
+        "tp": 1601,
+        "fp": 310434,
+        "precision": 0.005130834682006826,
+        "recall": 1.0,
+        "f1": 0.010209287199173562,
+        "false_alerts_per_node_day": 94.0709090909091
+      },
+      {
+        "threshold": 0.002,
+        "tp": 1601,
+        "fp": 310434,
+        "precision": 0.005130834682006826,
+        "recall": 1.0,
+        "f1": 0.010209287199173562,
+        "false_alerts_per_node_day": 94.0709090909091
+      },
+      {
+        "threshold": 0.005,
+        "tp": 1480,
+        "fp": 71937,
+        "precision": 0.02015881880218478,
+        "recall": 0.924422236102436,
+        "f1": 0.03945719693940121,
+        "false_alerts_per_node_day": 21.79909090909091
+      },
+      {
+        "threshold": 0.01,
+        "tp": 79,
+        "fp": 13577,
+        "precision": 0.005785002929115407,
+        "recall": 0.04934415990006246,
+        "f1": 0.01035590220882218,
+        "false_alerts_per_node_day": 4.114242424242424
+      },
+      {
+        "threshold": 0.02,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alerts_per_node_day": 0.0
+      },
+      {
+        "threshold": 0.05,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alerts_per_node_day": 0.0
+      },
+      {
+        "threshold": 0.1,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alerts_per_node_day": 0.0
+      },
+      {
+        "threshold": 0.2,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alerts_per_node_day": 0.0
+      },
+      {
+        "threshold": 0.3,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alerts_per_node_day": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alerts_per_node_day": 0.0
+      },
+      {
+        "threshold": 0.7,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alerts_per_node_day": 0.0
+      },
+      {
+        "threshold": 0.9,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alerts_per_node_day": 0.0
+      },
+      {
+        "threshold": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alerts_per_node_day": 0.0
+      }
+    ],
+    "validation_rows_scored": 312035,
+    "validation_node_days_scored": 3300
+  },
+  "model_bundle_fingerprint": "459cba975f3418f1c7110e85ee9673e50ffe0043e7912111038af588079c627a",
+  "training_total_seconds": 112.47410991499783,
+  "completed_at_utc": "2026-12-02T14:49:00.157752+00:00",
+  "spark": {
+    "version": "3.5.3",
+    "master": "local[2]",
+    "driver_memory": "2g",
+    "shuffle_partitions": "8",
+    "adaptive_enabled": "true",
+    "session_timezone": "UTC"
+  },
+  "interpretation": "Training and validation only; test and held-out-node labels were not used for fitting or policy selection."
+}

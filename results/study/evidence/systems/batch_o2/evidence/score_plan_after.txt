@@ -1,0 +1,68 @@
+== Physical Plan ==
+AdaptiveSparkPlan (11)
++- InMemoryTableScan (1)
+      +- InMemoryRelation (2)
+            +- * Project (10)
+               +- * Project (9)
+                  +- * Project (8)
+                     +- * Project (7)
+                        +- * Project (6)
+                           +- * Filter (5)
+                              +- * ColumnarToRow (4)
+                                 +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [10]: [node_id#94, timestamp#76, target_time#95, raw_risk#1487, risk_score#2305, decision#2423, label#144, onset#145, node_group#147, period#146]
+Arguments: [node_id#94, timestamp#76, target_time#95, raw_risk#1487, risk_score#2305, decision#2423, label#144, onset#145, node_group#147, period#146]
+
+(2) InMemoryRelation
+Arguments: [node_id#94, timestamp#76, target_time#95, raw_risk#1487, risk_score#2305, decision#2423, label#144, onset#145, node_group#147, period#146], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@7bed7f5a,StorageLevel(disk, 1 replicas),*(1) Project [node_id#94, timestamp#76, target_time#95, raw_risk#1487, risk_score#2305, CASE WHEN (risk_score#2305 >= 0.02) THEN alert WHEN (risk_score#2305 < 0.01) THEN monitor ELSE abstain END AS decision#2423, label#144, onset#145, node_group#147, period#146]
++- *(1) Project [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, raw_risk#1487, UDF(UDF(UDF(calibration_features#1713)))[1] AS risk_score#2305]
+   +- *(1) Project [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, raw_risk#1487, UDF(struct(_logit, ln((greatest(1.0E-6, least(0.999999, raw_risk#1487)) / (1.0 - greatest(1.0E-6, least(0.999999, raw_risk#1487))))))) AS calibration_features#1713]
+      +- *(1) Project [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, UDF(UDF(UDF(features#921)))[1] AS raw_risk#1487]
+         +- *(1) Project [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, UDF(struct(__imputed_0, CASE WHEN isnull(ambient_avg#78) THEN 23.622222222222224 WHEN (ambient_avg#78 = NaN) THEN 23.622222222222224 ELSE ambient_avg#78 END, __imputed_1, CASE WHEN isnull(total_power_avg#79) THEN 643.1111111111111 WHEN (total_power_avg#79 = NaN) THEN 643.1111111111111 ELSE total_power_avg#79 END, __imputed_2, CASE WHEN isnull(p0_power_avg#80) THEN 55.24444444444445 WHEN (p0_power_avg#80 = NaN) THEN 55.24444444444445 ELSE p0_power_avg#80 END, __imputed_3, CASE WHEN isnull(p1_power_avg#81) THEN 48.355555555555554 WHEN (p1_power_avg#81 = NaN) THEN 48.355555555555554 ELSE p1_power_avg#81 END, __imputed_4, CASE WHEN isnull(p0_vdd_temp_avg#82) THEN 36.022222222222226 WHEN (p0_vdd_temp_avg#82 = NaN) THEN 36.022222222222226 ELSE p0_vdd_temp_avg#82 END, __imputed_5, CASE WHEN isnull(p1_vdd_temp_avg#83) THEN 33.955555555555556 WHEN (p1_vdd_temp_avg#83 = NaN) THEN 33.955555555555556 ELSE p1_vdd_temp_avg#83 END, __imputed_6, CASE WHEN isnull(p0_mem_power_avg#84) THEN 19.244444444444444 WHEN (p0_mem_power_avg#84 = NaN) THEN 19.244444444444444 ELSE p0_mem_power_avg#84 END, __imputed_7, CASE WHEN isnull(p1_mem_power_avg#85) THEN 18.622222222222224 WHEN (p1_mem_power_avg#85 = NaN) THEN 18.622222222222224 ELSE p1_mem_power_avg#85 END, __imputed_8, CASE WHEN isnull(dimm0_temp_avg#86) THEN 32.0 WHEN (dimm0_temp_avg#86 = NaN) THEN 32.0 ELSE dimm0_temp_avg#86 END, __imputed_9, CASE WHEN isnull(dimm8_temp_avg#87) THEN 31.31111111111111 WHEN (dimm8_temp_avg#87 = NaN) THEN 31.31111111111111 ELSE dimm8_temp_avg#87 END, __imputed_10, CASE WHEN isnull(gpu0_core_temp_avg#88) THEN 41.37777777777778 WHEN (gpu0_core_temp_avg#88 = NaN) THEN 41.37777777777778 ELSE gpu0_core_temp_avg#88 END, __imputed_11, CASE WHEN isnull(gpu0_mem_temp_avg#89) THEN 39.0 WHEN (gpu0_mem_temp_avg#89 = NaN) THEN 39.0 ELSE gpu0_mem_temp_avg#89 END, ... 40 more fields)) AS features#921]
+            +- *(1) Filter (((isnotnull(target_time#95) AND isnotnull(period#146)) AND (target_time#95 >= 2022-05-21 08:42:00)) AND (period#146 = test))
+               +- *(1) ColumnarToRow
+                  +- FileScan parquet [timestamp#76,ambient_avg#78,total_power_avg#79,p0_power_avg#80,p1_power_avg#81,p0_vdd_temp_avg#82,p1_vdd_temp_avg#83,p0_mem_power_avg#84,p1_mem_power_avg#85,dimm0_temp_avg#86,dimm8_temp_avg#87,gpu0_core_temp_avg#88,gpu0_mem_temp_avg#89,gpu1_core_temp_avg#90,gpu1_mem_temp_avg#91,fan0_0_avg#92,ps0_input_power_avg#93,node_id#94,target_time#95,label#144,onset#145,period#146,node_group#147,year#148,month#149] Batched: true, DataFilters: [isnotnull(target_time#95), isnotnull(period#146), (target_time#95 >= 2022-05-21 08:42:00), (peri..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/workspace/data/processed/study/layouts/partitioned], PartitionFilters: [((year#148 > 2022) OR ((year#148 = 2022) AND (month#149 >= 5)))], PushedFilters: [IsNotNull(target_time), IsNotNull(period), GreaterThanOrEqual(target_time,2022-05-21 08:42:00.0)..., ReadSchema: struct<timestamp:timestamp,ambient_avg:double,total_power_avg:double,p0_power_avg:double,p1_power...
+,None)
+
+(3) Scan parquet 
+Output [25]: [timestamp#76, ambient_avg#78, total_power_avg#79, p0_power_avg#80, p1_power_avg#81, p0_vdd_temp_avg#82, p1_vdd_temp_avg#83, p0_mem_power_avg#84, p1_mem_power_avg#85, dimm0_temp_avg#86, dimm8_temp_avg#87, gpu0_core_temp_avg#88, gpu0_mem_temp_avg#89, gpu1_core_temp_avg#90, gpu1_mem_temp_avg#91, fan0_0_avg#92, ps0_input_power_avg#93, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, year#148, month#149]
+Batched: true
+Location: InMemoryFileIndex [file:/workspace/data/processed/study/layouts/partitioned]
+PartitionFilters: [((year#148 > 2022) OR ((year#148 = 2022) AND (month#149 >= 5)))]
+PushedFilters: [IsNotNull(target_time), IsNotNull(period), GreaterThanOrEqual(target_time,2022-05-21 08:42:00.0), EqualTo(period,test)]
+ReadSchema: struct<timestamp:timestamp,ambient_avg:double,total_power_avg:double,p0_power_avg:double,p1_power_avg:double,p0_vdd_temp_avg:double,p1_vdd_temp_avg:double,p0_mem_power_avg:double,p1_mem_power_avg:double,dimm0_temp_avg:double,dimm8_temp_avg:double,gpu0_core_temp_avg:double,gpu0_mem_temp_avg:double,gpu1_core_temp_avg:double,gpu1_mem_temp_avg:double,fan0_0_avg:double,ps0_input_power_avg:double,node_id:string,target_time:timestamp,label:double,onset:int,period:string,node_group:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [25]: [timestamp#76, ambient_avg#78, total_power_avg#79, p0_power_avg#80, p1_power_avg#81, p0_vdd_temp_avg#82, p1_vdd_temp_avg#83, p0_mem_power_avg#84, p1_mem_power_avg#85, dimm0_temp_avg#86, dimm8_temp_avg#87, gpu0_core_temp_avg#88, gpu0_mem_temp_avg#89, gpu1_core_temp_avg#90, gpu1_mem_temp_avg#91, fan0_0_avg#92, ps0_input_power_avg#93, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, year#148, month#149]
+
+(5) Filter [codegen id : 1]
+Input [25]: [timestamp#76, ambient_avg#78, total_power_avg#79, p0_power_avg#80, p1_power_avg#81, p0_vdd_temp_avg#82, p1_vdd_temp_avg#83, p0_mem_power_avg#84, p1_mem_power_avg#85, dimm0_temp_avg#86, dimm8_temp_avg#87, gpu0_core_temp_avg#88, gpu0_mem_temp_avg#89, gpu1_core_temp_avg#90, gpu1_mem_temp_avg#91, fan0_0_avg#92, ps0_input_power_avg#93, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, year#148, month#149]
+Condition : (((isnotnull(target_time#95) AND isnotnull(period#146)) AND (target_time#95 >= 2022-05-21 08:42:00)) AND (period#146 = test))
+
+(6) Project [codegen id : 1]
+Output [8]: [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, UDF(struct(__imputed_0, CASE WHEN isnull(ambient_avg#78) THEN 23.622222222222224 WHEN (ambient_avg#78 = NaN) THEN 23.622222222222224 ELSE ambient_avg#78 END, __imputed_1, CASE WHEN isnull(total_power_avg#79) THEN 643.1111111111111 WHEN (total_power_avg#79 = NaN) THEN 643.1111111111111 ELSE total_power_avg#79 END, __imputed_2, CASE WHEN isnull(p0_power_avg#80) THEN 55.24444444444445 WHEN (p0_power_avg#80 = NaN) THEN 55.24444444444445 ELSE p0_power_avg#80 END, __imputed_3, CASE WHEN isnull(p1_power_avg#81) THEN 48.355555555555554 WHEN (p1_power_avg#81 = NaN) THEN 48.355555555555554 ELSE p1_power_avg#81 END, __imputed_4, CASE WHEN isnull(p0_vdd_temp_avg#82) THEN 36.022222222222226 WHEN (p0_vdd_temp_avg#82 = NaN) THEN 36.022222222222226 ELSE p0_vdd_temp_avg#82 END, __imputed_5, CASE WHEN isnull(p1_vdd_temp_avg#83) THEN 33.955555555555556 WHEN (p1_vdd_temp_avg#83 = NaN) THEN 33.955555555555556 ELSE p1_vdd_temp_avg#83 END, __imputed_6, CASE WHEN isnull(p0_mem_power_avg#84) THEN 19.244444444444444 WHEN (p0_mem_power_avg#84 = NaN) THEN 19.244444444444444 ELSE p0_mem_power_avg#84 END, __imputed_7, CASE WHEN isnull(p1_mem_power_avg#85) THEN 18.622222222222224 WHEN (p1_mem_power_avg#85 = NaN) THEN 18.622222222222224 ELSE p1_mem_power_avg#85 END, __imputed_8, CASE WHEN isnull(dimm0_temp_avg#86) THEN 32.0 WHEN (dimm0_temp_avg#86 = NaN) THEN 32.0 ELSE dimm0_temp_avg#86 END, __imputed_9, CASE WHEN isnull(dimm8_temp_avg#87) THEN 31.31111111111111 WHEN (dimm8_temp_avg#87 = NaN) THEN 31.31111111111111 ELSE dimm8_temp_avg#87 END, __imputed_10, CASE WHEN isnull(gpu0_core_temp_avg#88) THEN 41.37777777777778 WHEN (gpu0_core_temp_avg#88 = NaN) THEN 41.37777777777778 ELSE gpu0_core_temp_avg#88 END, __imputed_11, CASE WHEN isnull(gpu0_mem_temp_avg#89) THEN 39.0 WHEN (gpu0_mem_temp_avg#89 = NaN) THEN 39.0 ELSE gpu0_mem_temp_avg#89 END, ... 40 more fields)) AS features#921]
+Input [25]: [timestamp#76, ambient_avg#78, total_power_avg#79, p0_power_avg#80, p1_power_avg#81, p0_vdd_temp_avg#82, p1_vdd_temp_avg#83, p0_mem_power_avg#84, p1_mem_power_avg#85, dimm0_temp_avg#86, dimm8_temp_avg#87, gpu0_core_temp_avg#88, gpu0_mem_temp_avg#89, gpu1_core_temp_avg#90, gpu1_mem_temp_avg#91, fan0_0_avg#92, ps0_input_power_avg#93, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, year#148, month#149]
+
+(7) Project [codegen id : 1]
+Output [8]: [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, UDF(UDF(UDF(features#921)))[1] AS raw_risk#1487]
+Input [8]: [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, features#921]
+
+(8) Project [codegen id : 1]
+Output [9]: [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, raw_risk#1487, UDF(struct(_logit, ln((greatest(1.0E-6, least(0.999999, raw_risk#1487)) / (1.0 - greatest(1.0E-6, least(0.999999, raw_risk#1487))))))) AS calibration_features#1713]
+Input [8]: [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, raw_risk#1487]
+
+(9) Project [codegen id : 1]
+Output [9]: [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, raw_risk#1487, UDF(UDF(UDF(calibration_features#1713)))[1] AS risk_score#2305]
+Input [9]: [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, raw_risk#1487, calibration_features#1713]
+
+(10) Project [codegen id : 1]
+Output [10]: [node_id#94, timestamp#76, target_time#95, raw_risk#1487, risk_score#2305, CASE WHEN (risk_score#2305 >= 0.02) THEN alert WHEN (risk_score#2305 < 0.01) THEN monitor ELSE abstain END AS decision#2423, label#144, onset#145, node_group#147, period#146]
+Input [9]: [timestamp#76, node_id#94, target_time#95, label#144, onset#145, period#146, node_group#147, raw_risk#1487, risk_score#2305]
+
+(11) AdaptiveSparkPlan
+Output [10]: [node_id#94, timestamp#76, target_time#95, raw_risk#1487, risk_score#2305, decision#2423, label#144, onset#145, node_group#147, period#146]
+Arguments: isFinalPlan=false
+

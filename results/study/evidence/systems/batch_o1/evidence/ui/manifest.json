@@ -1,0 +1,12 @@
+{
+  "application_id": "local-1796224131388",
+  "name": "m100-score-batch_o1",
+  "captured_at": "2026-12-02T15:09:39.474Z",
+  "slowest_stage": 18,
+  "stage_wall_seconds": 5.839,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png"
+  ]
+}

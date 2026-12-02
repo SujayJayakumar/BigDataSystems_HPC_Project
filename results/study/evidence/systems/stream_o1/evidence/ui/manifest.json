@@ -1,0 +1,13 @@
+{
+  "application_id": "local-1796224698379",
+  "name": "m100-stream-stream_o1",
+  "captured_at": "2026-12-02T15:19:01.766Z",
+  "slowest_stage": 18,
+  "stage_wall_seconds": 5.904,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png",
+    "streaming.png"
+  ]
+}

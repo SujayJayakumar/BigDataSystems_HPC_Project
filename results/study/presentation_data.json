@@ -1,0 +1,284 @@
+{
+  "models": {
+    "lr_current_median": {
+      "cohorts": {
+        "seen": {
+          "pr_auc": 0.4383583945524365,
+          "scored_positives": 3207,
+          "eligible_positives": 3207
+        },
+        "heldout": {
+          "pr_auc": 0.5244096728260119,
+          "scored_positives": 686,
+          "eligible_positives": 686
+        }
+      },
+      "months": {
+        "seen": {
+          "2022-05": {
+            "recall_all_eligible": null
+          },
+          "2022-06": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-07": {
+            "recall_all_eligible": 0.5069851284362326
+          },
+          "2022-08": {
+            "recall_all_eligible": 0.009216589861751152
+          },
+          "2022-09": {
+            "recall_all_eligible": 0.007575757575757576
+          }
+        },
+        "heldout": {
+          "2022-05": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-06": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-07": {
+            "recall_all_eligible": 0.5613207547169812
+          },
+          "2022-08": {
+            "recall_all_eligible": null
+          },
+          "2022-09": {
+            "recall_all_eligible": 0.0
+          }
+        }
+      }
+    },
+    "lr_current_drop": {
+      "cohorts": {
+        "seen": {
+          "pr_auc": 0.039742583952836086,
+          "scored_positives": 1925,
+          "eligible_positives": 3207
+        },
+        "heldout": {
+          "pr_auc": 0.017692993037458037,
+          "scored_positives": 329,
+          "eligible_positives": 686
+        }
+      },
+      "months": {
+        "seen": {
+          "2022-05": {
+            "recall_all_eligible": null
+          },
+          "2022-06": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-07": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-08": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-09": {
+            "recall_all_eligible": 0.0
+          }
+        },
+        "heldout": {
+          "2022-05": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-06": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-07": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-08": {
+            "recall_all_eligible": null
+          },
+          "2022-09": {
+            "recall_all_eligible": 0.0
+          }
+        }
+      }
+    },
+    "lr_rolling_median": {
+      "cohorts": {
+        "seen": {
+          "pr_auc": 0.44164949366429457,
+          "scored_positives": 3207,
+          "eligible_positives": 3207
+        },
+        "heldout": {
+          "pr_auc": 0.5722299479244811,
+          "scored_positives": 686,
+          "eligible_positives": 686
+        }
+      },
+      "months": {
+        "seen": {
+          "2022-05": {
+            "recall_all_eligible": null
+          },
+          "2022-06": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-07": {
+            "recall_all_eligible": 0.5565570076611086
+          },
+          "2022-08": {
+            "recall_all_eligible": 0.016129032258064516
+          },
+          "2022-09": {
+            "recall_all_eligible": 0.06060606060606061
+          }
+        },
+        "heldout": {
+          "2022-05": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-06": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-07": {
+            "recall_all_eligible": 0.6132075471698113
+          },
+          "2022-08": {
+            "recall_all_eligible": null
+          },
+          "2022-09": {
+            "recall_all_eligible": 0.0
+          }
+        }
+      }
+    },
+    "gbt_current_median": {
+      "cohorts": {
+        "seen": {
+          "pr_auc": 0.27200131007293277,
+          "scored_positives": 3207,
+          "eligible_positives": 3207
+        },
+        "heldout": {
+          "pr_auc": 0.5396838819108909,
+          "scored_positives": 686,
+          "eligible_positives": 686
+        }
+      },
+      "months": {
+        "seen": {
+          "2022-05": {
+            "recall_all_eligible": null
+          },
+          "2022-06": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-07": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-08": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-09": {
+            "recall_all_eligible": 0.0
+          }
+        },
+        "heldout": {
+          "2022-05": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-06": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-07": {
+            "recall_all_eligible": 0.0
+          },
+          "2022-08": {
+            "recall_all_eligible": null
+          },
+          "2022-09": {
+            "recall_all_eligible": 0.0
+          }
+        }
+      }
+    }
+  },
+  "training": {
+    "lr_current_median": {
+      "fit_seconds": 29.95254621100321
+    },
+    "lr_current_drop": {
+      "fit_seconds": 14.482867411003099
+    },
+    "lr_rolling_median": {
+      "fit_seconds": 141.4519320959953
+    },
+    "gbt_current_median": {
+      "fit_seconds": 52.28057416299998
+    }
+  },
+  "speedup": {
+    "batch": 2.403566567701118,
+    "streaming": 12.538597933478847
+  },
+  "batch_seconds": {
+    "baseline": [
+      66.68427582300501,
+      62.32066356699215
+    ],
+    "optimized": [
+      24.380175958998734,
+      29.292121336009586
+    ]
+  },
+  "streaming_seconds": {
+    "baseline": [
+      232.3947292570083,
+      226.49812641899916
+    ],
+    "optimized": [
+      17.639089916992816,
+      18.95932867100055
+    ]
+  },
+  "common_cleaning_cohort": {
+    "rows": 390464,
+    "definition": "Intersection of actually scored keys; both models evaluated on identical complete-case test rows",
+    "median_pr_auc": 0.03483864063850253,
+    "drop_pr_auc": 0.03307755476771032
+  },
+  "stability": {
+    "comparisons": {
+      "node_half_a": {
+        "spearman_sensor_effect": 0.7647058823529411,
+        "top5_jaccard": 0.6666666666666666,
+        "features_compared": 16
+      },
+      "node_half_b": {
+        "spearman_sensor_effect": 0.6147058823529412,
+        "top5_jaccard": 0.42857142857142855,
+        "features_compared": 16
+      },
+      "early_training": {
+        "spearman_sensor_effect": 0.5823529411764706,
+        "top5_jaccard": 0.6666666666666666,
+        "features_compared": 16
+      },
+      "late_training": {
+        "spearman_sensor_effect": 0.638235294117647,
+        "top5_jaccard": 0.6666666666666666,
+        "features_compared": 16
+      },
+      "drop_vs_median": {
+        "spearman_sensor_effect": 0.8823529411764706,
+        "top5_jaccard": 0.6666666666666666,
+        "features_compared": 16
+      }
+    }
+  },
+  "layouts": {
+    "layouts": {
+      "partitioned": {
+        "construction_seconds": 120.38054875499802
+      }
+    }
+  }
+}

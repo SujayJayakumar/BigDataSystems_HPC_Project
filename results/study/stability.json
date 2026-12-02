@@ -1,0 +1,172 @@
+{
+  "definition": "Per-sensor sum of absolute coefficient times observed training SD, including its missingness indicator. Inspection proxy, not causal importance.",
+  "reference": {
+    "ambient_avg": 0.14902613557754246,
+    "total_power_avg": 0.3582895625860326,
+    "p0_power_avg": 0.29176237348081946,
+    "p1_power_avg": 0.40553396164512956,
+    "p0_vdd_temp_avg": 0.04386025884723231,
+    "p1_vdd_temp_avg": 0.20255145912513625,
+    "p0_mem_power_avg": 0.7338486458158461,
+    "p1_mem_power_avg": 0.37264973719452665,
+    "dimm0_temp_avg": 0.35750025157995,
+    "dimm8_temp_avg": 0.7058662567729268,
+    "gpu0_core_temp_avg": 0.8933872334120261,
+    "gpu0_mem_temp_avg": 0.5058949177216863,
+    "gpu1_core_temp_avg": 0.053291772377645964,
+    "gpu1_mem_temp_avg": 0.11168804926986559,
+    "fan0_0_avg": 0.05652846940509523,
+    "ps0_input_power_avg": 0.13224597867498233
+  },
+  "subsets": {
+    "node_half_a": {
+      "status": "completed",
+      "counts": {
+        "1": 22299,
+        "0": 636164
+      },
+      "elapsed_seconds": 34.38744563399814,
+      "sensor_effect": {
+        "ambient_avg": 0.02694429465268797,
+        "total_power_avg": 0.10546667938638449,
+        "p0_power_avg": 0.04227180155807325,
+        "p1_power_avg": 0.2998129344914708,
+        "p0_vdd_temp_avg": 0.01837392485106463,
+        "p1_vdd_temp_avg": 0.18729335043034168,
+        "p0_mem_power_avg": 0.8087432438721799,
+        "p1_mem_power_avg": 0.4160357530020874,
+        "dimm0_temp_avg": 0.3155703839954998,
+        "dimm8_temp_avg": 0.6358442218966385,
+        "gpu0_core_temp_avg": 0.9401122386277951,
+        "gpu0_mem_temp_avg": 0.371236820597022,
+        "gpu1_core_temp_avg": 0.23251662508576004,
+        "gpu1_mem_temp_avg": 0.23376221555070045,
+        "fan0_0_avg": 0.06249970928597685,
+        "ps0_input_power_avg": 0.36876690353726727
+      }
+    },
+    "node_half_b": {
+      "status": "completed",
+      "counts": {
+        "1": 16653,
+        "0": 587078
+      },
+      "elapsed_seconds": 24.222410877002403,
+      "sensor_effect": {
+        "ambient_avg": 0.3378462546989117,
+        "total_power_avg": 0.5052503718844253,
+        "p0_power_avg": 0.7208082369898222,
+        "p1_power_avg": 0.2177025401082618,
+        "p0_vdd_temp_avg": 0.17761072513209494,
+        "p1_vdd_temp_avg": 0.21886310287213992,
+        "p0_mem_power_avg": 0.4893522483075724,
+        "p1_mem_power_avg": 0.11054567639901033,
+        "dimm0_temp_avg": 0.35109356419768856,
+        "dimm8_temp_avg": 0.7637005825244993,
+        "gpu0_core_temp_avg": 0.8815491301486068,
+        "gpu0_mem_temp_avg": 0.5859388647801997,
+        "gpu1_core_temp_avg": 0.32668250674750177,
+        "gpu1_mem_temp_avg": 0.4178638581144741,
+        "fan0_0_avg": 0.0373442204879702,
+        "ps0_input_power_avg": 0.19189410499396933
+      }
+    },
+    "early_training": {
+      "status": "completed",
+      "counts": {
+        "1": 17259,
+        "0": 634948
+      },
+      "elapsed_seconds": 33.012319407993346,
+      "sensor_effect": {
+        "ambient_avg": 0.2351476648810776,
+        "total_power_avg": 0.6431300959339538,
+        "p0_power_avg": 0.2651139814657114,
+        "p1_power_avg": 0.9376951411025888,
+        "p0_vdd_temp_avg": 0.1878769186644651,
+        "p1_vdd_temp_avg": 0.6721800524010803,
+        "p0_mem_power_avg": 0.8462920885782329,
+        "p1_mem_power_avg": 0.343379616500352,
+        "dimm0_temp_avg": 0.3358694013432466,
+        "dimm8_temp_avg": 0.9523281971246141,
+        "gpu0_core_temp_avg": 1.1855057305842673,
+        "gpu0_mem_temp_avg": 0.48333311007408053,
+        "gpu1_core_temp_avg": 0.42156556299916914,
+        "gpu1_mem_temp_avg": 0.553248637015117,
+        "fan0_0_avg": 0.6998047361025866,
+        "ps0_input_power_avg": 0.4056032499871055
+      }
+    },
+    "late_training": {
+      "status": "completed",
+      "counts": {
+        "1": 21693,
+        "0": 588294
+      },
+      "elapsed_seconds": 30.755860827004653,
+      "sensor_effect": {
+        "ambient_avg": 0.133206375856471,
+        "total_power_avg": 0.23244688673319946,
+        "p0_power_avg": 0.5862827661978457,
+        "p1_power_avg": 0.4087131913381995,
+        "p0_vdd_temp_avg": 0.15750802731470254,
+        "p1_vdd_temp_avg": 0.12002157629862484,
+        "p0_mem_power_avg": 0.5789666852535388,
+        "p1_mem_power_avg": 0.14503274948907355,
+        "dimm0_temp_avg": 0.19550676087142566,
+        "dimm8_temp_avg": 0.6105890317123436,
+        "gpu0_core_temp_avg": 0.8485095571490795,
+        "gpu0_mem_temp_avg": 0.23196757148482683,
+        "gpu1_core_temp_avg": 0.1603016407959898,
+        "gpu1_mem_temp_avg": 0.042924420744939414,
+        "fan0_0_avg": 0.27467233480372466,
+        "ps0_input_power_avg": 0.1092818393399285
+      }
+    }
+  },
+  "comparisons": {
+    "node_half_a": {
+      "spearman_sensor_effect": 0.7647058823529411,
+      "top5_jaccard": 0.6666666666666666,
+      "features_compared": 16
+    },
+    "node_half_b": {
+      "spearman_sensor_effect": 0.6147058823529412,
+      "top5_jaccard": 0.42857142857142855,
+      "features_compared": 16
+    },
+    "early_training": {
+      "spearman_sensor_effect": 0.5823529411764706,
+      "top5_jaccard": 0.6666666666666666,
+      "features_compared": 16
+    },
+    "late_training": {
+      "spearman_sensor_effect": 0.638235294117647,
+      "top5_jaccard": 0.6666666666666666,
+      "features_compared": 16
+    },
+    "drop_vs_median": {
+      "spearman_sensor_effect": 0.8823529411764706,
+      "top5_jaccard": 0.6666666666666666,
+      "features_compared": 16
+    }
+  },
+  "cleaning_drop_effect": {
+    "ambient_avg": 0.20887425833407208,
+    "total_power_avg": 0.33094108660287075,
+    "p0_power_avg": 0.30775427246982145,
+    "p1_power_avg": 0.489886082935548,
+    "p0_vdd_temp_avg": 0.14757535303901906,
+    "p1_vdd_temp_avg": 0.5648008864672357,
+    "p0_mem_power_avg": 0.724392029598711,
+    "p1_mem_power_avg": 0.28941681400494956,
+    "dimm0_temp_avg": 0.3766169094491303,
+    "dimm8_temp_avg": 0.7836397928073561,
+    "gpu0_core_temp_avg": 0.8486028147886486,
+    "gpu0_mem_temp_avg": 0.46120049237833727,
+    "gpu1_core_temp_avg": 0.007549476035149821,
+    "gpu1_mem_temp_avg": 0.08053746529539156,
+    "fan0_0_avg": 0.008226467034218688,
+    "ps0_input_power_avg": 0.09525748555743023
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "latest_rows": 32,
+  "decisions": {
+    "monitor": 32
+  },
+  "status": "completed",
+  "started_at_utc": "2026-12-02T15:31:32.134903+00:00",
+  "finished_at_utc": "2026-12-02T15:32:04.370534+00:00",
+  "elapsed_seconds": 32.24142846200266,
+  "model_load_seconds_excluded": 10.766640567002469,
+  "manifest_fingerprint": "a177792ccd5a1834bc37d709b0ebbf1e2d6a6c8aa95abd73586f3580d2e5e107",
+  "model_bundle_fingerprint": "0e24f2400d7104a451a079db4e3c3a201026d94a57e6bc172959423ed0d7520e",
+  "policy_fingerprint": "4c5d36323d6302a5fb7befd37095a399d0c659a51c51a85f40de2bb74e63000e",
+  "execution": "optimized",
+  "layout": "/workspace/data/raw/parquet",
+  "parameters": {
+    "data": "/workspace/data/processed/study",
+    "layout_path": null,
+    "model": "/workspace/outputs/final/models/lr_current_median",
+    "output": "/workspace/outputs/final/systems/demo_verified",
+    "execution": "optimized",
+    "latest": true,
+    "raw_data": "/workspace/data/raw/parquet",
+    "evidence": "/workspace/outputs/final/systems/demo_verified/evidence",
+    "hold_ui": 120
+  },
+  "spark": {
+    "version": "3.5.3",
+    "master": "local[2]",
+    "driver_memory": "2g",
+    "shuffle_partitions": "8",
+    "adaptive_enabled": "true",
+    "session_timezone": "UTC"
+  },
+  "timing_boundary": "Raw-Parquet read, causal feature construction for latest readings, fixed-model scoring, decision counts and Parquet writing; persistence construction included; model load and UI capture excluded."
+}

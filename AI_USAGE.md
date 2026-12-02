@@ -1,0 +1,3 @@
+AI assisted code refactoring and implementation, experiment execution and debugging, result analysis, and report/presentation drafting. Measurements were obtained by running the repository workflows; diagnostic, controlled, and unverified historical results are distinguished.
+
+This disclosure does not establish course permission or independent student authorship. The course instructions contain restrictions on generative AI use, including the final report and presentation. Students must resolve permitted use with the instructor before submission. No coursework was submitted by this automation.

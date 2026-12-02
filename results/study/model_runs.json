@@ -1,0 +1,22 @@
+[
+  {
+    "name": "lr_current_median",
+    "training_exit_code": 0,
+    "scoring_exit_code": 0
+  },
+  {
+    "name": "lr_current_drop",
+    "training_exit_code": 0,
+    "scoring_exit_code": 0
+  },
+  {
+    "name": "lr_rolling_median",
+    "training_exit_code": 0,
+    "scoring_exit_code": 0
+  },
+  {
+    "name": "gbt_current_median",
+    "training_exit_code": 0,
+    "scoring_exit_code": 0
+  }
+]

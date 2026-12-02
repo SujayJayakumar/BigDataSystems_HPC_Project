@@ -1,0 +1,668 @@
+{
+  "raw_rows_with_valid_timestamp": 2704347,
+  "eligible_labeled_rows": 2413869,
+  "excluded_rows_unknown_or_missing_target_or_non900s_gap": 290478,
+  "duplicate_node_time_found": false,
+  "sensor_missing_rows": {
+    "ambient_avg": 209526,
+    "total_power_avg": 214245,
+    "p0_power_avg": 214247,
+    "p1_power_avg": 214244,
+    "p0_vdd_temp_avg": 209527,
+    "p1_vdd_temp_avg": 209522,
+    "p0_mem_power_avg": 214247,
+    "p1_mem_power_avg": 214244,
+    "dimm0_temp_avg": 214249,
+    "dimm8_temp_avg": 214243,
+    "gpu0_core_temp_avg": 214730,
+    "gpu0_mem_temp_avg": 214954,
+    "gpu1_core_temp_avg": 214730,
+    "gpu1_mem_temp_avg": 214967,
+    "fan0_0_avg": 209525,
+    "ps0_input_power_avg": 209716
+  },
+  "cohorts": [
+    {
+      "period": "validation",
+      "node_group": "heldout",
+      "label": 0.0,
+      "count": 86964
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "label": 0.0,
+      "count": 349346
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "label": 1.0,
+      "count": 6157
+    },
+    {
+      "period": "validation",
+      "node_group": "heldout",
+      "label": 1.0,
+      "count": 405
+    },
+    {
+      "period": "test",
+      "node_group": "heldout",
+      "label": 0.0,
+      "count": 86107
+    },
+    {
+      "period": "test",
+      "node_group": "heldout",
+      "label": 1.0,
+      "count": 686
+    },
+    {
+      "period": "validation",
+      "node_group": "seen",
+      "label": 1.0,
+      "count": 1601
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "label": 0.0,
+      "count": 1223242
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "label": 1.0,
+      "count": 38952
+    },
+    {
+      "period": "validation",
+      "node_group": "seen",
+      "label": 0.0,
+      "count": 310434
+    },
+    {
+      "period": "test",
+      "node_group": "seen",
+      "label": 1.0,
+      "count": 3207
+    },
+    {
+      "period": "test",
+      "node_group": "seen",
+      "label": 0.0,
+      "count": 306768
+    }
+  ],
+  "evaluation_population": [
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2020-08",
+      "eligible_rows": 18753,
+      "eligible_positives": 58,
+      "eligible_onsets": 1,
+      "observed_node_days": 203
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-05",
+      "eligible_rows": 20672,
+      "eligible_positives": 90,
+      "eligible_onsets": 8,
+      "observed_node_days": 217
+    },
+    {
+      "period": "test",
+      "node_group": "heldout",
+      "target_month": "2022-08",
+      "eligible_rows": 20825,
+      "eligible_positives": 0,
+      "eligible_onsets": 0,
+      "observed_node_days": 217
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2020-10",
+      "eligible_rows": 15960,
+      "eligible_positives": 238,
+      "eligible_onsets": 7,
+      "observed_node_days": 175
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2020-12",
+      "eligible_rows": 65325,
+      "eligible_positives": 2829,
+      "eligible_onsets": 48,
+      "observed_node_days": 700
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-01",
+      "eligible_rows": 66850,
+      "eligible_positives": 1098,
+      "eligible_onsets": 30,
+      "observed_node_days": 775
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-07",
+      "eligible_rows": 71688,
+      "eligible_positives": 1678,
+      "eligible_onsets": 10,
+      "observed_node_days": 754
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-10",
+      "eligible_rows": 63217,
+      "eligible_positives": 4054,
+      "eligible_onsets": 24,
+      "observed_node_days": 667
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-11",
+      "eligible_rows": 69120,
+      "eligible_positives": 1030,
+      "eligible_onsets": 43,
+      "observed_node_days": 720
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2022-01",
+      "eligible_rows": 23575,
+      "eligible_positives": 231,
+      "eligible_onsets": 0,
+      "observed_node_days": 250
+    },
+    {
+      "period": "validation",
+      "node_group": "seen",
+      "target_month": "2022-01",
+      "eligible_rows": 50610,
+      "eligible_positives": 410,
+      "eligible_onsets": 25,
+      "observed_node_days": 550
+    },
+    {
+      "period": "validation",
+      "node_group": "seen",
+      "target_month": "2022-03",
+      "eligible_rows": 73800,
+      "eligible_positives": 925,
+      "eligible_onsets": 53,
+      "observed_node_days": 775
+    },
+    {
+      "period": "test",
+      "node_group": "seen",
+      "target_month": "2022-06",
+      "eligible_rows": 69025,
+      "eligible_positives": 422,
+      "eligible_onsets": 4,
+      "observed_node_days": 750
+    },
+    {
+      "period": "test",
+      "node_group": "seen",
+      "target_month": "2022-07",
+      "eligible_rows": 74375,
+      "eligible_positives": 2219,
+      "eligible_onsets": 46,
+      "observed_node_days": 775
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-03",
+      "eligible_rows": 5952,
+      "eligible_positives": 0,
+      "eligible_onsets": 0,
+      "observed_node_days": 72
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2020-05",
+      "eligible_rows": 12819,
+      "eligible_positives": 0,
+      "eligible_onsets": 0,
+      "observed_node_days": 147
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2020-09",
+      "eligible_rows": 19124,
+      "eligible_positives": 491,
+      "eligible_onsets": 25,
+      "observed_node_days": 210
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2020-12",
+      "eligible_rows": 18291,
+      "eligible_positives": 63,
+      "eligible_onsets": 14,
+      "observed_node_days": 196
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-04",
+      "eligible_rows": 18739,
+      "eligible_positives": 1197,
+      "eligible_onsets": 762,
+      "observed_node_days": 196
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-11",
+      "eligible_rows": 20160,
+      "eligible_positives": 256,
+      "eligible_onsets": 10,
+      "observed_node_days": 210
+    },
+    {
+      "period": "test",
+      "node_group": "heldout",
+      "target_month": "2022-09",
+      "eligible_rows": 18669,
+      "eligible_positives": 7,
+      "eligible_onsets": 7,
+      "observed_node_days": 196
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2020-06",
+      "eligible_rows": 70350,
+      "eligible_positives": 2299,
+      "eligible_onsets": 73,
+      "observed_node_days": 750
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2020-09",
+      "eligible_rows": 68264,
+      "eligible_positives": 2790,
+      "eligible_onsets": 87,
+      "observed_node_days": 750
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-12",
+      "eligible_rows": 73786,
+      "eligible_positives": 2363,
+      "eligible_onsets": 1,
+      "observed_node_days": 769
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-01",
+      "eligible_rows": 18718,
+      "eligible_positives": 42,
+      "eligible_onsets": 7,
+      "observed_node_days": 217
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-06",
+      "eligible_rows": 20083,
+      "eligible_positives": 0,
+      "eligible_onsets": 0,
+      "observed_node_days": 210
+    },
+    {
+      "period": "validation",
+      "node_group": "heldout",
+      "target_month": "2022-02",
+      "eligible_rows": 18718,
+      "eligible_positives": 1,
+      "eligible_onsets": 1,
+      "observed_node_days": 196
+    },
+    {
+      "period": "validation",
+      "node_group": "heldout",
+      "target_month": "2022-03",
+      "eligible_rows": 20664,
+      "eligible_positives": 217,
+      "eligible_onsets": 14,
+      "observed_node_days": 217
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2020-08",
+      "eligible_rows": 65565,
+      "eligible_positives": 1530,
+      "eligible_onsets": 2,
+      "observed_node_days": 710
+    },
+    {
+      "period": "validation",
+      "node_group": "seen",
+      "target_month": "2022-05",
+      "eligible_rows": 48825,
+      "eligible_positives": 5,
+      "eligible_onsets": 2,
+      "observed_node_days": 525
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-07",
+      "eligible_rows": 20060,
+      "eligible_positives": 681,
+      "eligible_onsets": 4,
+      "observed_node_days": 211
+    },
+    {
+      "period": "validation",
+      "node_group": "heldout",
+      "target_month": "2022-01",
+      "eligible_rows": 14170,
+      "eligible_positives": 184,
+      "eligible_onsets": 8,
+      "observed_node_days": 154
+    },
+    {
+      "period": "test",
+      "node_group": "heldout",
+      "target_month": "2022-05",
+      "eligible_rows": 7147,
+      "eligible_positives": 1,
+      "eligible_onsets": 1,
+      "observed_node_days": 77
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-03",
+      "eligible_rows": 1488,
+      "eligible_positives": 0,
+      "eligible_onsets": 0,
+      "observed_node_days": 18
+    },
+    {
+      "period": "test",
+      "node_group": "seen",
+      "target_month": "2022-09",
+      "eligible_rows": 66675,
+      "eligible_positives": 132,
+      "eligible_onsets": 27,
+      "observed_node_days": 700
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-02",
+      "eligible_rows": 17649,
+      "eligible_positives": 0,
+      "eligible_onsets": 0,
+      "observed_node_days": 191
+    },
+    {
+      "period": "test",
+      "node_group": "heldout",
+      "target_month": "2022-07",
+      "eligible_rows": 20825,
+      "eligible_positives": 636,
+      "eligible_onsets": 13,
+      "observed_node_days": 217
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2020-05",
+      "eligible_rows": 45780,
+      "eligible_positives": 0,
+      "eligible_onsets": 0,
+      "observed_node_days": 525
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2020-11",
+      "eligible_rows": 71000,
+      "eligible_positives": 3113,
+      "eligible_onsets": 2,
+      "observed_node_days": 750
+    },
+    {
+      "period": "validation",
+      "node_group": "seen",
+      "target_month": "2022-02",
+      "eligible_rows": 66850,
+      "eligible_positives": 243,
+      "eligible_onsets": 10,
+      "observed_node_days": 700
+    },
+    {
+      "period": "test",
+      "node_group": "seen",
+      "target_month": "2022-08",
+      "eligible_rows": 74375,
+      "eligible_positives": 434,
+      "eligible_onsets": 6,
+      "observed_node_days": 775
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2020-07",
+      "eligible_rows": 20580,
+      "eligible_positives": 1213,
+      "eligible_onsets": 8,
+      "observed_node_days": 217
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2020-11",
+      "eligible_rows": 19880,
+      "eligible_positives": 492,
+      "eligible_onsets": 5,
+      "observed_node_days": 210
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-08",
+      "eligible_rows": 15489,
+      "eligible_positives": 586,
+      "eligible_onsets": 3,
+      "observed_node_days": 163
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-09",
+      "eligible_rows": 11778,
+      "eligible_positives": 86,
+      "eligible_onsets": 2,
+      "observed_node_days": 132
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-10",
+      "eligible_rows": 18129,
+      "eligible_positives": 453,
+      "eligible_onsets": 9,
+      "observed_node_days": 191
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2021-12",
+      "eligible_rows": 20832,
+      "eligible_positives": 93,
+      "eligible_onsets": 1,
+      "observed_node_days": 217
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2022-01",
+      "eligible_rows": 6601,
+      "eligible_positives": 31,
+      "eligible_onsets": 1,
+      "observed_node_days": 70
+    },
+    {
+      "period": "validation",
+      "node_group": "heldout",
+      "target_month": "2022-04",
+      "eligible_rows": 20146,
+      "eligible_positives": 3,
+      "eligible_onsets": 3,
+      "observed_node_days": 210
+    },
+    {
+      "period": "validation",
+      "node_group": "heldout",
+      "target_month": "2022-05",
+      "eligible_rows": 13671,
+      "eligible_positives": 0,
+      "eligible_onsets": 0,
+      "observed_node_days": 147
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-05",
+      "eligible_rows": 73745,
+      "eligible_positives": 145,
+      "eligible_onsets": 28,
+      "observed_node_days": 775
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-08",
+      "eligible_rows": 55323,
+      "eligible_positives": 3060,
+      "eligible_onsets": 13,
+      "observed_node_days": 582
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-09",
+      "eligible_rows": 41223,
+      "eligible_positives": 2324,
+      "eligible_onsets": 14,
+      "observed_node_days": 462
+    },
+    {
+      "period": "train",
+      "node_group": "heldout",
+      "target_month": "2020-06",
+      "eligible_rows": 19698,
+      "eligible_positives": 87,
+      "eligible_onsets": 20,
+      "observed_node_days": 210
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-02",
+      "eligible_rows": 64137,
+      "eligible_positives": 60,
+      "eligible_onsets": 1,
+      "observed_node_days": 694
+    },
+    {
+      "period": "test",
+      "node_group": "seen",
+      "target_month": "2022-05",
+      "eligible_rows": 25525,
+      "eligible_positives": 0,
+      "eligible_onsets": 0,
+      "observed_node_days": 275
+    },
+    {
+      "period": "test",
+      "node_group": "heldout",
+      "target_month": "2022-06",
+      "eligible_rows": 19327,
+      "eligible_positives": 42,
+      "eligible_onsets": 1,
+      "observed_node_days": 210
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2020-07",
+      "eligible_rows": 72022,
+      "eligible_positives": 2638,
+      "eligible_onsets": 24,
+      "observed_node_days": 760
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2020-10",
+      "eligible_rows": 56962,
+      "eligible_positives": 902,
+      "eligible_onsets": 27,
+      "observed_node_days": 625
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-04",
+      "eligible_rows": 66925,
+      "eligible_positives": 4312,
+      "eligible_onsets": 2724,
+      "observed_node_days": 700
+    },
+    {
+      "period": "train",
+      "node_group": "seen",
+      "target_month": "2021-06",
+      "eligible_rows": 71385,
+      "eligible_positives": 2496,
+      "eligible_onsets": 9,
+      "observed_node_days": 747
+    },
+    {
+      "period": "validation",
+      "node_group": "seen",
+      "target_month": "2022-04",
+      "eligible_rows": 71950,
+      "eligible_positives": 18,
+      "eligible_onsets": 16,
+      "observed_node_days": 750
+    }
+  ],
+  "started_at_utc": "2026-12-02T14:22:49.129899+00:00",
+  "elapsed_seconds": 350.8195267889969,
+  "spark": {
+    "version": "3.5.3",
+    "master": "local[2]",
+    "driver_memory": "2g",
+    "shuffle_partitions": "8",
+    "adaptive_enabled": "true",
+    "session_timezone": "UTC"
+  }
+}

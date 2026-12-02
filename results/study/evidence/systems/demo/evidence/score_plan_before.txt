@@ -1,0 +1,197 @@
+== Physical Plan ==
+AdaptiveSparkPlan (31)
++- InMemoryTableScan (1)
+      +- InMemoryRelation (2)
+            +- AdaptiveSparkPlan (30)
+               +- Project (29)
+                  +- Project (28)
+                     +- Project (27)
+                        +- Project (26)
+                           +- Project (25)
+                              +- Filter (24)
+                                 +- Window (23)
+                                    +- WindowGroupLimit (22)
+                                       +- Sort (21)
+                                          +- Exchange (20)
+                                             +- WindowGroupLimit (19)
+                                                +- Sort (18)
+                                                   +- Project (17)
+                                                      +- BroadcastHashJoin Inner BuildRight (16)
+                                                         :- Project (6)
+                                                         :  +- Filter (5)
+                                                         :     +- Project (4)
+                                                         :        +- Scan parquet  (3)
+                                                         +- BroadcastExchange (15)
+                                                            +- Filter (14)
+                                                               +- HashAggregate (13)
+                                                                  +- Exchange (12)
+                                                                     +- HashAggregate (11)
+                                                                        +- Project (10)
+                                                                           +- Filter (9)
+                                                                              +- Project (8)
+                                                                                 +- Scan parquet  (7)
+
+
+(1) InMemoryTableScan
+Output [6]: [node_id#953, timestamp#914, target_time#1925, raw_risk#3392, risk_score#4168, decision#4280]
+Arguments: [node_id#953, timestamp#914, target_time#1925, raw_risk#3392, risk_score#4168, decision#4280]
+
+(2) InMemoryRelation
+Arguments: [node_id#953, timestamp#914, target_time#1925, raw_risk#3392, risk_score#4168, decision#4280], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@5d94f81b,StorageLevel(disk, 1 replicas),AdaptiveSparkPlan isFinalPlan=false
++- Project [node_id#953, timestamp#76, target_time#1925, raw_risk#3392, risk_score#4168, CASE WHEN (risk_score#4168 >= 0.02) THEN alert WHEN (risk_score#4168 < 0.01) THEN monitor ELSE abstain END AS decision#4280]
+   +- Project [node_id#953, timestamp#76, target_time#1925, raw_risk#3392, UDF(UDF(UDF(calibration_features#3606)))[1] AS risk_score#4168]
+      +- Project [node_id#953, timestamp#76, target_time#1925, raw_risk#3392, UDF(struct(_logit, ln((greatest(1.0E-6, least(0.999999, raw_risk#3392)) / (1.0 - greatest(1.0E-6, least(0.999999, raw_risk#3392))))))) AS calibration_features#3606]
+         +- Project [node_id#953, timestamp#76, target_time#1925, UDF(UDF(UDF(features#2856)))[1] AS raw_risk#3392]
+            +- Project [node_id#953, timestamp#76, target_time#1925, UDF(struct(__imputed_0, CASE WHEN isnull(ambient_avg#916) THEN 23.622222222222224 WHEN (ambient_avg#916 = NaN) THEN 23.622222222222224 ELSE ambient_avg#916 END, __imputed_1, CASE WHEN isnull(total_power_avg#917) THEN 643.1111111111111 WHEN (total_power_avg#917 = NaN) THEN 643.1111111111111 ELSE total_power_avg#917 END, __imputed_2, CASE WHEN isnull(p0_power_avg#918) THEN 55.24444444444445 WHEN (p0_power_avg#918 = NaN) THEN 55.24444444444445 ELSE p0_power_avg#918 END, __imputed_3, CASE WHEN isnull(p1_power_avg#919) THEN 48.355555555555554 WHEN (p1_power_avg#919 = NaN) THEN 48.355555555555554 ELSE p1_power_avg#919 END, __imputed_4, CASE WHEN isnull(p0_vdd_temp_avg#920) THEN 36.022222222222226 WHEN (p0_vdd_temp_avg#920 = NaN) THEN 36.022222222222226 ELSE p0_vdd_temp_avg#920 END, __imputed_5, CASE WHEN isnull(p1_vdd_temp_avg#921) THEN 33.955555555555556 WHEN (p1_vdd_temp_avg#921 = NaN) THEN 33.955555555555556 ELSE p1_vdd_temp_avg#921 END, __imputed_6, CASE WHEN isnull(p0_mem_power_avg#922) THEN 19.244444444444444 WHEN (p0_mem_power_avg#922 = NaN) THEN 19.244444444444444 ELSE p0_mem_power_avg#922 END, __imputed_7, CASE WHEN isnull(p1_mem_power_avg#923) THEN 18.622222222222224 WHEN (p1_mem_power_avg#923 = NaN) THEN 18.622222222222224 ELSE p1_mem_power_avg#923 END, __imputed_8, CASE WHEN isnull(dimm0_temp_avg#924) THEN 32.0 WHEN (dimm0_temp_avg#924 = NaN) THEN 32.0 ELSE dimm0_temp_avg#924 END, __imputed_9, CASE WHEN isnull(dimm8_temp_avg#925) THEN 31.31111111111111 WHEN (dimm8_temp_avg#925 = NaN) THEN 31.31111111111111 ELSE dimm8_temp_avg#925 END, __imputed_10, CASE WHEN isnull(gpu0_core_temp_avg#926) THEN 41.37777777777778 WHEN (gpu0_core_temp_avg#926 = NaN) THEN 41.37777777777778 ELSE gpu0_core_temp_avg#926 END, __imputed_11, CASE WHEN isnull(gpu0_mem_temp_avg#927) THEN 39.0 WHEN (gpu0_mem_temp_avg#927 = NaN) THEN 39.0 ELSE gpu0_mem_temp_avg#927 END, ... 40 more fields)) AS features#2856]
+               +- Filter (_last#2064 = 1)
+                  +- Window [row_number() windowspecdefinition(node_id#953, timestamp#76 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _last#2064], [node_id#953], [timestamp#76 DESC NULLS LAST]
+                     +- WindowGroupLimit [node_id#953], [timestamp#76 DESC NULLS LAST], row_number(), 1, Final
+                        +- Sort [node_id#953 ASC NULLS FIRST, timestamp#76 DESC NULLS LAST], false, 0
+                           +- Exchange hashpartitioning(node_id#953, 8), ENSURE_REQUIREMENTS, [plan_id=135]
+                              +- WindowGroupLimit [node_id#953], [timestamp#76 DESC NULLS LAST], row_number(), 1, Partial
+                                 +- Sort [node_id#953 ASC NULLS FIRST, timestamp#76 DESC NULLS LAST], false, 0
+                                    +- Project [node_id#953, timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, cast(from_unixtime((cast(timestamp#76 as bigint) + 900), yyyy-MM-dd HH:mm:ss, Some(UTC)) as timestamp) AS target_time#1925]
+                                       +- BroadcastHashJoin [node_id#953], [node_id#1435], Inner, BuildRight, (cast(timestamp#76 as bigint) >= (cast(_latest#1013 as bigint) - 3600)), false
+                                          :- Project [timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, regexp_extract(_source#932, ([^/\\]+)\.parquet$, 1) AS node_id#953]
+                                          :  +- Filter isnotnull(timestamp#76)
+                                          :     +- Project [timestamp#76, CASE WHEN (isnan(ambient_avg#77) OR (abs(ambient_avg#77) = Infinity)) THEN null ELSE ambient_avg#77 END AS ambient_avg#916, CASE WHEN (isnan(total_power_avg#425) OR (abs(total_power_avg#425) = Infinity)) THEN null ELSE total_power_avg#425 END AS total_power_avg#917, CASE WHEN (isnan(p0_power_avg#301) OR (abs(p0_power_avg#301) = Infinity)) THEN null ELSE p0_power_avg#301 END AS p0_power_avg#918, CASE WHEN (isnan(p1_power_avg#381) OR (abs(p1_power_avg#381) = Infinity)) THEN null ELSE p1_power_avg#381 END AS p1_power_avg#919, CASE WHEN (isnan(p0_vdd_temp_avg#305) OR (abs(p0_vdd_temp_avg#305) = Infinity)) THEN null ELSE p0_vdd_temp_avg#305 END AS p0_vdd_temp_avg#920, CASE WHEN (isnan(p1_vdd_temp_avg#385) OR (abs(p1_vdd_temp_avg#385) = Infinity)) THEN null ELSE p1_vdd_temp_avg#385 END AS p1_vdd_temp_avg#921, CASE WHEN (isnan(p0_mem_power_avg#297) OR (abs(p0_mem_power_avg#297) = Infinity)) THEN null ELSE p0_mem_power_avg#297 END AS p0_mem_power_avg#922, CASE WHEN (isnan(p1_mem_power_avg#377) OR (abs(p1_mem_power_avg#377) = Infinity)) THEN null ELSE p1_mem_power_avg#377 END AS p1_mem_power_avg#923, CASE WHEN (isnan(dimm0_temp_avg#81) OR (abs(dimm0_temp_avg#81) = Infinity)) THEN null ELSE dimm0_temp_avg#81 END AS dimm0_temp_avg#924, CASE WHEN (isnan(dimm8_temp_avg#137) OR (abs(dimm8_temp_avg#137) = Infinity)) THEN null ELSE dimm8_temp_avg#137 END AS dimm8_temp_avg#925, CASE WHEN (isnan(gpu0_core_temp_avg#181) OR (abs(gpu0_core_temp_avg#181) = Infinity)) THEN null ELSE gpu0_core_temp_avg#181 END AS gpu0_core_temp_avg#926, CASE WHEN (isnan(gpu0_mem_temp_avg#185) OR (abs(gpu0_mem_temp_avg#185) = Infinity)) THEN null ELSE gpu0_mem_temp_avg#185 END AS gpu0_mem_temp_avg#927, CASE WHEN (isnan(gpu1_core_temp_avg#189) OR (abs(gpu1_core_temp_avg#189) = Infinity)) THEN null ELSE gpu1_core_temp_avg#189 END AS gpu1_core_temp_avg#928, CASE WHEN (isnan(gpu1_mem_temp_avg#193) OR (abs(gpu1_mem_temp_avg#193) = Infinity)) THEN null ELSE gpu1_mem_temp_avg#193 END AS gpu1_mem_temp_avg#929, CASE WHEN (isnan(fan0_0_avg#145) OR (abs(fan0_0_avg#145) = Infinity)) THEN null ELSE fan0_0_avg#145 END AS fan0_0_avg#930, CASE WHEN (isnan(ps0_input_power_avg#393) OR (abs(ps0_input_power_avg#393) = Infinity)) THEN null ELSE ps0_input_power_avg#393 END AS ps0_input_power_avg#931, input_file_name() AS _source#932]
+                                          :        +- FileScan parquet [timestamp#76,ambient_avg#77,dimm0_temp_avg#81,dimm8_temp_avg#137,fan0_0_avg#145,gpu0_core_temp_avg#181,gpu0_mem_temp_avg#185,gpu1_core_temp_avg#189,gpu1_mem_temp_avg#193,p0_mem_power_avg#297,p0_power_avg#301,p0_vdd_temp_avg#305,p1_mem_power_avg#377,p1_power_avg#381,p1_vdd_temp_avg#385,ps0_input_power_avg#393,total_power_avg#425] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(32 paths)[file:/workspace/data/raw/parquet/rack_17/340.parquet, file:/workspace..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<timestamp:timestamp,ambient_avg:double,dimm0_temp_avg:double,dimm8_temp_avg:double,fan0_0_...
+                                          +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=128]
+                                             +- Filter isnotnull(_latest#1013)
+                                                +- HashAggregate(keys=[node_id#1435], functions=[max(timestamp#1016)], output=[node_id#1435, _latest#1013])
+                                                   +- Exchange hashpartitioning(node_id#1435, 8), ENSURE_REQUIREMENTS, [plan_id=124]
+                                                      +- HashAggregate(keys=[node_id#1435], functions=[partial_max(timestamp#1016)], output=[node_id#1435, max#4400])
+                                                         +- Project [timestamp#1016, regexp_extract(_source#932, ([^/\\]+)\.parquet$, 1) AS node_id#1435]
+                                                            +- Filter isnotnull(timestamp#1016)
+                                                               +- Project [timestamp#1016, input_file_name() AS _source#932]
+                                                                  +- FileScan parquet [timestamp#1016] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(32 paths)[file:/workspace/data/raw/parquet/rack_17/340.parquet, file:/workspace..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<timestamp:timestamp>
+,None)
+
+(3) Scan parquet 
+Output [17]: [timestamp#76, ambient_avg#77, dimm0_temp_avg#81, dimm8_temp_avg#137, fan0_0_avg#145, gpu0_core_temp_avg#181, gpu0_mem_temp_avg#185, gpu1_core_temp_avg#189, gpu1_mem_temp_avg#193, p0_mem_power_avg#297, p0_power_avg#301, p0_vdd_temp_avg#305, p1_mem_power_avg#377, p1_power_avg#381, p1_vdd_temp_avg#385, ps0_input_power_avg#393, total_power_avg#425]
+Batched: true
+Location: InMemoryFileIndex [file:/workspace/data/raw/parquet/rack_17/340.parquet, ... 31 entries]
+ReadSchema: struct<timestamp:timestamp,ambient_avg:double,dimm0_temp_avg:double,dimm8_temp_avg:double,fan0_0_avg:double,gpu0_core_temp_avg:double,gpu0_mem_temp_avg:double,gpu1_core_temp_avg:double,gpu1_mem_temp_avg:double,p0_mem_power_avg:double,p0_power_avg:double,p0_vdd_temp_avg:double,p1_mem_power_avg:double,p1_power_avg:double,p1_vdd_temp_avg:double,ps0_input_power_avg:double,total_power_avg:double>
+
+(4) Project
+Output [18]: [timestamp#76, CASE WHEN (isnan(ambient_avg#77) OR (abs(ambient_avg#77) = Infinity)) THEN null ELSE ambient_avg#77 END AS ambient_avg#916, CASE WHEN (isnan(total_power_avg#425) OR (abs(total_power_avg#425) = Infinity)) THEN null ELSE total_power_avg#425 END AS total_power_avg#917, CASE WHEN (isnan(p0_power_avg#301) OR (abs(p0_power_avg#301) = Infinity)) THEN null ELSE p0_power_avg#301 END AS p0_power_avg#918, CASE WHEN (isnan(p1_power_avg#381) OR (abs(p1_power_avg#381) = Infinity)) THEN null ELSE p1_power_avg#381 END AS p1_power_avg#919, CASE WHEN (isnan(p0_vdd_temp_avg#305) OR (abs(p0_vdd_temp_avg#305) = Infinity)) THEN null ELSE p0_vdd_temp_avg#305 END AS p0_vdd_temp_avg#920, CASE WHEN (isnan(p1_vdd_temp_avg#385) OR (abs(p1_vdd_temp_avg#385) = Infinity)) THEN null ELSE p1_vdd_temp_avg#385 END AS p1_vdd_temp_avg#921, CASE WHEN (isnan(p0_mem_power_avg#297) OR (abs(p0_mem_power_avg#297) = Infinity)) THEN null ELSE p0_mem_power_avg#297 END AS p0_mem_power_avg#922, CASE WHEN (isnan(p1_mem_power_avg#377) OR (abs(p1_mem_power_avg#377) = Infinity)) THEN null ELSE p1_mem_power_avg#377 END AS p1_mem_power_avg#923, CASE WHEN (isnan(dimm0_temp_avg#81) OR (abs(dimm0_temp_avg#81) = Infinity)) THEN null ELSE dimm0_temp_avg#81 END AS dimm0_temp_avg#924, CASE WHEN (isnan(dimm8_temp_avg#137) OR (abs(dimm8_temp_avg#137) = Infinity)) THEN null ELSE dimm8_temp_avg#137 END AS dimm8_temp_avg#925, CASE WHEN (isnan(gpu0_core_temp_avg#181) OR (abs(gpu0_core_temp_avg#181) = Infinity)) THEN null ELSE gpu0_core_temp_avg#181 END AS gpu0_core_temp_avg#926, CASE WHEN (isnan(gpu0_mem_temp_avg#185) OR (abs(gpu0_mem_temp_avg#185) = Infinity)) THEN null ELSE gpu0_mem_temp_avg#185 END AS gpu0_mem_temp_avg#927, CASE WHEN (isnan(gpu1_core_temp_avg#189) OR (abs(gpu1_core_temp_avg#189) = Infinity)) THEN null ELSE gpu1_core_temp_avg#189 END AS gpu1_core_temp_avg#928, CASE WHEN (isnan(gpu1_mem_temp_avg#193) OR (abs(gpu1_mem_temp_avg#193) = Infinity)) THEN null ELSE gpu1_mem_temp_avg#193 END AS gpu1_mem_temp_avg#929, CASE WHEN (isnan(fan0_0_avg#145) OR (abs(fan0_0_avg#145) = Infinity)) THEN null ELSE fan0_0_avg#145 END AS fan0_0_avg#930, CASE WHEN (isnan(ps0_input_power_avg#393) OR (abs(ps0_input_power_avg#393) = Infinity)) THEN null ELSE ps0_input_power_avg#393 END AS ps0_input_power_avg#931, input_file_name() AS _source#932]
+Input [17]: [timestamp#76, ambient_avg#77, dimm0_temp_avg#81, dimm8_temp_avg#137, fan0_0_avg#145, gpu0_core_temp_avg#181, gpu0_mem_temp_avg#185, gpu1_core_temp_avg#189, gpu1_mem_temp_avg#193, p0_mem_power_avg#297, p0_power_avg#301, p0_vdd_temp_avg#305, p1_mem_power_avg#377, p1_power_avg#381, p1_vdd_temp_avg#385, ps0_input_power_avg#393, total_power_avg#425]
+
+(5) Filter
+Input [18]: [timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, _source#932]
+Condition : isnotnull(timestamp#76)
+
+(6) Project
+Output [18]: [timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, regexp_extract(_source#932, ([^/\\]+)\.parquet$, 1) AS node_id#953]
+Input [18]: [timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, _source#932]
+
+(7) Scan parquet 
+Output [1]: [timestamp#1016]
+Batched: true
+Location: InMemoryFileIndex [file:/workspace/data/raw/parquet/rack_17/340.parquet, ... 31 entries]
+ReadSchema: struct<timestamp:timestamp>
+
+(8) Project
+Output [2]: [timestamp#1016, input_file_name() AS _source#932]
+Input [1]: [timestamp#1016]
+
+(9) Filter
+Input [2]: [timestamp#1016, _source#932]
+Condition : isnotnull(timestamp#1016)
+
+(10) Project
+Output [2]: [timestamp#1016, regexp_extract(_source#932, ([^/\\]+)\.parquet$, 1) AS node_id#1435]
+Input [2]: [timestamp#1016, _source#932]
+
+(11) HashAggregate
+Input [2]: [timestamp#1016, node_id#1435]
+Keys [1]: [node_id#1435]
+Functions [1]: [partial_max(timestamp#1016)]
+Aggregate Attributes [1]: [max#4399]
+Results [2]: [node_id#1435, max#4400]
+
+(12) Exchange
+Input [2]: [node_id#1435, max#4400]
+Arguments: hashpartitioning(node_id#1435, 8), ENSURE_REQUIREMENTS, [plan_id=124]
+
+(13) HashAggregate
+Input [2]: [node_id#1435, max#4400]
+Keys [1]: [node_id#1435]
+Functions [1]: [max(timestamp#1016)]
+Aggregate Attributes [1]: [max(timestamp#1016)#1012]
+Results [2]: [node_id#1435, max(timestamp#1016)#1012 AS _latest#1013]
+
+(14) Filter
+Input [2]: [node_id#1435, _latest#1013]
+Condition : isnotnull(_latest#1013)
+
+(15) BroadcastExchange
+Input [2]: [node_id#1435, _latest#1013]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=128]
+
+(16) BroadcastHashJoin
+Left keys [1]: [node_id#953]
+Right keys [1]: [node_id#1435]
+Join type: Inner
+Join condition: (cast(timestamp#76 as bigint) >= (cast(_latest#1013 as bigint) - 3600))
+
+(17) Project
+Output [19]: [node_id#953, timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, cast(from_unixtime((cast(timestamp#76 as bigint) + 900), yyyy-MM-dd HH:mm:ss, Some(UTC)) as timestamp) AS target_time#1925]
+Input [20]: [timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, node_id#953, node_id#1435, _latest#1013]
+
+(18) Sort
+Input [19]: [node_id#953, timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, target_time#1925]
+Arguments: [node_id#953 ASC NULLS FIRST, timestamp#76 DESC NULLS LAST], false, 0
+
+(19) WindowGroupLimit
+Input [19]: [node_id#953, timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, target_time#1925]
+Arguments: [node_id#953], [timestamp#76 DESC NULLS LAST], row_number(), 1, Partial
+
+(20) Exchange
+Input [19]: [node_id#953, timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, target_time#1925]
+Arguments: hashpartitioning(node_id#953, 8), ENSURE_REQUIREMENTS, [plan_id=135]
+
+(21) Sort
+Input [19]: [node_id#953, timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, target_time#1925]
+Arguments: [node_id#953 ASC NULLS FIRST, timestamp#76 DESC NULLS LAST], false, 0
+
+(22) WindowGroupLimit
+Input [19]: [node_id#953, timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, target_time#1925]
+Arguments: [node_id#953], [timestamp#76 DESC NULLS LAST], row_number(), 1, Final
+
+(23) Window
+Input [19]: [node_id#953, timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, target_time#1925]
+Arguments: [row_number() windowspecdefinition(node_id#953, timestamp#76 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _last#2064], [node_id#953], [timestamp#76 DESC NULLS LAST]
+
+(24) Filter
+Input [20]: [node_id#953, timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, target_time#1925, _last#2064]
+Condition : (_last#2064 = 1)
+
+(25) Project
+Output [4]: [node_id#953, timestamp#76, target_time#1925, UDF(struct(__imputed_0, CASE WHEN isnull(ambient_avg#916) THEN 23.622222222222224 WHEN (ambient_avg#916 = NaN) THEN 23.622222222222224 ELSE ambient_avg#916 END, __imputed_1, CASE WHEN isnull(total_power_avg#917) THEN 643.1111111111111 WHEN (total_power_avg#917 = NaN) THEN 643.1111111111111 ELSE total_power_avg#917 END, __imputed_2, CASE WHEN isnull(p0_power_avg#918) THEN 55.24444444444445 WHEN (p0_power_avg#918 = NaN) THEN 55.24444444444445 ELSE p0_power_avg#918 END, __imputed_3, CASE WHEN isnull(p1_power_avg#919) THEN 48.355555555555554 WHEN (p1_power_avg#919 = NaN) THEN 48.355555555555554 ELSE p1_power_avg#919 END, __imputed_4, CASE WHEN isnull(p0_vdd_temp_avg#920) THEN 36.022222222222226 WHEN (p0_vdd_temp_avg#920 = NaN) THEN 36.022222222222226 ELSE p0_vdd_temp_avg#920 END, __imputed_5, CASE WHEN isnull(p1_vdd_temp_avg#921) THEN 33.955555555555556 WHEN (p1_vdd_temp_avg#921 = NaN) THEN 33.955555555555556 ELSE p1_vdd_temp_avg#921 END, __imputed_6, CASE WHEN isnull(p0_mem_power_avg#922) THEN 19.244444444444444 WHEN (p0_mem_power_avg#922 = NaN) THEN 19.244444444444444 ELSE p0_mem_power_avg#922 END, __imputed_7, CASE WHEN isnull(p1_mem_power_avg#923) THEN 18.622222222222224 WHEN (p1_mem_power_avg#923 = NaN) THEN 18.622222222222224 ELSE p1_mem_power_avg#923 END, __imputed_8, CASE WHEN isnull(dimm0_temp_avg#924) THEN 32.0 WHEN (dimm0_temp_avg#924 = NaN) THEN 32.0 ELSE dimm0_temp_avg#924 END, __imputed_9, CASE WHEN isnull(dimm8_temp_avg#925) THEN 31.31111111111111 WHEN (dimm8_temp_avg#925 = NaN) THEN 31.31111111111111 ELSE dimm8_temp_avg#925 END, __imputed_10, CASE WHEN isnull(gpu0_core_temp_avg#926) THEN 41.37777777777778 WHEN (gpu0_core_temp_avg#926 = NaN) THEN 41.37777777777778 ELSE gpu0_core_temp_avg#926 END, __imputed_11, CASE WHEN isnull(gpu0_mem_temp_avg#927) THEN 39.0 WHEN (gpu0_mem_temp_avg#927 = NaN) THEN 39.0 ELSE gpu0_mem_temp_avg#927 END, ... 40 more fields)) AS features#2856]
+Input [20]: [node_id#953, timestamp#76, ambient_avg#916, total_power_avg#917, p0_power_avg#918, p1_power_avg#919, p0_vdd_temp_avg#920, p1_vdd_temp_avg#921, p0_mem_power_avg#922, p1_mem_power_avg#923, dimm0_temp_avg#924, dimm8_temp_avg#925, gpu0_core_temp_avg#926, gpu0_mem_temp_avg#927, gpu1_core_temp_avg#928, gpu1_mem_temp_avg#929, fan0_0_avg#930, ps0_input_power_avg#931, target_time#1925, _last#2064]
+
+(26) Project
+Output [4]: [node_id#953, timestamp#76, target_time#1925, UDF(UDF(UDF(features#2856)))[1] AS raw_risk#3392]
+Input [4]: [node_id#953, timestamp#76, target_time#1925, features#2856]
+
+(27) Project
+Output [5]: [node_id#953, timestamp#76, target_time#1925, raw_risk#3392, UDF(struct(_logit, ln((greatest(1.0E-6, least(0.999999, raw_risk#3392)) / (1.0 - greatest(1.0E-6, least(0.999999, raw_risk#3392))))))) AS calibration_features#3606]
+Input [4]: [node_id#953, timestamp#76, target_time#1925, raw_risk#3392]
+
+(28) Project
+Output [5]: [node_id#953, timestamp#76, target_time#1925, raw_risk#3392, UDF(UDF(UDF(calibration_features#3606)))[1] AS risk_score#4168]
+Input [5]: [node_id#953, timestamp#76, target_time#1925, raw_risk#3392, calibration_features#3606]
+
+(29) Project
+Output [6]: [node_id#953, timestamp#76, target_time#1925, raw_risk#3392, risk_score#4168, CASE WHEN (risk_score#4168 >= 0.02) THEN alert WHEN (risk_score#4168 < 0.01) THEN monitor ELSE abstain END AS decision#4280]
+Input [5]: [node_id#953, timestamp#76, target_time#1925, raw_risk#3392, risk_score#4168]
+
+(30) AdaptiveSparkPlan
+Output [6]: [node_id#953, timestamp#76, target_time#1925, raw_risk#3392, risk_score#4168, decision#4280]
+Arguments: isFinalPlan=false
+
+(31) AdaptiveSparkPlan
+Output [6]: [node_id#953, timestamp#914, target_time#1925, raw_risk#3392, risk_score#4168, decision#4280]
+Arguments: isFinalPlan=false
+

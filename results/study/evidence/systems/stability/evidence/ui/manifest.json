@@ -1,0 +1,12 @@
+{
+  "application_id": "local-1796225181844",
+  "name": "m100-feature-stability",
+  "captured_at": "2026-12-02T15:29:17.095Z",
+  "slowest_stage": 111,
+  "stage_wall_seconds": 9.855,
+  "files": [
+    "jobs.png",
+    "stages.png",
+    "slowest-stage.png"
+  ]
+}
