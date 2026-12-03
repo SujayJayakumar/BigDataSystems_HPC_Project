@@ -1,0 +1,52 @@
+[
+  {
+    "query": "Q1_monthly_quality",
+    "comparison": "optimized",
+    "joined_keys": 434,
+    "mismatched_rows": 0,
+    "missing_from_baseline": 0,
+    "missing_from_comparison": 0,
+    "float_tolerance": 1e-09,
+    "equivalent": true
+  },
+  {
+    "query": "Q2_node_hour_ambient",
+    "comparison": "optimized",
+    "joined_keys": 4399902,
+    "mismatched_rows": 0,
+    "missing_from_baseline": 0,
+    "missing_from_comparison": 0,
+    "float_tolerance": 1e-09,
+    "equivalent": true
+  },
+  {
+    "query": "Q2_node_hour_ambient",
+    "comparison": "partitions_only",
+    "joined_keys": 4399902,
+    "mismatched_rows": 0,
+    "missing_from_baseline": 0,
+    "missing_from_comparison": 0,
+    "float_tolerance": 1e-09,
+    "equivalent": true
+  },
+  {
+    "query": "Q3_hourly_with_node_profile",
+    "comparison": "broadcast_only",
+    "joined_keys": 4399902,
+    "mismatched_rows": 0,
+    "missing_from_baseline": 0,
+    "missing_from_comparison": 0,
+    "float_tolerance": 1e-09,
+    "equivalent": true
+  },
+  {
+    "query": "Q3_hourly_with_node_profile",
+    "comparison": "optimized",
+    "joined_keys": 4399902,
+    "mismatched_rows": 0,
+    "missing_from_baseline": 0,
+    "missing_from_comparison": 0,
+    "float_tolerance": 1e-09,
+    "equivalent": true
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "variant": "predicate_only",
+  "input_path": "/workspace/data/raw/parquet",
+  "input_files": 226,
+  "input_bytes": 6489956602,
+  "shuffle_partitions": 200,
+  "adaptive_execution": false,
+  "broadcast_join": false,
+  "early_ambient_predicate": true,
+  "selected_queries": [
+    "Q2"
+  ],
+  "node_row_count_distribution": {
+    "min": 1,
+    "median": 86648.0,
+    "p95": 86650,
+    "max": 86651,
+    "max_to_median": 1.0000346228418429
+  },
+  "node_count": 226,
+  "queries": [
+    {
+      "name": "Q2_node_hour_ambient",
+      "description": "Filters: timestamp and ambient_avg are present. Group by rack, node and hour; compute average ambient temperature, hourly peak and interval count.",
+      "filter": "ts IS NOT NULL AND ambient_avg IS NOT NULL",
+      "output_rows": 4399902,
+      "elapsed_seconds_including_parquet_write": 261.896,
+      "sink": "/workspace/evidence/spark_study/predicate_only/Q2_node_hour_ambient",
+      "physical_plan_file": "Q2_node_hour_ambient.explain.txt"
+    }
+  ]
+}

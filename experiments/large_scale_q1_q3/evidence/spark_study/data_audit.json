@@ -1,0 +1,44 @@
+{
+  "valid_timestamp_rows": 19014739,
+  "all_source_rows": 19014739,
+  "timestamp_null_rows_excluded": 0,
+  "rows_used_by_Q2_ambient_filter": 17516188,
+  "valid_timestamp_rows_with_missing_ambient_avg": 1498551,
+  "missing_Nagios_status_rows": 2110008,
+  "UNKNOWN_Nagios_status_rows": 35865,
+  "Nagios_status_counts": {
+    "status_ok": 16422969,
+    "status_warning": 0,
+    "status_critical": 445897,
+    "status_unknown": 35865,
+    "status_missing": 2110008
+  },
+  "Q2_hourly_output_groups": 4399902,
+  "nodes_in_Q3_output": 226,
+  "node_rows_min": 1,
+  "node_rows_median": 86648.0,
+  "node_rows_p95": 86650,
+  "node_rows_max": 86651,
+  "nodes_below_10pct_of_median": [
+    {
+      "rack": "6",
+      "node_id": "129",
+      "rows": 1
+    },
+    {
+      "rack": "5",
+      "node_id": "108",
+      "rows": 1
+    },
+    {
+      "rack": "3",
+      "node_id": "79",
+      "rows": 1
+    },
+    {
+      "rack": "3",
+      "node_id": "73",
+      "rows": 1
+    }
+  ]
+}

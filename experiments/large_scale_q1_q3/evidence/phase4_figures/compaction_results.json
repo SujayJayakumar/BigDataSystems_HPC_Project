@@ -1,0 +1,50 @@
+{
+  "method": "coalesce before Parquet write; no columns or row transformations",
+  "queries": [
+    {
+      "name": "Q1_monthly_quality",
+      "rows_before": 434,
+      "rows_after": 434,
+      "source_only_rows": 0,
+      "compacted_only_rows": 0,
+      "coalesce_partitions": 1,
+      "parquet_files_before": 63,
+      "parquet_files_after": 1,
+      "bytes_before": 127487,
+      "bytes_after": 8819,
+      "file_count_reduction_pct": 98.41,
+      "compaction_write_seconds": 6.951,
+      "output_path": "/workspace/data/processed/phase4_compacted/Q1_monthly_quality"
+    },
+    {
+      "name": "Q2_node_hour_ambient",
+      "rows_before": 4399902,
+      "rows_after": 4399902,
+      "source_only_rows": 0,
+      "compacted_only_rows": 0,
+      "coalesce_partitions": 4,
+      "parquet_files_before": 64,
+      "parquet_files_after": 4,
+      "bytes_before": 46069584,
+      "bytes_after": 40185037,
+      "file_count_reduction_pct": 93.75,
+      "compaction_write_seconds": 6.861,
+      "output_path": "/workspace/data/processed/phase4_compacted/Q2_node_hour_ambient"
+    },
+    {
+      "name": "Q3_hourly_with_node_profile",
+      "rows_before": 4399902,
+      "rows_after": 4399902,
+      "source_only_rows": 0,
+      "compacted_only_rows": 0,
+      "coalesce_partitions": 4,
+      "parquet_files_before": 64,
+      "parquet_files_after": 4,
+      "bytes_before": 46831596,
+      "bytes_after": 40704595,
+      "file_count_reduction_pct": 93.75,
+      "compaction_write_seconds": 8.635,
+      "output_path": "/workspace/data/processed/phase4_compacted/Q3_hourly_with_node_profile"
+    }
+  ]
+}

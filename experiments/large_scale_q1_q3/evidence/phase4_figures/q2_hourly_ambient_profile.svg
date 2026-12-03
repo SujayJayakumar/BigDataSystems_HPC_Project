@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">
+<rect width="100%" height="100%" fill="white"/>
+<title>Q2 — Ambient readings by hour of day</title><desc>Unweighted mean across node-hour groups; the peak series averages each group&#x27;s maximum.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#171717}.title{font-size:24px;font-weight:700}.subtitle{font-size:14px;fill:#444}.axis{stroke:#333;stroke-width:1.3}.grid{stroke:#ddd;stroke-width:1}.tick{font-size:12px;fill:#444}.label{font-size:14px;font-weight:600}.legend{font-size:13px}</style>
+<text x="88" y="38" class="title">Q2 — Ambient readings by hour of day</text>
+<text x="88" y="64" class="subtitle">Unweighted mean across node-hour groups; the peak series averages each group&#x27;s maximum.</text>
+<line x1="88" y1="488.0" x2="962" y2="488.0" class="grid"/>
+<text x="76" y="492.0" text-anchor="end" class="tick">22.0</text>
+<line x1="88" y1="410.4" x2="962" y2="410.4" class="grid"/>
+<text x="76" y="414.4" text-anchor="end" class="tick">22.1</text>
+<line x1="88" y1="332.8" x2="962" y2="332.8" class="grid"/>
+<text x="76" y="336.8" text-anchor="end" class="tick">22.3</text>
+<line x1="88" y1="255.2" x2="962" y2="255.2" class="grid"/>
+<text x="76" y="259.2" text-anchor="end" class="tick">22.5</text>
+<line x1="88" y1="177.6" x2="962" y2="177.6" class="grid"/>
+<text x="76" y="181.6" text-anchor="end" class="tick">22.6</text>
+<line x1="88" y1="100.0" x2="962" y2="100.0" class="grid"/>
+<text x="76" y="104.0" text-anchor="end" class="tick">22.8</text>
+<line x1="88" y1="100" x2="88" y2="488" class="axis"/>
+<line x1="88" y1="488" x2="962" y2="488" class="axis"/>
+<text transform="translate(24 294.0) rotate(-90)" text-anchor="middle" class="label">Ambient value (dataset units)</text>
+<text x="88.0" y="513" text-anchor="middle" class="tick">00:00</text>
+<text x="164.0" y="513" text-anchor="middle" class="tick">02:00</text>
+<text x="240.0" y="513" text-anchor="middle" class="tick">04:00</text>
+<text x="316.0" y="513" text-anchor="middle" class="tick">06:00</text>
+<text x="392.0" y="513" text-anchor="middle" class="tick">08:00</text>
+<text x="468.0" y="513" text-anchor="middle" class="tick">10:00</text>
+<text x="544.0" y="513" text-anchor="middle" class="tick">12:00</text>
+<text x="620.0" y="513" text-anchor="middle" class="tick">14:00</text>
+<text x="696.0" y="513" text-anchor="middle" class="tick">16:00</text>
+<text x="772.0" y="513" text-anchor="middle" class="tick">18:00</text>
+<text x="848.0" y="513" text-anchor="middle" class="tick">20:00</text>
+<text x="924.0" y="513" text-anchor="middle" class="tick">22:00</text>
+<text x="962.0" y="513" text-anchor="middle" class="tick">23:00</text>
+<polyline points="88.0,461.2 126.0,462.6 164.0,446.1 202.0,434.8 240.0,426.8 278.0,409.4 316.0,429.8 354.0,461.6 392.0,477.0 430.0,486.9 468.0,485.7 506.0,477.9 544.0,472.1 582.0,465.6 620.0,470.1 658.0,451.7 696.0,464.1 734.0,479.0 772.0,488.0 810.0,475.5 848.0,474.5 886.0,466.4 924.0,468.2 962.0,462.6" fill="none" stroke="#111111" stroke-width="2.6"/>
+<circle cx="88.0" cy="461.2" r="2.6" fill="#111111"/>
+<circle cx="126.0" cy="462.6" r="2.6" fill="#111111"/>
+<circle cx="164.0" cy="446.1" r="2.6" fill="#111111"/>
+<circle cx="202.0" cy="434.8" r="2.6" fill="#111111"/>
+<circle cx="240.0" cy="426.8" r="2.6" fill="#111111"/>
+<circle cx="278.0" cy="409.4" r="2.6" fill="#111111"/>
+<circle cx="316.0" cy="429.8" r="2.6" fill="#111111"/>
+<circle cx="354.0" cy="461.6" r="2.6" fill="#111111"/>
+<circle cx="392.0" cy="477.0" r="2.6" fill="#111111"/>
+<circle cx="430.0" cy="486.9" r="2.6" fill="#111111"/>
+<circle cx="468.0" cy="485.7" r="2.6" fill="#111111"/>
+<circle cx="506.0" cy="477.9" r="2.6" fill="#111111"/>
+<circle cx="544.0" cy="472.1" r="2.6" fill="#111111"/>
+<circle cx="582.0" cy="465.6" r="2.6" fill="#111111"/>
+<circle cx="620.0" cy="470.1" r="2.6" fill="#111111"/>
+<circle cx="658.0" cy="451.7" r="2.6" fill="#111111"/>
+<circle cx="696.0" cy="464.1" r="2.6" fill="#111111"/>
+<circle cx="734.0" cy="479.0" r="2.6" fill="#111111"/>
+<circle cx="772.0" cy="488.0" r="2.6" fill="#111111"/>
+<circle cx="810.0" cy="475.5" r="2.6" fill="#111111"/>
+<circle cx="848.0" cy="474.5" r="2.6" fill="#111111"/>
+<circle cx="886.0" cy="466.4" r="2.6" fill="#111111"/>
+<circle cx="924.0" cy="468.2" r="2.6" fill="#111111"/>
+<circle cx="962.0" cy="462.6" r="2.6" fill="#111111"/>
+<line x1="106" y1="82" x2="141" y2="82" stroke="#111111" stroke-width="3"/>
+<text x="149" y="87" class="legend">Mean hourly average</text>
+<polyline points="88.0,214.7 126.0,213.9 164.0,204.0 202.0,199.7 240.0,192.7 278.0,157.6 316.0,128.7 354.0,148.4 392.0,175.5 430.0,182.4 468.0,192.6 506.0,191.4 544.0,192.5 582.0,186.3 620.0,192.5 658.0,188.9 696.0,208.7 734.0,224.4 772.0,238.7 810.0,225.8 848.0,223.6 886.0,212.7 924.0,222.6 962.0,214.8" fill="none" stroke="#747474" stroke-width="2.6" stroke-dasharray="7 5"/>
+<circle cx="88.0" cy="214.7" r="2.6" fill="#747474"/>
+<circle cx="126.0" cy="213.9" r="2.6" fill="#747474"/>
+<circle cx="164.0" cy="204.0" r="2.6" fill="#747474"/>
+<circle cx="202.0" cy="199.7" r="2.6" fill="#747474"/>
+<circle cx="240.0" cy="192.7" r="2.6" fill="#747474"/>
+<circle cx="278.0" cy="157.6" r="2.6" fill="#747474"/>
+<circle cx="316.0" cy="128.7" r="2.6" fill="#747474"/>
+<circle cx="354.0" cy="148.4" r="2.6" fill="#747474"/>
+<circle cx="392.0" cy="175.5" r="2.6" fill="#747474"/>
+<circle cx="430.0" cy="182.4" r="2.6" fill="#747474"/>
+<circle cx="468.0" cy="192.6" r="2.6" fill="#747474"/>
+<circle cx="506.0" cy="191.4" r="2.6" fill="#747474"/>
+<circle cx="544.0" cy="192.5" r="2.6" fill="#747474"/>
+<circle cx="582.0" cy="186.3" r="2.6" fill="#747474"/>
+<circle cx="620.0" cy="192.5" r="2.6" fill="#747474"/>
+<circle cx="658.0" cy="188.9" r="2.6" fill="#747474"/>
+<circle cx="696.0" cy="208.7" r="2.6" fill="#747474"/>
+<circle cx="734.0" cy="224.4" r="2.6" fill="#747474"/>
+<circle cx="772.0" cy="238.7" r="2.6" fill="#747474"/>
+<circle cx="810.0" cy="225.8" r="2.6" fill="#747474"/>
+<circle cx="848.0" cy="223.6" r="2.6" fill="#747474"/>
+<circle cx="886.0" cy="212.7" r="2.6" fill="#747474"/>
+<circle cx="924.0" cy="222.6" r="2.6" fill="#747474"/>
+<circle cx="962.0" cy="214.8" r="2.6" fill="#747474"/>
+<line x1="351" y1="82" x2="386" y2="82" stroke="#747474" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="394" y="87" class="legend">Mean hourly peak</text>
+</svg>

@@ -1,0 +1,80 @@
+{
+  "source_study": {
+    "parquet_files": 226,
+    "input_bytes": 6489956602,
+    "rows": 19014739
+  },
+  "Q1": {
+    "output_rows": 434,
+    "months": 31,
+    "total_rows": 19014739,
+    "overall_missing_status_pct": 11.096697146355782,
+    "overall_ambient_missing_pct": 7.880996946631768,
+    "highest_missing_status_month": {
+      "month": "2020-03",
+      "rows": 477765,
+      "missing_status_pct": 100.0,
+      "unknown_status_pct": 0.0,
+      "ambient_missing_pct": 5.654244241415759
+    },
+    "lowest_missing_status_month": {
+      "month": "2021-11",
+      "rows": 625487,
+      "missing_status_pct": 0.0,
+      "unknown_status_pct": 0.08425434901125044,
+      "ambient_missing_pct": 0.10791591192143082
+    }
+  },
+  "Q2": {
+    "output_rows": 4399902,
+    "hours_of_day": 24,
+    "lowest_mean_node_hour_avg": {
+      "hour": 18,
+      "mean_node_hour_avg": 21.990554805759853,
+      "mean_node_hour_peak": 22.497282376583566,
+      "source_intervals": 730988,
+      "node_hour_groups": 183653
+    },
+    "highest_mean_node_hour_avg": {
+      "hour": 5,
+      "mean_node_hour_avg": 22.150276317149928,
+      "mean_node_hour_peak": 22.662069156256234,
+      "source_intervals": 729189,
+      "node_hour_groups": 183215
+    }
+  },
+  "Q3": {
+    "output_rows": 4399902,
+    "unique_nodes": 226,
+    "nodes_in_rate_comparison": 222,
+    "pearson_r_ambient_missing_vs_critical_rate": 0.11913619497691977,
+    "highest_critical_rate_node": {
+      "rack": "0",
+      "node_id": "3",
+      "rows": 72944,
+      "critical_intervals": 26660,
+      "unknown_intervals": 4889,
+      "missing_status": 24307,
+      "ambient_missing_pct": 8.967152884404475,
+      "critical_per_1000": 365.48585216056154,
+      "missing_status_pct": 33.32282298749726
+    },
+    "highest_ambient_missing_node": {
+      "rack": "9",
+      "node_id": "194",
+      "rows": 86650,
+      "critical_intervals": 1874,
+      "unknown_intervals": 38,
+      "missing_status": 9371,
+      "ambient_missing_pct": 9.178303519907674,
+      "critical_per_1000": 21.62723600692441,
+      "missing_status_pct": 10.814772071552222
+    }
+  },
+  "method_notes": [
+    "Q1 rates recomputed from grouped counts, weighted by record count.",
+    "Q2 plotted values are unweighted means across node-hour groups; they are descriptive, not global interval-weighted sensor means.",
+    "Q3 rates use unique per-node profiles from Q3; nodes with fewer than 1,000 records are excluded from the scatter, but retained in the CSV.",
+    "Figures use saved optimized Parquet sinks. No new transformation was added to the measured Q1-Q3 pipeline."
+  ]
+}

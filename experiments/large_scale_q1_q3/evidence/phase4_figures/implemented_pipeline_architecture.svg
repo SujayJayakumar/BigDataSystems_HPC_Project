@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="900" viewBox="0 0 1320 900">
+<rect width="100%" height="100%" fill="white"/>
+<title>Implemented pipeline and shuffle boundaries</title><desc>Batch pipeline showing separate analytics and model branches, Parquet sinks, and optimized shuffle/join operations.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#171717}.title{font-size:24px;font-weight:700}.subtitle{font-size:14px;fill:#444}.axis{stroke:#333;stroke-width:1.3}.grid{stroke:#ddd;stroke-width:1}.tick{font-size:12px;fill:#444}.label{font-size:14px;font-weight:600}.legend{font-size:13px}</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#333"/></marker></defs>
+<text x="36" y="42" class="title">Implemented M100 batch pipeline (Spark 3.5.3, local[*])</text>
+<text x="36" y="68" class="subtitle">226 Parquet node files / 6.49 GB for Q1–Q3; model results use a 15-file prototype subset.</text>
+<rect x="36" y="320" width="230" height="140" rx="8" fill="#eeeeee" stroke="#222" stroke-width="1.5"/>
+<text x="151.0" y="347" text-anchor="middle" font-size="16" font-weight="700">Raw M100 source</text>
+<text x="48" y="373" font-size="13">Per-node Parquet; 15-minute records</text>
+<text x="48" y="392" font-size="13">timestamp, value, sensor summaries</text>
+<rect x="340" y="105" width="260" height="145" rx="8" fill="#fafafa" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="132" text-anchor="middle" font-size="16" font-weight="700">Q1: monthly quality</text>
+<text x="352" y="158" font-size="13">Filter valid timestamps</text>
+<text x="352" y="177" font-size="13">Group rack + month</text>
+<text x="352" y="196" font-size="13">Exchange → final aggregate</text>
+<rect x="340" y="325" width="260" height="145" rx="8" fill="#fafafa" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="352" text-anchor="middle" font-size="16" font-weight="700">Q2: hourly ambient</text>
+<text x="352" y="378" font-size="13">Filter timestamp + ambient_avg</text>
+<text x="352" y="397" font-size="13">Group rack + node + hour</text>
+<text x="352" y="416" font-size="13">64-way Exchange → aggregate</text>
+<rect x="690" y="325" width="270" height="155" rx="8" fill="#fafafa" stroke="#222" stroke-width="1.5"/>
+<text x="825.0" y="352" text-anchor="middle" font-size="16" font-weight="700">Q3: profile join</text>
+<text x="702" y="378" font-size="13">Q2 hourly output + node profile</text>
+<text x="702" y="397" font-size="13">64-way aggregates/exchanges</text>
+<text x="702" y="416" font-size="13">BroadcastExchange → BroadcastHashJoin</text>
+<rect x="690" y="530" width="270" height="130" rx="8" fill="#fafafa" stroke="#222" stroke-width="1.5"/>
+<text x="825.0" y="557" text-anchor="middle" font-size="16" font-weight="700">Node profile</text>
+<text x="702" y="583" font-size="13">Raw scan; valid timestamps</text>
+<text x="702" y="602" font-size="13">Group rack + node</text>
+<text x="702" y="621" font-size="13">Status + missingness metrics</text>
+<rect x="1030" y="115" width="250" height="100" rx="8" fill="#eeeeee" stroke="#222" stroke-width="1.5"/>
+<text x="1155.0" y="142" text-anchor="middle" font-size="16" font-weight="700">Q1 Parquet sink</text>
+<text x="1042" y="168" font-size="13">434 rows; 1 compacted file</text>
+<rect x="1030" y="345" width="250" height="100" rx="8" fill="#eeeeee" stroke="#222" stroke-width="1.5"/>
+<text x="1155.0" y="372" text-anchor="middle" font-size="16" font-weight="700">Q2 Parquet sink</text>
+<text x="1042" y="398" font-size="13">4.40M rows; 4 compacted files</text>
+<rect x="1030" y="535" width="250" height="100" rx="8" fill="#eeeeee" stroke="#222" stroke-width="1.5"/>
+<text x="1155.0" y="562" text-anchor="middle" font-size="16" font-weight="700">Q3 Parquet sink</text>
+<text x="1042" y="588" font-size="13">4.40M rows; 4 compacted files</text>
+<rect x="340" y="700" width="300" height="145" rx="8" fill="#fafafa" stroke="#222" stroke-width="1.5"/>
+<text x="490.0" y="727" text-anchor="middle" font-size="16" font-weight="700">Model branch (separate)</text>
+<text x="352" y="753" font-size="13">Raw telemetry → 416 numeric features</text>
+<text x="352" y="772" font-size="13">Chronological split + median imputation</text>
+<text x="352" y="791" font-size="13">Weighted logistic regression</text>
+<rect x="760" y="700" width="300" height="145" rx="8" fill="#eeeeee" stroke="#222" stroke-width="1.5"/>
+<text x="910.0" y="727" text-anchor="middle" font-size="16" font-weight="700">Model outputs</text>
+<text x="772" y="753" font-size="13">risk_score + alert/monitor</text>
+<text x="772" y="772" font-size="13">Scores partitioned by year/month</text>
+<text x="772" y="791" font-size="13">Top coefficient CSV</text>
+<line x1="266" y1="345" x2="340" y2="175" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="303.0" y="254.0" text-anchor="middle" font-size="12" fill="#333">raw scan</text>
+<line x1="266" y1="385" x2="340" y2="385" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="303.0" y="379.0" text-anchor="middle" font-size="12" fill="#333">raw scan</text>
+<line x1="600" y1="175" x2="1030" y2="165" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="815.0" y="164.0" text-anchor="middle" font-size="12" fill="#333">coalesce(1) + Parquet</text>
+<line x1="600" y1="385" x2="690" y2="400" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="645.0" y="386.5" text-anchor="middle" font-size="12" fill="#333">hourly rollup</text>
+<line x1="825" y1="530" x2="825" y2="480" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="825.0" y="499.0" text-anchor="middle" font-size="12" fill="#333">profile</text>
+<line x1="960" y1="400" x2="1030" y2="585" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="995.0" y="486.5" text-anchor="middle" font-size="12" fill="#333">coalesce(4) + Parquet</text>
+<path d="M600 350 L625 350 L625 285 L1015 285 L1015 395 L1030 395" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="820" y="279" text-anchor="middle" font-size="12">coalesce(4) + Parquet</text>
+<path d="M150 460 L150 590 L690 590" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="420" y="584" text-anchor="middle" font-size="12">raw scan</text>
+<line x1="235" y1="460" x2="340" y2="770" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="287.5" y="609.0" text-anchor="middle" font-size="12" fill="#333">raw scan</text>
+<line x1="640" y1="770" x2="760" y2="770" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="700.0" y="764.0" text-anchor="middle" font-size="12" fill="#333">scores + model</text>
+<text x="690" y="680" font-size="13" fill="#444">The Q1–Q3 branch does not feed the model branch.</text>
+<text x="36" y="880" font-size="13" fill="#444">Storage: immutable raw Parquet; compact query sinks (Q1=1, Q2/Q3=4 files); model scores partitioned by year/month. Compaction preserves rows.</text>
+</svg>

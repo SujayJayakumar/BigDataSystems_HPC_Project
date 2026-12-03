@@ -1,0 +1,4 @@
+query,baseline_run_1_seconds,baseline_run_2_seconds,baseline_two_run_median_seconds,optimized_run_1_seconds,optimized_run_2_seconds,optimized_two_run_median_seconds,speedup_x,time_reduction_percent,output_rows
+Q1_monthly_quality,60.123,61.594,60.859,38.101,43.595,40.848,1.49,32.9,434
+Q2_node_hour_ambient,226.087,145.792,185.940,74.490,84.337,79.414,2.34,57.3,4399902
+Q3_hourly_with_node_profile,386.364,405.286,395.825,103.941,123.371,113.656,3.48,71.3,4399902

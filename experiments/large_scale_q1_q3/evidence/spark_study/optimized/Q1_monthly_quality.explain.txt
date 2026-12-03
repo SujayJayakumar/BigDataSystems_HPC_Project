@@ -1,0 +1,39 @@
+== Parsed Logical Plan ==
+'Aggregate ['rack, 'month], ['rack, 'month, count(1) AS rows#944L, sum(CASE WHEN isnull('value) THEN 1 ELSE 0 END) AS missing_status#946, sum(CASE WHEN ('value = 3) THEN 1 ELSE 0 END) AS unknown_status#948, avg(cast(isnull('ambient_avg) as double)) AS ambient_missing_rate#950]
++- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, _path#838, node_id#845, rack#852, ts#860, hour#869, date_trunc(month, ts#860, Some(Etc/UTC)) AS month#922]
+   +- Filter isnotnull(ts#860)
+      +- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, _path#838, node_id#845, rack#852, ts#860, date_trunc(hour, ts#860, Some(Etc/UTC)) AS hour#869]
+         +- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, _path#838, node_id#845, rack#852, cast(timestamp#0 as timestamp) AS ts#860]
+            +- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, _path#838, node_id#845, regexp_extract(_path#838, rack_([^/\\]+)[/\\], 1) AS rack#852]
+               +- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, _path#838, regexp_extract(_path#838, ([^/\\]+)\.parquet$, 1) AS node_id#845]
+                  +- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, input_file_name() AS _path#838]
+                     +- Relation [timestamp#0,ambient_avg#1,ambient_std#2,ambient_min#3,ambient_max#4,dimm0_temp_avg#5,dimm0_temp_std#6,dimm0_temp_min#7,dimm0_temp_max#8,dimm10_temp_avg#9,dimm10_temp_std#10,dimm10_temp_min#11,dimm10_temp_max#12,dimm11_temp_avg#13,dimm11_temp_std#14,dimm11_temp_min#15,dimm11_temp_max#16,dimm12_temp_avg#17,dimm12_temp_std#18,dimm12_temp_min#19,dimm12_temp_max#20,dimm13_temp_avg#21,dimm13_temp_std#22,dimm13_temp_min#23,... 395 more fields] parquet
+
+== Analyzed Logical Plan ==
+rack: string, month: timestamp, rows: bigint, missing_status: bigint, unknown_status: bigint, ambient_missing_rate: double
+Aggregate [rack#852, month#922], [rack#852, month#922, count(1) AS rows#944L, sum(CASE WHEN isnull(value#353) THEN 1 ELSE 0 END) AS missing_status#946L, sum(CASE WHEN (value#353 = 3) THEN 1 ELSE 0 END) AS unknown_status#948L, avg(cast(isnull(ambient_avg#1) as double)) AS ambient_missing_rate#950]
++- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, _path#838, node_id#845, rack#852, ts#860, hour#869, date_trunc(month, ts#860, Some(Etc/UTC)) AS month#922]
+   +- Filter isnotnull(ts#860)
+      +- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, _path#838, node_id#845, rack#852, ts#860, date_trunc(hour, ts#860, Some(Etc/UTC)) AS hour#869]
+         +- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, _path#838, node_id#845, rack#852, cast(timestamp#0 as timestamp) AS ts#860]
+            +- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, _path#838, node_id#845, regexp_extract(_path#838, rack_([^/\\]+)[/\\], 1) AS rack#852]
+               +- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, _path#838, regexp_extract(_path#838, ([^/\\]+)\.parquet$, 1) AS node_id#845]
+                  +- Project [timestamp#0, value#353, ambient_avg#1, ambient_max#4, input_file_name() AS _path#838]
+                     +- Relation [timestamp#0,ambient_avg#1,ambient_std#2,ambient_min#3,ambient_max#4,dimm0_temp_avg#5,dimm0_temp_std#6,dimm0_temp_min#7,dimm0_temp_max#8,dimm10_temp_avg#9,dimm10_temp_std#10,dimm10_temp_min#11,dimm10_temp_max#12,dimm11_temp_avg#13,dimm11_temp_std#14,dimm11_temp_min#15,dimm11_temp_max#16,dimm12_temp_avg#17,dimm12_temp_std#18,dimm12_temp_min#19,dimm12_temp_max#20,dimm13_temp_avg#21,dimm13_temp_std#22,dimm13_temp_min#23,... 395 more fields] parquet
+
+== Optimized Logical Plan ==
+Aggregate [rack#852, month#922], [rack#852, month#922, count(1) AS rows#944L, sum(CASE WHEN isnull(value#353) THEN 1 ELSE 0 END) AS missing_status#946L, sum(CASE WHEN (value#353 = 3) THEN 1 ELSE 0 END) AS unknown_status#948L, avg(cast(isnull(ambient_avg#1) as double)) AS ambient_missing_rate#950]
++- Project [value#353, ambient_avg#1, regexp_extract(_path#838, rack_([^/\\]+)[/\\], 1) AS rack#852, date_trunc(month, timestamp#0, Some(Etc/UTC)) AS month#922]
+   +- Filter isnotnull(timestamp#0)
+      +- Project [timestamp#0, value#353, ambient_avg#1, input_file_name() AS _path#838]
+         +- Relation [timestamp#0,ambient_avg#1,ambient_std#2,ambient_min#3,ambient_max#4,dimm0_temp_avg#5,dimm0_temp_std#6,dimm0_temp_min#7,dimm0_temp_max#8,dimm10_temp_avg#9,dimm10_temp_std#10,dimm10_temp_min#11,dimm10_temp_max#12,dimm11_temp_avg#13,dimm11_temp_std#14,dimm11_temp_min#15,dimm11_temp_max#16,dimm12_temp_avg#17,dimm12_temp_std#18,dimm12_temp_min#19,dimm12_temp_max#20,dimm13_temp_avg#21,dimm13_temp_std#22,dimm13_temp_min#23,... 395 more fields] parquet
+
+== Physical Plan ==
+*(2) HashAggregate(keys=[rack#852, month#922], functions=[count(1), sum(CASE WHEN isnull(value#353) THEN 1 ELSE 0 END), sum(CASE WHEN (value#353 = 3) THEN 1 ELSE 0 END), avg(cast(isnull(ambient_avg#1) as double))], output=[rack#852, month#922, rows#944L, missing_status#946L, unknown_status#948L, ambient_missing_rate#950])
++- Exchange hashpartitioning(rack#852, month#922, 64), ENSURE_REQUIREMENTS, [plan_id=90]
+   +- *(1) HashAggregate(keys=[rack#852, month#922], functions=[partial_count(1), partial_sum(CASE WHEN isnull(value#353) THEN 1 ELSE 0 END), partial_sum(CASE WHEN (value#353 = 3) THEN 1 ELSE 0 END), partial_avg(cast(isnull(ambient_avg#1) as double))], output=[rack#852, month#922, count#1849L, sum#1850L, sum#1851L, sum#1852, count#1853L])
+      +- *(1) Project [value#353, ambient_avg#1, regexp_extract(_path#838, rack_([^/\\]+)[/\\], 1) AS rack#852, date_trunc(month, timestamp#0, Some(Etc/UTC)) AS month#922]
+         +- *(1) Filter isnotnull(timestamp#0)
+            +- *(1) Project [timestamp#0, value#353, ambient_avg#1, input_file_name() AS _path#838]
+               +- *(1) ColumnarToRow
+                  +- FileScan parquet [timestamp#0,ambient_avg#1,value#353] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(226 paths)[file:/workspace/data/raw/parquet/rack_0/10.parquet, file:/workspace/..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<timestamp:timestamp,ambient_avg:double,value:int>

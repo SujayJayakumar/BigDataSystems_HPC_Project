@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">
+<rect width="100%" height="100%" fill="white"/>
+<title>Q3 — Node data coverage and critical-status rate</title><desc>222 nodes (&gt;=1,000 records); four one-record nodes omitted; Pearson r=0.119; log y-axis.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#171717}.title{font-size:24px;font-weight:700}.subtitle{font-size:14px;fill:#444}.axis{stroke:#333;stroke-width:1.3}.grid{stroke:#ddd;stroke-width:1}.tick{font-size:12px;fill:#444}.label{font-size:14px;font-weight:600}.legend{font-size:13px}</style>
+<text x="90" y="38" class="title">Q3 — Node data coverage and critical-status rate</text>
+<text x="90" y="64" class="subtitle">222 nodes (&gt;=1,000 records); four one-record nodes omitted; Pearson r=0.119; log y-axis.</text>
+<line x1="90.0" y1="100" x2="90.0" y2="488" class="grid"/>
+<text x="90.0" y="512" text-anchor="middle" class="tick">0</text>
+<line x1="264.0" y1="100" x2="264.0" y2="488" class="grid"/>
+<text x="264.0" y="512" text-anchor="middle" class="tick">2</text>
+<line x1="438.0" y1="100" x2="438.0" y2="488" class="grid"/>
+<text x="438.0" y="512" text-anchor="middle" class="tick">4</text>
+<line x1="612.0" y1="100" x2="612.0" y2="488" class="grid"/>
+<text x="612.0" y="512" text-anchor="middle" class="tick">6</text>
+<line x1="786.0" y1="100" x2="786.0" y2="488" class="grid"/>
+<text x="786.0" y="512" text-anchor="middle" class="tick">8</text>
+<line x1="960.0" y1="100" x2="960.0" y2="488" class="grid"/>
+<text x="960.0" y="512" text-anchor="middle" class="tick">10</text>
+<line x1="90" y1="488.0" x2="960" y2="488.0" class="grid"/>
+<text x="78" y="492.0" text-anchor="end" class="tick">0</text>
+<line x1="90" y1="442.4" x2="960" y2="442.4" class="grid"/>
+<text x="78" y="446.4" text-anchor="end" class="tick">1</text>
+<line x1="90" y1="330.4" x2="960" y2="330.4" class="grid"/>
+<text x="78" y="334.4" text-anchor="end" class="tick">10</text>
+<line x1="90" y1="184.7" x2="960" y2="184.7" class="grid"/>
+<text x="78" y="188.7" text-anchor="end" class="tick">100</text>
+<line x1="90" y1="100" x2="90" y2="488" class="axis"/>
+<line x1="90" y1="488" x2="960" y2="488" class="axis"/>
+<text x="525.0" y="557" text-anchor="middle" class="label">Ambient readings missing (%)</text>
+<text transform="translate(25 294.0) rotate(-90)" text-anchor="middle" class="label">Critical Nagios intervals per 1,000 records (log scale)</text>
+<circle cx="786.3" cy="297.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 10; rows=83923; ambient missing=8.004%; critical/1000=17.254</title></circle>
+<circle cx="788.0" cy="339.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 11; rows=83919; ambient missing=8.023%; critical/1000=8.615</title></circle>
+<circle cx="822.5" cy="344.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 13; rows=83921; ambient missing=8.420%; critical/1000=7.924</title></circle>
+<circle cx="787.2" cy="303.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 14; rows=83925; ambient missing=8.014%; critical/1000=15.573</title></circle>
+<circle cx="539.7" cy="309.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 16; rows=79992; ambient missing=5.169%; critical/1000=14.176</title></circle>
+<circle cx="821.9" cy="324.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 17; rows=83918; ambient missing=8.413%; critical/1000=11.058</title></circle>
+<circle cx="822.2" cy="193.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 18; rows=83923; ambient missing=8.416%; critical/1000=87.032</title></circle>
+<circle cx="791.6" cy="123.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 19; rows=81847; ambient missing=8.064%; critical/1000=255.965</title></circle>
+<circle cx="858.8" cy="154.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 2; rows=79989; ambient missing=8.836%; critical/1000=159.984</title></circle>
+<circle cx="870.1" cy="100.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 3; rows=72944; ambient missing=8.967%; critical/1000=365.486</title></circle>
+<circle cx="844.6" cy="141.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 4; rows=82403; ambient missing=8.673%; critical/1000=195.187</title></circle>
+<circle cx="723.9" cy="136.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 5; rows=75952; ambient missing=7.286%; critical/1000=210.251</title></circle>
+<circle cx="754.2" cy="143.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 6; rows=82604; ambient missing=7.634%; critical/1000=187.558</title></circle>
+<circle cx="786.2" cy="301.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 7; rows=83920; ambient missing=8.003%; critical/1000=16.146</title></circle>
+<circle cx="822.7" cy="311.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 8; rows=83922; ambient missing=8.422%; critical/1000=13.572</title></circle>
+<circle cx="793.1" cy="338.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 0, node 9; rows=83923; ambient missing=8.081%; critical/1000=8.698</title></circle>
+<circle cx="780.4" cy="320.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 20; rows=86648; ambient missing=7.936%; critical/1000=11.876</title></circle>
+<circle cx="766.7" cy="223.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 21; rows=86649; ambient missing=7.779%; critical/1000=55.292</title></circle>
+<circle cx="781.3" cy="293.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 22; rows=86648; ambient missing=7.946%; critical/1000=18.292</title></circle>
+<circle cx="779.8" cy="304.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 23; rows=86649; ambient missing=7.929%; critical/1000=15.268</title></circle>
+<circle cx="816.2" cy="316.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 24; rows=86649; ambient missing=8.347%; critical/1000=12.591</title></circle>
+<circle cx="780.3" cy="311.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 25; rows=86648; ambient missing=7.934%; critical/1000=13.664</title></circle>
+<circle cx="780.6" cy="311.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 26; rows=86648; ambient missing=7.938%; critical/1000=13.745</title></circle>
+<circle cx="793.6" cy="302.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 27; rows=85023; ambient missing=8.087%; critical/1000=15.925</title></circle>
+<circle cx="814.6" cy="331.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 28; rows=86649; ambient missing=8.329%; critical/1000=9.867</title></circle>
+<circle cx="815.2" cy="332.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 29; rows=86650; ambient missing=8.336%; critical/1000=9.602</title></circle>
+<circle cx="814.2" cy="321.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 31; rows=86648; ambient missing=8.324%; critical/1000=11.552</title></circle>
+<circle cx="823.9" cy="270.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 32; rows=86649; ambient missing=8.435%; critical/1000=26.475</title></circle>
+<circle cx="814.5" cy="321.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 33; rows=86649; ambient missing=8.328%; critical/1000=11.622</title></circle>
+<circle cx="821.1" cy="311.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 35; rows=86649; ambient missing=8.404%; critical/1000=13.607</title></circle>
+<circle cx="731.1" cy="295.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 36; rows=86648; ambient missing=7.369%; critical/1000=17.785</title></circle>
+<circle cx="780.0" cy="322.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 37; rows=86649; ambient missing=7.931%; critical/1000=11.414</title></circle>
+<circle cx="780.9" cy="226.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 1, node 38; rows=86648; ambient missing=7.941%; critical/1000=52.627</title></circle>
+<circle cx="777.6" cy="341.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 200; rows=86649; ambient missing=7.903%; critical/1000=8.309</title></circle>
+<circle cx="776.7" cy="325.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 201; rows=86649; ambient missing=7.893%; critical/1000=10.918</title></circle>
+<circle cx="815.3" cy="324.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 202; rows=86650; ambient missing=8.337%; critical/1000=10.975</title></circle>
+<circle cx="813.9" cy="320.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 203; rows=86648; ambient missing=8.321%; critical/1000=11.829</title></circle>
+<circle cx="812.6" cy="184.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 204; rows=86648; ambient missing=8.306%; critical/1000=99.818</title></circle>
+<circle cx="777.9" cy="285.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 209; rows=86650; ambient missing=7.907%; critical/1000=20.727</title></circle>
+<circle cx="740.0" cy="335.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 210; rows=86650; ambient missing=7.471%; critical/1000=9.244</title></circle>
+<circle cx="822.7" cy="273.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 211; rows=86650; ambient missing=8.422%; critical/1000=25.343</title></circle>
+<circle cx="769.1" cy="280.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 213; rows=86649; ambient missing=7.806%; critical/1000=22.447</title></circle>
+<circle cx="812.7" cy="311.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 214; rows=86648; ambient missing=8.307%; critical/1000=13.745</title></circle>
+<circle cx="819.5" cy="181.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 215; rows=86650; ambient missing=8.385%; critical/1000=104.512</title></circle>
+<circle cx="810.9" cy="318.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 217; rows=86650; ambient missing=8.286%; critical/1000=12.152</title></circle>
+<circle cx="726.0" cy="267.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 10, node 219; rows=86648; ambient missing=7.310%; critical/1000=27.537</title></circle>
+<circle cx="858.3" cy="321.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 220; rows=78376; ambient missing=8.831%; critical/1000=11.700</title></circle>
+<circle cx="833.0" cy="323.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 221; rows=86651; ambient missing=8.540%; critical/1000=11.275</title></circle>
+<circle cx="802.0" cy="289.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 222; rows=77400; ambient missing=8.183%; critical/1000=19.651</title></circle>
+<circle cx="726.6" cy="323.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 223; rows=86647; ambient missing=7.317%; critical/1000=11.299</title></circle>
+<circle cx="810.8" cy="335.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 225; rows=86648; ambient missing=8.285%; critical/1000=9.152</title></circle>
+<circle cx="812.1" cy="344.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 226; rows=86648; ambient missing=8.300%; critical/1000=7.836</title></circle>
+<circle cx="813.5" cy="308.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 227; rows=86649; ambient missing=8.316%; critical/1000=14.391</title></circle>
+<circle cx="727.9" cy="314.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 228; rows=86649; ambient missing=7.332%; critical/1000=12.995</title></circle>
+<circle cx="782.7" cy="334.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 230; rows=86649; ambient missing=7.962%; critical/1000=9.302</title></circle>
+<circle cx="732.2" cy="306.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 231; rows=86648; ambient missing=7.382%; critical/1000=14.772</title></circle>
+<circle cx="767.9" cy="326.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 232; rows=86643; ambient missing=7.792%; critical/1000=10.711</title></circle>
+<circle cx="769.3" cy="303.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 233; rows=86649; ambient missing=7.809%; critical/1000=15.672</title></circle>
+<circle cx="768.1" cy="309.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 234; rows=86649; ambient missing=7.795%; critical/1000=14.207</title></circle>
+<circle cx="779.0" cy="307.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 235; rows=86650; ambient missing=7.919%; critical/1000=14.634</title></circle>
+<circle cx="811.8" cy="336.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 236; rows=86648; ambient missing=8.297%; critical/1000=8.979</title></circle>
+<circle cx="726.7" cy="193.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 237; rows=86650; ambient missing=7.318%; critical/1000=87.178</title></circle>
+<circle cx="725.5" cy="304.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 238; rows=86648; ambient missing=7.304%; critical/1000=15.269</title></circle>
+<circle cx="786.0" cy="298.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 11, node 239; rows=86647; ambient missing=8.000%; critical/1000=16.885</title></circle>
+<circle cx="551.8" cy="248.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 240; rows=83460; ambient missing=5.308%; critical/1000=37.539</title></circle>
+<circle cx="811.7" cy="333.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 241; rows=86647; ambient missing=8.296%; critical/1000=9.556</title></circle>
+<circle cx="727.3" cy="337.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 242; rows=86648; ambient missing=7.325%; critical/1000=8.863</title></circle>
+<circle cx="812.6" cy="349.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 243; rows=86648; ambient missing=8.306%; critical/1000=7.259</title></circle>
+<circle cx="810.8" cy="308.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 244; rows=86649; ambient missing=8.285%; critical/1000=14.345</title></circle>
+<circle cx="813.6" cy="317.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 245; rows=86649; ambient missing=8.317%; critical/1000=12.429</title></circle>
+<circle cx="741.4" cy="167.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 247; rows=84635; ambient missing=7.487%; critical/1000=130.301</title></circle>
+<circle cx="777.0" cy="348.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 248; rows=86648; ambient missing=7.896%; critical/1000=7.340</title></circle>
+<circle cx="825.5" cy="293.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 249; rows=86645; ambient missing=8.454%; critical/1000=18.178</title></circle>
+<circle cx="816.9" cy="350.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 250; rows=86647; ambient missing=8.356%; critical/1000=7.167</title></circle>
+<circle cx="777.1" cy="345.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 251; rows=86648; ambient missing=7.897%; critical/1000=7.813</title></circle>
+<circle cx="818.1" cy="295.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 252; rows=86648; ambient missing=8.369%; critical/1000=17.750</title></circle>
+<circle cx="783.3" cy="320.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 253; rows=86649; ambient missing=7.969%; critical/1000=11.841</title></circle>
+<circle cx="784.2" cy="310.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 254; rows=86648; ambient missing=7.979%; critical/1000=13.803</title></circle>
+<circle cx="781.7" cy="317.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 255; rows=77142; ambient missing=7.950%; critical/1000=12.406</title></circle>
+<circle cx="851.6" cy="180.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 256; rows=85506; ambient missing=8.754%; critical/1000=105.969</title></circle>
+<circle cx="776.0" cy="335.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 257; rows=86648; ambient missing=7.885%; critical/1000=9.221</title></circle>
+<circle cx="819.4" cy="338.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 12, node 258; rows=86646; ambient missing=8.384%; critical/1000=8.737</title></circle>
+<circle cx="738.4" cy="326.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 40; rows=86648; ambient missing=7.453%; critical/1000=10.733</title></circle>
+<circle cx="787.5" cy="327.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 41; rows=86649; ambient missing=8.017%; critical/1000=10.421</title></circle>
+<circle cx="788.4" cy="334.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 42; rows=86648; ambient missing=8.028%; critical/1000=9.337</title></circle>
+<circle cx="787.5" cy="333.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 43; rows=86648; ambient missing=8.017%; critical/1000=9.498</title></circle>
+<circle cx="822.3" cy="341.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 45; rows=86649; ambient missing=8.417%; critical/1000=8.356</title></circle>
+<circle cx="787.4" cy="319.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 46; rows=86647; ambient missing=8.016%; critical/1000=11.910</title></circle>
+<circle cx="773.0" cy="288.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 47; rows=86645; ambient missing=7.850%; critical/1000=19.943</title></circle>
+<circle cx="545.9" cy="338.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 48; rows=83184; ambient missing=5.240%; critical/1000=8.728</title></circle>
+<circle cx="796.9" cy="298.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 49; rows=86647; ambient missing=8.125%; critical/1000=16.862</title></circle>
+<circle cx="822.2" cy="344.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 50; rows=86649; ambient missing=8.416%; critical/1000=7.836</title></circle>
+<circle cx="828.5" cy="330.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 51; rows=86648; ambient missing=8.488%; critical/1000=10.029</title></circle>
+<circle cx="788.6" cy="320.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 52; rows=86649; ambient missing=8.030%; critical/1000=11.829</title></circle>
+<circle cx="823.2" cy="280.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 54; rows=86648; ambient missing=8.427%; critical/1000=22.539</title></circle>
+<circle cx="823.3" cy="328.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 55; rows=86648; ambient missing=8.428%; critical/1000=10.352</title></circle>
+<circle cx="788.0" cy="303.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 56; rows=86648; ambient missing=8.023%; critical/1000=15.626</title></circle>
+<circle cx="813.5" cy="245.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 58; rows=86645; ambient missing=8.316%; critical/1000=39.287</title></circle>
+<circle cx="713.8" cy="328.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 2, node 59; rows=82590; ambient missing=7.170%; critical/1000=10.340</title></circle>
+<circle cx="765.9" cy="341.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 61; rows=86648; ambient missing=7.769%; critical/1000=8.344</title></circle>
+<circle cx="814.2" cy="188.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 62; rows=86650; ambient missing=8.324%; critical/1000=93.837</title></circle>
+<circle cx="730.0" cy="310.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 63; rows=86646; ambient missing=7.356%; critical/1000=13.815</title></circle>
+<circle cx="729.2" cy="325.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 64; rows=86647; ambient missing=7.347%; critical/1000=10.849</title></circle>
+<circle cx="824.3" cy="265.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 65; rows=86649; ambient missing=8.440%; critical/1000=28.413</title></circle>
+<circle cx="729.6" cy="344.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 66; rows=86647; ambient missing=7.352%; critical/1000=7.871</title></circle>
+<circle cx="760.9" cy="327.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 68; rows=86648; ambient missing=7.712%; critical/1000=10.456</title></circle>
+<circle cx="776.4" cy="330.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 69; rows=86648; ambient missing=7.889%; critical/1000=10.052</title></circle>
+<circle cx="777.8" cy="315.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 71; rows=86649; ambient missing=7.905%; critical/1000=12.845</title></circle>
+<circle cx="761.7" cy="312.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 72; rows=86649; ambient missing=7.721%; critical/1000=13.514</title></circle>
+<circle cx="777.6" cy="334.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 74; rows=86647; ambient missing=7.903%; critical/1000=9.348</title></circle>
+<circle cx="570.5" cy="308.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 75; rows=83160; ambient missing=5.523%; critical/1000=14.406</title></circle>
+<circle cx="762.1" cy="336.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 76; rows=86650; ambient missing=7.725%; critical/1000=9.083</title></circle>
+<circle cx="810.2" cy="309.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 77; rows=86649; ambient missing=8.278%; critical/1000=14.068</title></circle>
+<circle cx="760.7" cy="318.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 3, node 78; rows=86649; ambient missing=7.709%; critical/1000=12.106</title></circle>
+<circle cx="718.9" cy="321.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 740; rows=77945; ambient missing=7.228%; critical/1000=11.572</title></circle>
+<circle cx="782.9" cy="332.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 741; rows=86650; ambient missing=7.964%; critical/1000=9.706</title></circle>
+<circle cx="737.0" cy="339.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 743; rows=77948; ambient missing=7.437%; critical/1000=8.595</title></circle>
+<circle cx="775.9" cy="323.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 744; rows=77945; ambient missing=7.884%; critical/1000=11.175</title></circle>
+<circle cx="737.8" cy="333.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 745; rows=77946; ambient missing=7.446%; critical/1000=9.507</title></circle>
+<circle cx="784.4" cy="341.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 746; rows=86602; ambient missing=7.981%; critical/1000=8.314</title></circle>
+<circle cx="720.8" cy="344.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 747; rows=78011; ambient missing=7.250%; critical/1000=7.948</title></circle>
+<circle cx="797.0" cy="323.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 750; rows=84085; ambient missing=8.126%; critical/1000=11.215</title></circle>
+<circle cx="781.3" cy="285.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 751; rows=86650; ambient missing=7.946%; critical/1000=20.773</title></circle>
+<circle cx="753.4" cy="296.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 752; rows=86602; ambient missing=7.626%; critical/1000=17.552</title></circle>
+<circle cx="828.8" cy="344.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 753; rows=84038; ambient missing=8.491%; critical/1000=7.925</title></circle>
+<circle cx="796.6" cy="192.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 755; rows=83441; ambient missing=8.122%; critical/1000=89.225</title></circle>
+<circle cx="819.7" cy="173.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 756; rows=82601; ambient missing=8.387%; critical/1000=119.018</title></circle>
+<circle cx="795.0" cy="345.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 757; rows=84084; ambient missing=8.104%; critical/1000=7.766</title></circle>
+<circle cx="831.5" cy="340.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 37, node 758; rows=84085; ambient missing=8.524%; critical/1000=8.456</title></circle>
+<circle cx="776.2" cy="303.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 81; rows=86647; ambient missing=7.887%; critical/1000=15.569</title></circle>
+<circle cx="782.0" cy="312.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 82; rows=86050; ambient missing=7.954%; critical/1000=13.527</title></circle>
+<circle cx="812.2" cy="313.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 84; rows=86642; ambient missing=8.301%; critical/1000=13.250</title></circle>
+<circle cx="726.0" cy="298.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 86; rows=86642; ambient missing=7.311%; critical/1000=16.897</title></circle>
+<circle cx="777.8" cy="338.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 87; rows=86649; ambient missing=7.905%; critical/1000=8.725</title></circle>
+<circle cx="777.6" cy="300.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 88; rows=86649; ambient missing=7.903%; critical/1000=16.480</title></circle>
+<circle cx="514.3" cy="310.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 89; rows=83725; ambient missing=4.877%; critical/1000=13.795</title></circle>
+<circle cx="761.9" cy="345.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 90; rows=86650; ambient missing=7.723%; critical/1000=7.721</title></circle>
+<circle cx="774.2" cy="306.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 91; rows=86602; ambient missing=7.865%; critical/1000=14.896</title></circle>
+<circle cx="761.4" cy="286.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 92; rows=86649; ambient missing=7.717%; critical/1000=20.393</title></circle>
+<circle cx="778.3" cy="296.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 93; rows=86649; ambient missing=7.911%; critical/1000=17.542</title></circle>
+<circle cx="781.1" cy="257.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 94; rows=86648; ambient missing=7.944%; critical/1000=32.211</title></circle>
+<circle cx="480.8" cy="322.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 95; rows=83667; ambient missing=4.492%; critical/1000=11.331</title></circle>
+<circle cx="730.1" cy="314.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 96; rows=86649; ambient missing=7.357%; critical/1000=13.064</title></circle>
+<circle cx="759.3" cy="209.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 97; rows=75305; ambient missing=7.693%; critical/1000=68.455</title></circle>
+<circle cx="761.7" cy="299.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 4, node 98; rows=86650; ambient missing=7.721%; critical/1000=16.538</title></circle>
+<circle cx="812.8" cy="333.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 5, node 103; rows=86648; ambient missing=8.308%; critical/1000=9.521</title></circle>
+<circle cx="779.3" cy="318.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 5, node 105; rows=86649; ambient missing=7.923%; critical/1000=12.129</title></circle>
+<circle cx="713.6" cy="188.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 5, node 107; rows=80630; ambient missing=7.167%; critical/1000=94.469</title></circle>
+<circle cx="727.1" cy="316.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 5, node 109; rows=86648; ambient missing=7.323%; critical/1000=12.591</title></circle>
+<circle cx="776.8" cy="335.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 5, node 110; rows=86649; ambient missing=7.894%; critical/1000=9.186</title></circle>
+<circle cx="780.4" cy="329.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 5, node 111; rows=86649; ambient missing=7.935%; critical/1000=10.087</title></circle>
+<circle cx="787.0" cy="309.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 5, node 112; rows=86473; ambient missing=8.012%; critical/1000=14.074</title></circle>
+<circle cx="813.4" cy="341.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 5, node 116; rows=86642; ambient missing=8.315%; critical/1000=8.252</title></circle>
+<circle cx="728.0" cy="320.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 5, node 117; rows=86649; ambient missing=7.333%; critical/1000=11.714</title></circle>
+<circle cx="810.9" cy="290.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 5, node 118; rows=86649; ambient missing=8.286%; critical/1000=19.065</title></circle>
+<circle cx="776.1" cy="333.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 120; rows=86646; ambient missing=7.886%; critical/1000=9.510</title></circle>
+<circle cx="811.4" cy="326.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 121; rows=86649; ambient missing=8.292%; critical/1000=10.675</title></circle>
+<circle cx="811.4" cy="312.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 122; rows=86649; ambient missing=8.292%; critical/1000=13.364</title></circle>
+<circle cx="761.9" cy="334.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 123; rows=86650; ambient missing=7.723%; critical/1000=9.406</title></circle>
+<circle cx="726.5" cy="285.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 124; rows=86643; ambient missing=7.316%; critical/1000=20.810</title></circle>
+<circle cx="811.0" cy="318.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 125; rows=86647; ambient missing=8.288%; critical/1000=12.153</title></circle>
+<circle cx="768.8" cy="317.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 128; rows=86650; ambient missing=7.803%; critical/1000=12.418</title></circle>
+<circle cx="784.7" cy="318.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 130; rows=86649; ambient missing=7.985%; critical/1000=12.291</title></circle>
+<circle cx="761.4" cy="325.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 131; rows=86643; ambient missing=7.717%; critical/1000=10.849</title></circle>
+<circle cx="812.0" cy="322.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 132; rows=86650; ambient missing=8.299%; critical/1000=11.402</title></circle>
+<circle cx="779.9" cy="324.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 133; rows=86649; ambient missing=7.930%; critical/1000=10.998</title></circle>
+<circle cx="784.4" cy="326.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 134; rows=86646; ambient missing=7.982%; critical/1000=10.756</title></circle>
+<circle cx="813.2" cy="322.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 136; rows=86648; ambient missing=8.313%; critical/1000=11.333</title></circle>
+<circle cx="761.2" cy="317.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 6, node 137; rows=86649; ambient missing=7.715%; critical/1000=12.441</title></circle>
+<circle cx="810.7" cy="323.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 140; rows=86648; ambient missing=8.284%; critical/1000=11.299</title></circle>
+<circle cx="813.6" cy="335.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 141; rows=86648; ambient missing=8.318%; critical/1000=9.233</title></circle>
+<circle cx="777.6" cy="315.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 143; rows=86640; ambient missing=7.904%; critical/1000=12.789</title></circle>
+<circle cx="727.3" cy="336.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 144; rows=86649; ambient missing=7.325%; critical/1000=8.990</title></circle>
+<circle cx="778.7" cy="353.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 146; rows=86556; ambient missing=7.916%; critical/1000=6.701</title></circle>
+<circle cx="736.4" cy="340.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 147; rows=86649; ambient missing=7.430%; critical/1000=8.506</title></circle>
+<circle cx="778.9" cy="335.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 148; rows=86650; ambient missing=7.918%; critical/1000=9.233</title></circle>
+<circle cx="779.4" cy="328.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 149; rows=86649; ambient missing=7.924%; critical/1000=10.306</title></circle>
+<circle cx="778.0" cy="349.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 150; rows=86649; ambient missing=7.908%; critical/1000=7.248</title></circle>
+<circle cx="819.4" cy="299.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 152; rows=86649; ambient missing=8.384%; critical/1000=16.700</title></circle>
+<circle cx="779.5" cy="289.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 153; rows=86649; ambient missing=7.925%; critical/1000=19.458</title></circle>
+<circle cx="728.5" cy="301.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 154; rows=86650; ambient missing=7.339%; critical/1000=16.145</title></circle>
+<circle cx="762.0" cy="312.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 155; rows=86649; ambient missing=7.724%; critical/1000=13.537</title></circle>
+<circle cx="779.0" cy="245.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 156; rows=86649; ambient missing=7.919%; critical/1000=39.296</title></circle>
+<circle cx="717.0" cy="342.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 7, node 159; rows=78297; ambient missing=7.207%; critical/1000=8.097</title></circle>
+<circle cx="779.0" cy="304.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 160; rows=86649; ambient missing=7.919%; critical/1000=15.315</title></circle>
+<circle cx="814.0" cy="307.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 161; rows=86649; ambient missing=8.322%; critical/1000=14.484</title></circle>
+<circle cx="813.9" cy="328.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 162; rows=86649; ambient missing=8.321%; critical/1000=10.329</title></circle>
+<circle cx="762.8" cy="302.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 163; rows=86649; ambient missing=7.733%; critical/1000=15.719</title></circle>
+<circle cx="729.3" cy="323.8" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 164; rows=86650; ambient missing=7.348%; critical/1000=11.160</title></circle>
+<circle cx="779.0" cy="330.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 165; rows=86649; ambient missing=7.919%; critical/1000=10.075</title></circle>
+<circle cx="776.8" cy="329.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 167; rows=86649; ambient missing=7.894%; critical/1000=10.156</title></circle>
+<circle cx="724.3" cy="318.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 168; rows=86602; ambient missing=7.291%; critical/1000=12.251</title></circle>
+<circle cx="728.6" cy="282.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 169; rows=86648; ambient missing=7.340%; critical/1000=21.859</title></circle>
+<circle cx="779.3" cy="346.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 170; rows=86649; ambient missing=7.923%; critical/1000=7.675</title></circle>
+<circle cx="728.6" cy="328.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 171; rows=86649; ambient missing=7.340%; critical/1000=10.317</title></circle>
+<circle cx="778.0" cy="301.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 172; rows=86649; ambient missing=7.908%; critical/1000=15.972</title></circle>
+<circle cx="818.0" cy="328.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 173; rows=86650; ambient missing=8.368%; critical/1000=10.340</title></circle>
+<circle cx="785.1" cy="316.7" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 174; rows=86649; ambient missing=7.990%; critical/1000=12.545</title></circle>
+<circle cx="783.1" cy="338.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 175; rows=86650; ambient missing=7.967%; critical/1000=8.713</title></circle>
+<circle cx="567.5" cy="328.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 176; rows=83645; ambient missing=5.489%; critical/1000=10.341</title></circle>
+<circle cx="784.1" cy="321.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 177; rows=86650; ambient missing=7.978%; critical/1000=11.645</title></circle>
+<circle cx="818.6" cy="339.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 178; rows=86649; ambient missing=8.375%; critical/1000=8.621</title></circle>
+<circle cx="776.6" cy="332.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 8, node 179; rows=86650; ambient missing=7.892%; critical/1000=9.729</title></circle>
+<circle cx="761.5" cy="306.5" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 180; rows=86649; ambient missing=7.718%; critical/1000=14.830</title></circle>
+<circle cx="778.3" cy="344.3" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 181; rows=86649; ambient missing=7.911%; critical/1000=7.905</title></circle>
+<circle cx="811.6" cy="338.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 182; rows=86650; ambient missing=8.294%; critical/1000=8.771</title></circle>
+<circle cx="812.9" cy="328.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 183; rows=86649; ambient missing=8.309%; critical/1000=10.260</title></circle>
+<circle cx="761.5" cy="330.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 185; rows=86648; ambient missing=7.719%; critical/1000=10.064</title></circle>
+<circle cx="811.7" cy="342.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 186; rows=86649; ambient missing=8.296%; critical/1000=8.229</title></circle>
+<circle cx="821.1" cy="186.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 187; rows=86649; ambient missing=8.404%; critical/1000=96.712</title></circle>
+<circle cx="812.7" cy="258.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 188; rows=86649; ambient missing=8.307%; critical/1000=31.633</title></circle>
+<circle cx="811.2" cy="345.1" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 189; rows=86648; ambient missing=8.290%; critical/1000=7.802</title></circle>
+<circle cx="734.7" cy="235.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 190; rows=86649; ambient missing=7.410%; critical/1000=45.725</title></circle>
+<circle cx="517.0" cy="332.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 191; rows=83475; ambient missing=4.908%; critical/1000=9.739</title></circle>
+<circle cx="783.7" cy="319.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 192; rows=86650; ambient missing=7.973%; critical/1000=12.014</title></circle>
+<circle cx="818.2" cy="339.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 193; rows=86648; ambient missing=8.371%; critical/1000=8.598</title></circle>
+<circle cx="888.5" cy="283.0" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 194; rows=86650; ambient missing=9.178%; critical/1000=21.627</title></circle>
+<circle cx="782.7" cy="295.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 195; rows=86650; ambient missing=7.962%; critical/1000=17.611</title></circle>
+<circle cx="812.5" cy="291.4" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 196; rows=86650; ambient missing=8.305%; critical/1000=18.927</title></circle>
+<circle cx="776.4" cy="327.9" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 197; rows=86650; ambient missing=7.889%; critical/1000=10.421</title></circle>
+<circle cx="760.4" cy="327.2" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 198; rows=86648; ambient missing=7.706%; critical/1000=10.560</title></circle>
+<circle cx="812.2" cy="334.6" r="4" fill="#292929" fill-opacity="0.55"><title>Rack 9, node 199; rows=86649; ambient missing=8.301%; critical/1000=9.325</title></circle>
+</svg>

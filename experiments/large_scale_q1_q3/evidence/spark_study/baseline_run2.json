@@ -1,0 +1,46 @@
+{
+  "variant": "baseline",
+  "input_path": "/workspace/data/raw/parquet",
+  "input_files": 226,
+  "input_bytes": 6489956602,
+  "shuffle_partitions": 200,
+  "adaptive_execution": false,
+  "broadcast_join": false,
+  "node_row_count_distribution": {
+    "min": 1,
+    "median": 86648.0,
+    "p95": 86650,
+    "max": 86651,
+    "max_to_median": 1.0000346228418429
+  },
+  "node_count": 226,
+  "queries": [
+    {
+      "name": "Q1_monthly_quality",
+      "description": "Filter: timestamp is present. Group by rack and calendar month; report row, missing-status, UNKNOWN-status and ambient-missing summaries.",
+      "filter": "ts IS NOT NULL",
+      "output_rows": 434,
+      "elapsed_seconds_including_parquet_write": 61.594,
+      "sink": "/workspace/evidence/spark_study/baseline/Q1_monthly_quality",
+      "physical_plan_file": "Q1_monthly_quality.explain.txt"
+    },
+    {
+      "name": "Q2_node_hour_ambient",
+      "description": "Filters: timestamp and ambient_avg are present. Group by rack, node and hour; compute average ambient temperature, hourly peak and interval count.",
+      "filter": "ts IS NOT NULL AND ambient_avg IS NOT NULL",
+      "output_rows": 4399902,
+      "elapsed_seconds_including_parquet_write": 145.792,
+      "sink": "/workspace/evidence/spark_study/baseline/Q2_node_hour_ambient",
+      "physical_plan_file": "Q2_node_hour_ambient.explain.txt"
+    },
+    {
+      "name": "Q3_hourly_with_node_profile",
+      "description": "Inner join Q2 hourly rollups to per-node row/status/missingness profile on rack,node. Baseline sort-merge; optimized broadcast profile.",
+      "filter": "Q2 filter then INNER JOIN on rack,node_id",
+      "output_rows": 4399902,
+      "elapsed_seconds_including_parquet_write": 405.286,
+      "sink": "/workspace/evidence/spark_study/baseline/Q3_hourly_with_node_profile",
+      "physical_plan_file": "Q3_hourly_with_node_profile.explain.txt"
+    }
+  ]
+}
