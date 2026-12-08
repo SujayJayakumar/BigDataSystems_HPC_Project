@@ -1,22 +1,25 @@
-# Updated presentation for December 8
+# Updated presentation
 
-This folder contains the updated 17-slide interactive HTML deck, a static PDF copy, and the slide-by-slide presenter guide. Download the folder with the adjacent `assets/` folder before opening `index.html` locally; the cover image is loaded from that path.
+This folder contains the approved 17-slide interactive HTML presentation, a matching static PDF, and the slide-by-slide presenter guide. Download the full folder with its adjacent `assets/` folder before opening `index.html`; the cover image is loaded locally.
 
 ## Speaking split
 
-- Sujay: slides 1–11, about 4:50. Covers the dataset, sample record, model, and Q1–Q3.
-- Yi Hung: slides 12–16, about 5:10. Starts with the Spark physical plan and continues through system experiments, setup, demo, and conclusion.
-- Both: slide 17 questions, about 2 minutes.
+- Sujay: slides 1–11, about 4:50. Covers the dataset, example row, model, and Q1–Q3.
+- Yi Hung: slides 12–16, about 5:10. Covers the Spark physical plan, system experiments, setup, demo, and conclusion.
+- Both presenters: slide 17 questions, about 2 minutes.
 
 ## Demo
 
-The scoring code already exists in `src/score_model.py` and `tools/execute.py`. From the repository root, the live latest-score demo can be run with:
+The scoring code is in `src/score_model.py`, run through `tools/execute.py`. From the repository root, run:
 
 ```text
-python tools/execute.py --name presentation_demo_1208 --script score_model.py --evidence outputs/manual/presentation_demo_1208/evidence -- --hold-ui 0 --model /workspace/outputs/final/models/lr_current_median --output /workspace/outputs/manual/presentation_demo_1208/scores --latest
+python tools/execute.py --name presentation_demo_live_dec08 --script score_model.py --evidence outputs/manual/presentation_demo_live_dec08/evidence -- --hold-ui 0 --model /workspace/outputs/final/models/lr_current_median --output /workspace/outputs/manual/presentation_demo_live_dec08/scores --latest
 ```
 
-It requires Docker Compose, the local downloaded data, and the saved model, and usually takes about one minute. Test it before presenting. The verified run scored 32 nodes in 43.04 seconds and produced 32 monitor decisions. If the live run is not ready, use the recorded output and the PDF deck.
+It needs Docker Compose, the downloaded local data, the saved model, and port 4040 free. In the latest verified run, Spark scored 32 nodes in about 68 seconds after roughly 20 seconds to load the model; all 32 decisions were `monitor`. Timings vary by machine. If the live run is unavailable, `python tools/show_results.py` displays previously recorded results without running Spark.
 
-The batch and bounded replay results are separate Spark system comparisons with the trained model and policy held fixed. Replay consumes prepared Parquet features; it is not live telemetry ingestion or a Kafka deployment.
+The batch and bounded file-source replay measurements compare Spark processing while holding the trained model and policy fixed. Replay reads prepared Parquet features; it is not live telemetry ingestion or a Kafka deployment.
 
+## Data source
+
+[M100 ExaData on Zenodo](https://zenodo.org/records/7541722) · [Borghesi et al., Scientific Data (2023)](https://doi.org/10.1038/s41597-023-02174-3).
