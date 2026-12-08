@@ -4,7 +4,7 @@ Sujay Jayakumar and Yi Hung Lim · Big Data Systems, Option B
 
 Predict the next **15-minute Nagios anomaly status** from HPC telemetry. Python/PySpark prepares causal features, trains models separately, and loads saved models for batch scoring or bounded Structured Streaming replay. The system comparison changes Parquet layout, score reuse and streaming batch size while keeping the trained logistic model fixed.
 
-Start with the compact [writeup](WRITEUP.md) ([PDF](WRITEUP.pdf)), [final slides](presentation/deliverables/M100_Final.pptx), and [demo notes](presentation/NOTES.md). Recorded metrics, all trial times, plots and correctness results are in [results/study](results/study). Display them without Spark or training:
+Start with the compact [writeup](WRITEUP.md) ([PDF](WRITEUP.pdf)), [updated presentation package](presentation/updated_2026/README.md) and [earlier editable PPTX](presentation/deliverables/M100_Final.pptx), and [demo notes](presentation/NOTES.md). Recorded metrics, all trial times, plots and correctness results are in [results/study](results/study). Display them without Spark or training:
 
 ```text
 python tools/show_results.py
@@ -64,3 +64,4 @@ Tests: `docker compose run --rm spark /opt/spark/bin/spark-submit --driver-memor
 To rebuild the report, install `matplotlib` and `reportlab`, then run `python tools/build_report.py`. For editable slides, use Node 22+, run `npm ci` in `presentation/source`, then `node build_deck.cjs`. Rebuilding documents reads results without rerunning Spark. The deck's PDF was exported and visually checked in PowerPoint.
 
 Data: Borghesi et al. (2023), [M100 anomaly-detection dataset](https://doi.org/10.5281/zenodo.7541722), CC BY 4.0. AI assistance is disclosed in [AI_USAGE.md](AI_USAGE.md). No coursework was submitted automatically.
+
